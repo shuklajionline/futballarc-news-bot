@@ -139,7 +139,12 @@
     "also": null,
     "celta": null,
     "march": null,
-    "charlton": null
+    "charlton": null,
+    "rasmus nicolaisen": "Q30513763",
+    "kevin de bruyne": "Q357984",
+    "big change": null,
+    "córdoba": null,
+    "cádiz": null
   },
   "entity": {
     "Q135950093": {
@@ -1383,6 +1388,54 @@
       "footballer": false,
       "name": "March",
       "sitelinks": 305
+    },
+    "Q30513763": {
+      "_t": 1798806743.4445648,
+      "qid": "Q30513763",
+      "footballer": true,
+      "name": "Rasmus Nicolaisen",
+      "sitelinks": 15,
+      "clubs_now": [
+        "FC Midtjylland"
+      ],
+      "nationality": [
+        "Denmark"
+      ],
+      "nat_qids": [
+        "Q35"
+      ],
+      "manager": false,
+      "p18": [
+        "Rasmus Nicolaisen 2022-01-19 1 (cropped).jpg"
+      ]
+    },
+    "Q357984": {
+      "_t": 1798806743.4446917,
+      "qid": "Q357984",
+      "footballer": true,
+      "name": "Kevin De Bruyne",
+      "sitelinks": 94,
+      "clubs_now": [
+        "SSC Napoli",
+        "Belgium men's national football team"
+      ],
+      "nationality": [
+        "Belgium"
+      ],
+      "nat_qids": [
+        "Q31"
+      ],
+      "manager": false,
+      "p18": [
+        "Kevin De Bruyne USMNT v Belgium Mar 28 2026-64 (cropped).jpg"
+      ]
+    },
+    "Q15682": {
+      "_t": 1798806744.2245328,
+      "qid": "Q15682",
+      "footballer": false,
+      "name": "Cádiz",
+      "sitelinks": 114
     }
   },
   "photos": {
