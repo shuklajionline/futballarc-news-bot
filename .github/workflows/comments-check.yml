@@ -1,0 +1,23 @@
+# Read-only test of the Instagram comments permission (replies to nothing).
+name: comments-check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: comments-check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Check
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python comments_check.py
