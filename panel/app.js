@@ -12,7 +12,7 @@
   var IST_MS = 330 * 60 * 1000;
 
   var D = {};            // loaded data
-  var UI = { skipQ: '', skipReason: '', skipLabel: '', checkState: '', commentFilter: '', dailyDate: '' };
+  var UI = { skipQ: '', skipReason: '', skipLabel: '', checkState: '', commentFilter: '', commentSource: 'ig', dailyDate: '' };
 
   // ------------------------------------------------------------ helpers
   function $(s, el) { return (el || document).querySelector(s); }
@@ -140,6 +140,7 @@
       posts: readJSON('state/posts.json'), queue: readJSON('state/queue.json'), checks: readJSON('state/checks.json'),
       history: readJSON('state/history.json'), decisions: readJSONL('logs/decisions.jsonl'), control: readJSON('control.json'),
       config: readJSON('config.json'), reels: readJSON('state/reels.json'), comments: readJSON('state/comments.json'),
+      ytComments: readJSON('state/yt_comments.json'),
       dailyList: listDir('state/daily'), voiceList: listDir('media/voice')
     };
     var keys = Object.keys(jobs);
@@ -429,8 +430,13 @@
   }
   function lastAt(c) { var a = arr(c.checks); return a.length ? String(a[a.length - 1].at) : ''; }
 
+  function commentSwitch() {
+    return '<div class="seg" style="margin-bottom:10px">' + [['ig', 'Instagram'], ['yt', 'YouTube']].map(function (o) {
+      return '<button type="button" data-act="csrc" data-v="' + o[0] + '" class="' + (UI.commentSource === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div>';
+  }
   function renderComments() {
-    var h = '<h2>Comments</h2>';
+    if (UI.commentSource === 'yt') return renderYtComments();
+    var h = '<h2>Comments</h2>' + commentSwitch();
     if (!D.comments) { $('#tab-comments').innerHTML = h + empty('Comment replies not active yet', '<p>This tab fills in once phase 4 writes <code>state/comments.json</code>.</p>'); return; }
     var all = toList(D.comments), f = UI.commentFilter;
     var list = all.filter(function (c) {
@@ -447,6 +453,33 @@
         '<span class="spacer"></span><small>' + fmt(c.replied_at || c.at) + '</small></div>' +
         '<p>“' + esc(c.text_excerpt) + '”</p>' + (c.reply ? '<p><b style="color:var(--accent)">Reply:</b> ' + esc(c.reply) + '</p>' : '<p class="muted">No reply</p>') +
         '<small class="muted">media ' + esc(c.media_id) + '</small></div>';
+    });
+    $('#tab-comments').innerHTML = h;
+  }
+
+  // YouTube (phase 5): state/yt_comments.json
+  function renderYtComments() {
+    var h = '<h2>Comments</h2>' + commentSwitch();
+    if (!D.ytComments) { $('#tab-comments').innerHTML = h + empty('YouTube comment replies not active yet', '<p>This fills in once phase 5 writes <code>state/yt_comments.json</code>.</p>'); return; }
+    var all = toList(D.ytComments), f = UI.ytCommentFilter || '', q = D.ytComments.quota || {};
+    var list = all.filter(function (c) {
+      return !f || (f === 'replied' && c.reply) || (f === 'unreplied' && !c.reply) || (f === 'held' && c.held) || (f === 'flagged' && c.flagged) ||
+        (f === 'long' && c.video_kind === 'long') || (f === 'short' && c.video_kind === 'short');
+    }).sort(function (a, b) { return String(b.replied_at || b.timestamp || '').localeCompare(String(a.replied_at || a.timestamp || '')); });
+    h += '<div class="filters"><select id="yt-comment-filter">' + [['', 'All'], ['replied', 'Replied'], ['unreplied', 'Not replied'], ['held', 'Held for review'], ['flagged', 'Flagged'], ['long', 'Long videos'], ['short', 'Shorts']]
+      .map(function (o) { return '<option value="' + o[0] + '"' + (f === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
+      '<p class="muted">' + list.length + ' of ' + all.length + ' · replied ' + all.filter(function (c) { return c.reply; }).length +
+      ' · held ' + all.filter(function (c) { return c.held; }).length + ' · flagged ' + all.filter(function (c) { return c.flagged; }).length +
+      (q.date ? ' · quota ' + esc(q.units_used || 0) + ' / 7000 units on ' + esc(q.date) + ' (Pacific day)' : '') + '</p>';
+    if (!list.length) h += empty('No comments here', '');
+    list.slice(0, 300).forEach(function (c) {
+      var vid = /^[A-Za-z0-9_-]{11}$/.test(String(c.video_id || '')) ? c.video_id : '';
+      h += '<div class="card compact"><div class="row"><span class="pill">' + esc(c.video_kind === 'short' ? 'Short' : 'long video') + '</span>' +
+        '<span class="pill">' + esc(c.type || 'comment') + '</span>' +
+        (c.held ? '<span class="pill bad">held</span>' : '') + (c.flagged ? '<span class="pill warn">flagged' + (c.flag_reason ? ': ' + esc(c.flag_reason) : '') + '</span>' : '') +
+        '<span class="spacer"></span><small>' + fmt(c.replied_at || c.timestamp) + '</small></div>' +
+        '<p>“' + esc(c.text_excerpt) + '”</p>' + (c.reply ? '<p><b style="color:var(--accent)">Reply:</b> ' + esc(c.reply) + '</p>' : '<p class="muted">No reply</p>') +
+        '<small class="muted">' + (vid ? link('https://youtu.be/' + vid, 'video ' + vid) : 'video ' + esc(c.video_id)) + ' · ' + esc(c.lang || '') + '</small></div>';
     });
     $('#tab-comments').innerHTML = h;
   }
@@ -543,6 +576,15 @@
       ta('c-cbw', 'Blocked words (never reply; hide/flag)', cm.blocked_words, dis) +
       '<div class="btn-row"><button class="btn" type="submit"' + dis + '>Save comment settings</button></div></form>';
 
+    var yc = c.youtube_comments || {};
+    h += '<form class="card" id="f-ytcomments"><h3>YouTube comment replies</h3>' +
+      '<p><small>Replies on our YouTube videos and Shorts. Needs the YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN secrets. Hate and spam are held for review, never answered.</small></p>' +
+      '<label class="check"><input type="checkbox" id="c-yen"' + (yc.enabled === true ? ' checked' : '') + dis + '> Reply to YouTube comments automatically</label>' +
+      '<label class="f" for="c-ytone">Tone</label><select id="c-ytone"' + dis + '>' + ['friendly', 'banter', 'neutral'].map(function (t) {
+        return '<option' + ((yc.tone || 'friendly') === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>' +
+      '<label class="f" for="c-ycap">Daily reply cap (max 100)</label><input id="c-ycap" type="number" min="0" max="100" value="' + esc(yc.daily_cap != null ? yc.daily_cap : 100) + '"' + dis + '>' +
+      '<div class="btn-row"><button class="btn" type="submit"' + dis + '>Save YouTube comment settings</button></div></form>';
+
     h += '<form class="card" id="f-note"><h3>Instruction for the bot</h3>' +
       '<p><small>Free text, saved to <code>notes</code> in control.json. The bot reads it as guidance only: it <b>never</b> overrides fact-check or photo-licence rules, and it is public (no personal data).</small></p>' +
       '<textarea id="c-note" maxlength="1000" placeholder="e.g. More La Liga stories this week"' + dis + '></textarea>' +
@@ -596,6 +638,7 @@
     var b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
     var act = b.getAttribute('data-act'), id = b.getAttribute('data-id');
     if (act === 'connect') return openConnect();
+    if (act === 'csrc') { UI.commentSource = b.getAttribute('data-v') === 'yt' ? 'yt' : 'ig'; return renderComments(); }
     if (act === 'skip') return updateControl('skip ' + id, function (o) { o.skip_ids = arr(o.skip_ids); if (o.skip_ids.indexOf(id) < 0) o.skip_ids.push(id); if (o.post_next === id) o.post_next = null; });
     if (act === 'unskip') return updateControl('unskip ' + id, function (o) { o.skip_ids = arr(o.skip_ids).filter(function (x) { return x !== id; }); });
     if (act === 'postnext') return updateControl('post next ' + id, function (o) { o.post_next = id; o.skip_ids = arr(o.skip_ids).filter(function (x) { return x !== id; }); });
@@ -626,6 +669,11 @@
     } else if (f.id === 'f-comments') {
       var cm = { enabled: $('#c-cen').checked, tone: $('#c-ctone').value, daily_cap: Math.max(0, parseInt($('#c-ccap').value, 10) || 0), blocked_words: parseList($('#c-cbw').value) };
       updateControl('comments: ' + (cm.enabled ? 'on' : 'off') + ', ' + cm.tone + ', cap ' + cm.daily_cap, function (o) { o.comments = Object.assign({}, o.comments || {}, cm); });
+    } else if (f.id === 'f-ytcomments') {
+      var tone = $('#c-ytone').value;
+      var ycs = { enabled: $('#c-yen').checked, tone: ['friendly', 'banter', 'neutral'].indexOf(tone) >= 0 ? tone : 'friendly',
+        daily_cap: Math.max(0, Math.min(100, parseInt($('#c-ycap').value, 10) || 0)) };
+      updateControl('youtube comments: ' + (ycs.enabled ? 'on' : 'off') + ', ' + ycs.tone + ', cap ' + ycs.daily_cap, function (o) { o.youtube_comments = Object.assign({}, o.youtube_comments || {}, ycs); });
     } else if (f.id === 'f-note') {
       var t = $('#c-note').value.trim(); if (!t) return toast('Type an instruction first', true);
       updateControl('note: ' + t.slice(0, 60), function (o) { o.notes = arr(o.notes); o.notes.push({ at: new Date().toISOString(), text: t }); });
@@ -638,6 +686,7 @@
     if (id === 'skip-label') { UI.skipLabel = e.target.value; renderSkipped(); }
     if (id === 'check-state') { UI.checkState = e.target.value; renderChecks(); }
     if (id === 'comment-filter') { UI.commentFilter = e.target.value; renderComments(); }
+    if (id === 'yt-comment-filter') { UI.ytCommentFilter = e.target.value; renderComments(); }
     if (id === 'daily-date') { UI.dailyDate = e.target.value; loadDaily(UI.dailyDate).then(renderStats); }
   }
   function onInput(e) {

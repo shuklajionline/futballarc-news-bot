@@ -141,3 +141,23 @@ python bot.py check-instagram # test the token (needs IG_* in .env)
 - Labels come from headline keywords in 6 languages plus the checks above. The three-check rule guards FAKE and OFFICIAL, but a RUMOUR or DEAL NOT DONE label can still be imperfect. `logs/decisions.jsonl` shows every decision so it can be tuned.
 - The first run of the day takes 1–2 minutes longer, because Wikidata and Commons limit request rates. Results are cached in `state/`.
 - The Graph API version is set in `config.json` (`graph_version`). If Meta retires it, raise it there.
+
+---
+
+## YouTube comment replies (phase 5): one-time setup
+Replies on **The Football Arc** (@TheFootballArc7) use only the official YouTube Data API v3. They stay **off** until you set `"youtube_comments": {"enabled": true}` in `control.json` (or use the panel's Control tab). Limits: at most 100 replies a day and 20 an hour, with random gaps, within a 7,000 of 10,000 daily quota budget. Long videos go first, then Shorts. Hate and spam are held for review, never answered.
+
+You sign in yourself; nobody else handles your password.
+1. **Google Cloud project:** go to console.cloud.google.com → new project `futballarc-bot`.
+2. **APIs & Services → Library → "YouTube Data API v3" → Enable.**
+3. **OAuth consent screen:** User type **External**, app name `futballarc bot`, your email. Scope: `.../auth/youtube.force-ssl`. Add your Google account (the one that owns the channel) as a **Test user**.
+   - Important: while the app is in **Testing**, Google expires the refresh token after **7 days**. For a bot that runs by itself, click **Publish app** (to "In production"). Google then shows an "unverified app" warning on your own sign-in screen, which is fine for personal use, and the token stops expiring every week.
+4. **Credentials → Create credentials → OAuth client ID → Desktop app.** Note the client ID and client secret.
+5. **Get the refresh token (once, on your PC):**
+   ```powershell
+   cd toon-studio\news-bot
+   python tools\get_yt_refresh_token.py
+   ```
+   Paste the client ID and secret when asked. A browser opens: sign in with the channel's Google account and click Allow. The script prints a refresh token and checks it belongs to channel `UCcTHmbA7cRWcpvnw3nNPs8A`.
+6. **GitHub repo → Settings → Secrets and variables → Actions:** add `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN`.
+7. Turn it on: `"youtube_comments": {"enabled": true}` in `control.json`, or in the panel.

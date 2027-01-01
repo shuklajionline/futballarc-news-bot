@@ -179,6 +179,10 @@ def cmd_run(cfg, dry):
         summary = comments.run(cfg, load_control())
         if summary.get('flagged'):
             approve.notify(f"{summary['flagged']} comment(s) flagged for you (hate/abuse or a re-check request). See the panel's Comments tab.", cfg)
+    import yt_comments  # phase 5: replies on our YouTube videos; off unless control.json youtube_comments.enabled
+    yt = yt_comments.run(cfg, load_control())
+    if yt.get('flagged'):
+        approve.notify(f"{yt['flagged']} YouTube comment(s) flagged for you. See the panel's Comments tab > YouTube.", cfg)
     try:
         tokens.maintain(cfg)
     except Exception as e:

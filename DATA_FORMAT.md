@@ -173,3 +173,51 @@ Candidates: queue items that are `ready`/`approved`/`published` and `state/posts
 - The replier now lists every post and Reel on @futballarc (`GET /{ig-user-id}/media`, up to 100, last 60 days) and checks each one that has comments. Bot posts use their saved facts; any other post uses **only its own caption** (`Source:` line if present). Story Reels (Big Match, Forgotten Battles, Jasey "The Cliq Arc", which is fiction) get only light replies to praise, jokes or debate, never news-style answers.
 - `state/comments.json` gains `catchup_done` (ISO time). Until it is set, a run looks back 30 days (the one-time catch-up); it is set when a run finishes without hitting a cap. After that the window is 48 h.
 - Run summaries in the log add `media_listed`, `media_with_comments` and `catchup`.
+
+## YouTube comments (phase 5)
+`yt_comments.py` answers comments on our own YouTube videos and Shorts (channel The Football Arc, `@TheFootballArc7`, id `UCcTHmbA7cRWcpvnw3nNPs8A`) through the official YouTube Data API v3 with an OAuth refresh token. It reuses the phase 4 classifier, language detection, excerpt cleaning, reply checks and `comment_templates.py`; only a few label-free templates and the link rule live in `yt_comments.py`. Call: `yt_comments.run(cfg, ctrl)` → `{checked, replied, held, flagged, skipped, units_used}` (plus `stopped`, `off` or `error`); it never raises.
+
+- **Secrets** (GitHub Actions secrets or `.env`): `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`. The owner gets the refresh token once with `python tools/get_yt_refresh_token.py` on their own PC (loopback OAuth with PKCE, scope `youtube.force-ssl`). Missing → the step reports `off: "no credentials"`. Tokens are never logged or stored.
+- **Reads**: `commentThreads.list` (`part=snippet,replies`, `allThreadsRelatedToChannelId`, `order=time`, 50 per page, at most 4 pages, only comments from the last 48 h) and `videos.list` (`part=snippet,contentDetails`, up to 50 ids per call, cached per run). Author names and channel ids are only looked at in memory: our own top-level comments and threads we already replied in are skipped; they are **never** stored or logged.
+- **Video kind**: `short` if the duration is ≤ 180 s or the title/description has `#shorts`, else `long`. Priority: question > disagreement > debate > praise > joke, then long videos before Shorts.
+- **Facts** come only from the video's own title and description: the outlets named there (known outlet names, or the domains on a `Sources:` line) and the video's publish date. Replies never claim a transfer status, fee or date that is not there.
+- **Links**: none, except one of **our own** video URLs (`https://youtu.be/<id>`) when someone asks for the full video: the video itself if it is long, else a long video of ours linked in the Short's description (checked with `videos.list`). Otherwise the reply points to the channel without a link.
+- **Writes**: replies with `comments.insert` (`part=snippet`, `{snippet: {parentId, textOriginal}}`, never retried automatically). Hate, harassment, threats and blocked words: no reply, `comments.setModerationStatus` `heldForReview`, flagged. Spam: no reply, `heldForReview` (`rejected` for obvious spam: a spam phrase plus a link), not flagged. If moderation returns 403 (no permission), the comment is only flagged for the owner (`held: false`).
+
+### `state/yt_comments.json`
+```json
+{"version": 1,
+ "quota": {"date": "2027-01-01", "units_used": 152},
+ "comments": [{
+   "comment_id": "UgxAbCdEf123", "video_id": "KnlzDm3eXCc", "video_kind": "long",
+   "timestamp": "2027-01-01T14:00:00Z", "lang": "en", "type": "question",
+   "text_excerpt": "Is this confirmed?", "reply": "Good question! Everything we know so far is in the video.",
+   "replied_at": "2027-01-01T15:00:05+00:00", "held": false, "flagged": false, "flag_reason": null}],
+ "recent_templates": [{"id": "en/friendly/praise/3", "at": "2027-01-01T15:00:05+00:00"}]}
+```
+- Same rules as `state/comments.json`: `comments` is a list (oldest first); `lang`, `type`, `text_excerpt` (≤ 80 chars, no @mentions/links/emails/phones; spam and hate stored as `[hidden: spam]` / `[hidden: abusive]`), `reply`/`replied_at` (`null` when not answered) and `flag_reason` (`"recheck requested"`, `"abusive or threatening"`, `"blocked word"`, or `"spam, could not hold for review"`) mean the same. `held`: true when the comment was set to `heldForReview` or `rejected`.
+- `recent_templates` ids are `<lang>/<tone>/<kind>/<n>` (from `comment_templates.py`) or `yt/<lang>/<kind>/<n>` (the YouTube-only ones); a template text is not reused within 24 h.
+- `quota`: units spent by this module on the current **Pacific-time** day (YouTube's quota resets at midnight PT). Costs: list calls 1 unit, `comments.insert` 50, `setModerationStatus` 50. Budget 7,000 units a day; the step stops (`stopped: "quota_low"`) before a call when fewer than 500 are left, or at once on a `quotaExceeded` 403 (then the day is marked as used up).
+- A comment id in this file is never answered again. Comments skipped only because a cap or the quota was reached are **not** stored. Records older than 30 days are pruned.
+
+### `control.json` → `youtube_comments`
+```json
+"youtube_comments": {"enabled": false, "tone": "friendly", "daily_cap": 100, "hourly_cap": 20,
+                     "per_run_cap": 6, "blocked_words": [], "use_claude": true}
+```
+All keys optional (these are the defaults); it is **off** until `enabled` is `true`. `daily_cap` is capped at 100. The kill switch also stops it. Fixed limits (shared with phase 4): 3 replies per video per run, 15 per video per day, a random 20–90 s pause between replies, at most 6 min of pauses per run. `use_claude`: as in phase 4 (needs `ANTHROPIC_API_KEY`; only the cleaned comment and our own title/description are sent). The panel writes `enabled`, `tone` and `daily_cap`.
+
+### `logs/decisions.jsonl`, kind `yt_comment`
+`action, comment_id, video_id, video_kind, lang, type`, plus:
+
+| action | extra fields |
+|---|---|
+| `replied` | `reply, source ("template"/"claude"), flagged, flag_reason` |
+| `held` | `moderation ("heldForReview"/"rejected"), flagged, flag_reason` |
+| `flagged` | `flag_reason` (flagged without a reply or moderation) |
+| `skipped` | `reason` |
+| `reply_failed` / `moderation_failed` / `moderation_denied` | `error` (short, no token) |
+| `quota_low` | `units_used, reason` (only these fields) |
+| `error` | `error` (only these fields: the whole step failed, the bot run continues) |
+
+No author names, channel ids or @mentions in any of these.
