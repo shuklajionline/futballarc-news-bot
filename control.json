@@ -22,14 +22,14 @@
   "notes": [],
   "comments": {
     "enabled": true,
-    "tone": "friendly",
+    "tone": "banter",
     "daily_cap": 150,
     "blocked_words": []
   },
   "reels_per_day": 1,
   "youtube_comments": {
     "enabled": false,
-    "tone": "friendly",
+    "tone": "banter",
     "daily_cap": 100,
     "blocked_words": []
   }

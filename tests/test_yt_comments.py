@@ -138,12 +138,13 @@ class Base(unittest.TestCase):
         self.p1.stop(); self.p2.stop()
         shutil.rmtree(self.dir, ignore_errors=True)
 
-    def go(self, http, ctrl=None, claude=None, seed=1, **yc):
+    def go(self, http, ctrl=None, claude=None, seed=1, factcheck=None, **yc):
         conf = {'enabled': True, **yc}
         client = Y.YouTube(CREDS, http=http, sleep=lambda s: None)
         return Y.run({'caption': {'model': 'claude-opus-5-6'}}, ctrl if ctrl is not None else {'youtube_comments': conf},
                      client=client, sleep=self.sleeps.append, rng=random.Random(seed), clock=lambda: NOW,
-                     claude=claude or (lambda *a, **k: None), state_path=self.state)
+                     claude=claude or (lambda *a, **k: None), state_path=self.state,
+                     factcheck=factcheck or (lambda *a, **k: None))
 
     def saved(self):
         s = json.loads(self.state.read_text(encoding='utf-8'))
@@ -317,7 +318,7 @@ class TestRun(Base):
 
     def test_quota_low_stops_between_replies(self):
         self.seed_state(quota={'date': '2027-01-01', 'units_used': 6420})
-        h = FakeHTTP([thread(f'Is deal {i} done?') for i in range(4)])
+        h = FakeHTTP([thread(f'Is deal {chr(65 + i)} done?') for i in range(4)])
         s = self.go(h)
         self.assertEqual(s['replied'], 1); self.assertEqual(s['stopped'], 'quota_low')
         self.assertLessEqual(self.saved()['quota']['units_used'], Y.DAILY_BUDGET - Y.QUOTA_FLOOR)
@@ -333,7 +334,7 @@ class TestRun(Base):
         self.assertEqual(h2.calls, [])
 
     def test_caps(self):
-        many = [thread(f'Is deal {i} done?', vid=(LONG, SHORT)[i % 2]) for i in range(8)]
+        many = [thread(f'Is deal {chr(65 + i)} done?', vid=(LONG, SHORT)[i % 2]) for i in range(8)]
         h = FakeHTTP(many)
         s = self.go(h, per_run_cap=3)
         self.assertEqual(s['replied'], 3); self.assertEqual(s['stopped'], 'per_run_cap')
@@ -349,7 +350,7 @@ class TestRun(Base):
 
     def test_sleep_budget(self):
         vids = {f'VIDEO{i:06d}': video(f'VIDEO{i:06d}') for i in range(6)}
-        h = FakeHTTP([thread(f'Is {i} done?', vid=f'VIDEO{i % 6:06d}') for i in range(12)], videos=vids)
+        h = FakeHTTP([thread(f'Is {chr(65 + i)} done?', vid=f'VIDEO{i % 6:06d}') for i in range(12)], videos=vids)
         with mock.patch.object(Y.C, 'SLEEP_BUDGET', 100):
             s = self.go(h, per_run_cap=12)
         self.assertLessEqual(sum(self.sleeps), 100)
@@ -406,16 +407,24 @@ class TestRun(Base):
         h = FakeHTTP([plain, newer])
         s = self.go(h)
         msgs = dict(h.inserted)
-        self.assertIn('BBC', msgs[plain['id']])      # names the source from the description
-        self.assertIn('BBC', msgs[newer['id']])
-        self.assertNotIn('post', msgs[plain['id']].lower().replace('posted', ''))  # "post" became "video"
-        self.assertFalse(self.recs()[plain['id']]['flagged'])
+        # "this is fake" is a factual claim: without checked data it is flagged, never answered generically
+        self.assertNotIn(plain['id'], msgs)
+        self.assertEqual(self.recs()[plain['id']]['flag_reason'], 'needs a fact check')
+        self.assertIn('BBC', msgs[newer['id']])      # names the source from the description
         self.assertEqual(self.recs()[newer['id']]['flag_reason'], 'recheck requested')
-        self.assertEqual(s['flagged'], 1)
+        self.assertEqual(s['flagged'], 2)
+        # with checked data it gets a data-backed reply
+        fc = lambda *a, **k: {'claim': 'video is fake', 'verdict': 'wrong', 'reply': 'Fair to ask! BBC reported it on 31 Dec 👀',
+                              'evidence_used': [{'fact': 'BBC report 31 Dec', 'source': 'BBC Sport'}]}
+        self.state.unlink(missing_ok=True)
+        h3 = FakeHTTP([thread('this is fake')])
+        self.go(h3, factcheck=fc)
+        self.assertIn('31 Dec', h3.inserted[0][1])
         # no source named -> calm reply without inventing one
-        h2 = FakeHTTP([thread('this is fake news')], videos={LONG: video(LONG, desc='Our predictions.')})
-        self.go(h2)
-        self.assertIn(h2.inserted[0][1], Y.EXTRA['en']['disagreement_nosrc'])
+        self.state.unlink(missing_ok=True)
+        h2 = FakeHTTP([thread('you are wrong about him, rubbish take')], videos={LONG: video(LONG, desc='Our predictions.')})
+        self.go(h2, factcheck=lambda *a, **k: None)
+        self.assertEqual(h2.inserted, [])   # a claim with no data: flagged, not answered
 
     def test_links_rule(self):
         ask_short = thread('where is the full video?', vid=SHORT)

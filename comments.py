@@ -285,7 +285,7 @@ PRAISE_SHORT_RE = _rx(r'\b(nice|great|amazing|awesome|love it|loved it|brilliant
 LAUGH_RE = _rx(r'\b(lol|lmao|lmfao|rofl|haha+|hehe+|jaja+|jeje+|hahaha+)\b')
 
 
-def classify(text, label=None, blocked=()):
+def _classify_rules(text, label=None, blocked=()):
     """Rule-based. Returns (type, flag_reason_or_None, subkind) where subkind is one of the
     template kinds for replies (question/unknown/video/debate/praise/disagreement/recheck/joke) or None."""
     raw = text or ''
@@ -326,6 +326,18 @@ def classify(text, label=None, blocked=()):
     if LAUGH_RE.search(plain) and len(words) <= 6:
         return 'joke', None, 'joke'
     return 'debate', None, 'debate'
+
+
+def classify(text, label=None, blocked=()):
+    """Rules first; then any question/debate/disagreement that states or questions a FACT
+    (minutes, goals, fees, 'already signed', 'this is wrong') becomes kind 'claim': it is
+    answered only with checked data, never with a generic line."""
+    import factcheck
+    ctype, flag, kind = _classify_rules(text, label, blocked)
+    if ctype in ('question', 'debate', 'disagreement') and kind not in ('video', 'recheck') \
+            and factcheck.is_factual_claim(text):
+        kind = 'claim'
+    return ctype, flag, kind
 
 
 # =================================================================== facts + replies
@@ -433,7 +445,9 @@ def pick_template(lang, tone, kind, facts, recent, rng, at):
 CLAUDE_SYSTEM = (
     "You write replies to Instagram comments for The Football Arc (@futballarc), a football transfer news page. "
     "Rules you must follow: reply in the comment's language (English, Hindi/Hinglish or Spanish; otherwise English). "
-    "One or two short sentences, sounding like a friendly human fan admin, never corporate. No hashtags, no links, "
+    "One or two short sentences, sounding like a funny human fan admin: light football banter, one emoji is welcome, "
+    "joke about the situation or the club, never about the commenter (no insults, no looks, nationality or religion). "
+    "Never corporate. No hashtags, no links, "
     "no @mentions, no em dashes. Never insult, mock or argue; no slurs; nothing about politics or religion; no medical "
     "or legal claims; no personal data; no promises (giveaways, follow-backs, results). Never claim anything about "
     "players, clubs, fees, dates or contracts beyond the facts given; if the comment asks something the facts do not "
@@ -555,12 +569,12 @@ def _log(action, c, media_id, lang, ctype, **kw):
 # =================================================================== main
 
 def run(cfg, ctrl=None, client=None, sleep=None, rng=None, clock=None, claude=None,
-        state_path=None, posts_path=None):
+        state_path=None, posts_path=None, factcheck=None):
     """One pass over recent comments. Never raises."""
     summary = {'checked': 0, 'replied': 0, 'hidden': 0, 'flagged': 0, 'skipped': 0}
     try:
         _run(cfg, ctrl if ctrl is not None else common.load_control(), client, sleep or time.sleep, rng or random.Random(),
-             clock or common.now, claude, state_path or COMMENTS_F, posts_path or POSTS_F, summary)
+             clock or common.now, claude, state_path or COMMENTS_F, posts_path or POSTS_F, summary, factcheck)
     except Exception as e:
         log.warning('comments: step failed (%s), skipped this run', type(e).__name__)
         summary['error'] = type(e).__name__
@@ -571,7 +585,10 @@ def run(cfg, ctrl=None, client=None, sleep=None, rng=None, clock=None, claude=No
     return summary
 
 
-def _run(cfg, ctrl, client, sleep, rng, clock, claude, state_path, posts_path, summary):
+def _run(cfg, ctrl, client, sleep, rng, clock, claude, state_path, posts_path, summary, factcheck=None):
+    if factcheck is None:
+        import factcheck as _fc
+        factcheck = _fc.check_claim
     st = settings(ctrl)
     if not st['enabled']:
         summary['off'] = 'disabled in control.json'; return
@@ -688,13 +705,25 @@ def _run(cfg, ctrl, client, sleep, rng, clock, claude, state_path, posts_path, s
         rlang = lang if lang in T.LANGS else 'en'
         facts = caption_facts(x['post'], rlang) if x['post'].get('caption_only') else post_facts(x['post'], rlang)
         if facts.get('caption_only'):
-            if facts['story'] and kind in ('question', 'disagreement', 'recheck', 'unknown'):
+            if facts['story'] and kind in ('question', 'disagreement', 'recheck', 'unknown', 'claim'):
                 kind = 'story_skip'   # a story post: templates can't talk about the story itself
             elif kind == 'question':
                 kind = 'unknown'      # caption has no answer: "we'll share more when there's news"
+        if kind == 'claim':
+            fc = None
+            try:
+                fc = factcheck(x['text'], facts, rlang, st['tone'], cfg)
+            except Exception:
+                fc = None
+            if not fc:   # no data (or no Claude key): never post a generic line to a factual claim
+                _record(state, c, mid, lang, ctype, clean_excerpt(x['text']), flagged=True, flag_reason='needs a fact check')
+                _log('flagged', c, mid, lang, ctype, reason='factual claim, no checked data to answer with')
+                summary['flagged'] += 1; summary['skipped'] += 1; save_state(state_path, state); continue
+            x['factcheck'] = {'verdict': fc['verdict'], 'claim': fc.get('claim', '')[:120],
+                              'evidence': [f"{e['fact'][:100]} ({e['source'][:60]})" for e in fc['evidence_used'][:4]]}
         cl = None
         try:
-            cl = claude(x['text'], ctype, lang, facts, st['tone'], cfg)
+            cl = None if kind == 'claim' else claude(x['text'], ctype, lang, facts, st['tone'], cfg)
         except Exception:
             cl = None
         if cl and cl.get('type') in ('spam', 'hate'):
@@ -709,7 +738,9 @@ def _run(cfg, ctrl, client, sleep, rng, clock, claude, state_path, posts_path, s
             ctype = cl['type']; kind = ctype
         recent_texts = {v.get('reply') for v in state['comments'].values()
                         if v.get('reply') and _dt(v.get('replied_at')) and at - _dt(v['replied_at']) <= TEMPLATE_REUSE}
-        if cl and cl.get('reply'):
+        if kind == 'claim':
+            reply = sanitize(fc['reply'])
+        if not reply and cl and cl.get('reply'):
             cand = sanitize(cl['reply'])
             if reply_ok(cand, facts) and cand not in recent_texts:
                 reply = cand
@@ -744,8 +775,9 @@ def _run(cfg, ctrl, client, sleep, rng, clock, claude, state_path, posts_path, s
                 flagged=bool(x['flag']), flag_reason=x['flag'])
         if tpl_id:
             state['recent_templates'].append({'id': tpl_id, 'at': now_s})
-        _log('replied', c, mid, lang, ctype, reply=reply, source='template' if tpl_id else 'claude',
-             flagged=bool(x['flag']), flag_reason=x['flag'])
+        _log('replied', c, mid, lang, ctype, reply=reply,
+             source='factcheck' if x.get('factcheck') else ('template' if tpl_id else 'claude'),
+             factcheck=x.get('factcheck'), flagged=bool(x['flag']), flag_reason=x['flag'])
         summary['replied'] += 1; summary['flagged'] += bool(x['flag'])
         done += 1; per_post[mid] = per_post.get(mid, 0) + 1
         save_state(state_path, state)

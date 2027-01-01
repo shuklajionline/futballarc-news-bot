@@ -607,12 +607,12 @@ def _log(action, x=None, **kw):
 
 # =================================================================== main
 
-def run(cfg, ctrl=None, client=None, sleep=None, rng=None, clock=None, claude=None, state_path=None):
+def run(cfg, ctrl=None, client=None, sleep=None, rng=None, clock=None, claude=None, state_path=None, factcheck=None):
     """One pass over recent comments on our videos. Never raises."""
     summary = {'checked': 0, 'replied': 0, 'held': 0, 'flagged': 0, 'skipped': 0, 'units_used': 0}
     try:
         _run(cfg or {}, ctrl if ctrl is not None else common.load_control(), client, sleep or time.sleep,
-             rng or random.Random(), clock or common.now, claude, state_path or STATE_F, summary)
+             rng or random.Random(), clock or common.now, claude, state_path or STATE_F, summary, factcheck)
     except Exception as e:
         log.warning('yt_comments: step failed (%s), skipped this run', type(e).__name__)
         summary['error'] = type(e).__name__
@@ -620,7 +620,10 @@ def run(cfg, ctrl=None, client=None, sleep=None, rng=None, clock=None, claude=No
     return summary
 
 
-def _run(cfg, ctrl, client, sleep, rng, clock, claude, state_path, summary):
+def _run(cfg, ctrl, client, sleep, rng, clock, claude, state_path, summary, factcheck=None):
+    if factcheck is None:
+        import factcheck as _fc
+        factcheck = _fc.check_claim
     st = settings(ctrl)
     if not st['enabled']:
         summary['off'] = 'disabled in control.json'; return
@@ -642,7 +645,7 @@ def _run(cfg, ctrl, client, sleep, rng, clock, claude, state_path, summary):
         use = st.get('use_claude', True) and bool(common.secret('ANTHROPIC_API_KEY'))
         claude = claude_reply if use else (lambda *a, **k: None)
     try:
-        _work(cfg, st, client, channel, at, state, state_path, sleep, rng, clock, claude, summary)
+        _work(cfg, st, client, channel, at, state, state_path, sleep, rng, clock, claude, summary, factcheck)
     except QuotaLow as e:
         summary['stopped'] = 'quota_low'
         log.warning('yt_comments: quota low (%s), stopping for today', e)
@@ -657,7 +660,7 @@ def _run(cfg, ctrl, client, sleep, rng, clock, claude, state_path, summary):
     log.info('yt_comments: %s', summary)
 
 
-def _work(cfg, st, client, channel, at, state, state_path, sleep, rng, clock, claude, summary):
+def _work(cfg, st, client, channel, at, state, state_path, sleep, rng, clock, claude, summary, factcheck=None):
     started = time.monotonic()
     since = at - COMMENT_MAX_AGE
     threads = client.threads(channel, since=since)
@@ -759,11 +762,24 @@ def _work(cfg, st, client, channel, at, state, state_path, sleep, rng, clock, cl
         rlang = lang if lang in T.LANGS else 'en'
         link = full_video_link(x['info'], videos) if kind == 'video' else None
         facts = video_facts(x['info'], rlang, link)
-        if (x['info'] or {}).get('story') and kind in ('question', 'disagreement', 'recheck', 'unknown'):
+        if (x['info'] or {}).get('story') and kind in ('question', 'disagreement', 'recheck', 'unknown', 'claim'):
             kind = 'story_skip'  # a story video: templates can't talk about the story itself (Claude may)
+        fc = None
+        if kind == 'claim':   # a factual claim: answer only with checked data, never a generic line
+            try:
+                fc = factcheck(x['text'], {**facts, 'caption': ((x['info'] or {}).get('title', '') + '\n' +
+                                                              (x['info'] or {}).get('description', ''))[:800]},
+                               rlang, st['tone'], cfg)
+            except Exception as e:
+                log.warning('yt_comments: fact check failed (%s: %s)', type(e).__name__, str(e)[:80])
+                fc = None
+            if not fc:
+                _record(state, x, C.clean_excerpt(x['text']), flagged=True, flag_reason='needs a fact check')
+                _log('flagged', x, reason='factual claim, no checked data to answer with')
+                summary['flagged'] += 1; summary['skipped'] += 1; save_state(state_path, state); continue
         cl = None
         try:
-            cl = claude(x['text'], ctype, lang, {**facts, '_title': (x['info'] or {}).get('title', ''),
+            cl = None if fc else claude(x['text'], ctype, lang, {**facts, '_title': (x['info'] or {}).get('title', ''),
                                                  '_description': (x['info'] or {}).get('description', ''),
                                                  '_kind': x['vkind'], '_story': (x['info'] or {}).get('story')},
                         st['tone'], cfg)
@@ -783,7 +799,9 @@ def _work(cfg, st, client, channel, at, state, state_path, sleep, rng, clock, cl
         recent_texts = {v.get('reply') for v in state['comments'].values()
                         if v.get('reply') and C._dt(v.get('replied_at')) and at - C._dt(v['replied_at']) <= C.TEMPLATE_REUSE}
         reply, tpl_id = None, None
-        if cl and cl.get('reply'):
+        if fc:
+            reply = sanitize(fc['reply'], link)
+        if not reply and cl and cl.get('reply'):
             cand = sanitize(cl['reply'], link)
             if reply_ok(cand, link) and cand not in recent_texts:
                 reply = cand
@@ -820,7 +838,8 @@ def _work(cfg, st, client, channel, at, state, state_path, sleep, rng, clock, cl
                 flagged=bool(x['flag']), flag_reason=x['flag'])
         if tpl_id:
             state['recent_templates'].append({'id': tpl_id, 'at': now_s})
-        _log('replied', x, reply=reply, source='template' if tpl_id else 'claude',
+        _log('replied', x, reply=reply, source='factcheck' if fc else ('template' if tpl_id else 'claude'),
+             verdict=(fc or {}).get('verdict'),
              flagged=bool(x['flag']), flag_reason=x['flag'])
         summary['replied'] += 1; summary['flagged'] += bool(x['flag'])
         done += 1; per_video[vid] = per_video.get(vid, 0) + 1

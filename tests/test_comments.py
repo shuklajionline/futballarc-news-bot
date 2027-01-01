@@ -86,7 +86,7 @@ class Base(unittest.TestCase):
         self.p1.stop(); self.p2.stop()
         shutil.rmtree(self.dir, ignore_errors=True)
 
-    def go(self, graph, posts=None, ctrl=None, claude=None, seed=1, catchup=False):
+    def go(self, graph, posts=None, ctrl=None, claude=None, seed=1, catchup=False, factcheck=None):
         posts = posts if posts is not None else [post()]
         self.posts.write_text(json.dumps(posts), encoding='utf-8')
         graph.posts = posts
@@ -95,7 +95,8 @@ class Base(unittest.TestCase):
                                               'catchup_done': NOW.isoformat()}), encoding='utf-8')
         return C.run({'caption': {'model': 'claude-opus-5-6'}}, ctrl if ctrl is not None else {'comments': {}},
                      client=graph, sleep=self.sleeps.append, rng=random.Random(seed), clock=lambda: NOW,
-                     claude=claude or (lambda *a, **k: None), state_path=self.state, posts_path=self.posts)
+                     claude=claude or (lambda *a, **k: None), state_path=self.state, posts_path=self.posts,
+                     factcheck=factcheck or (lambda *a, **k: None))
 
     def saved(self):
         s = json.loads(self.state.read_text(encoding='utf-8'))
@@ -139,7 +140,7 @@ class TestClassify(unittest.TestCase):
         self.assertEqual(C.detect_lang('Is this deal done?'), 'en')
 
     def test_subkinds(self):
-        self.assertEqual(C.classify('How much is the fee?')[2], 'unknown')
+        self.assertEqual(C.classify('How much is the fee?')[2], 'claim')  # a fact question needs data
         self.assertEqual(C.classify('where is the full video')[2], 'video')
         self.assertEqual(C.classify('fake, Romano just confirmed he signed')[1], 'recheck requested')
         self.assertEqual(C.classify('fake, see https://bbc.co.uk/sport/x')[1], 'recheck requested')
@@ -197,7 +198,7 @@ class TestRun(Base):
         self.assertEqual(len(with_link), 1)
 
     def test_caps(self):
-        many = [cm(f'Is deal {i} done?') for i in range(12)]
+        many = [cm(f'Is deal {chr(65 + i)} done?') for i in range(12)]
         g = FakeGraph({'M1': many[:4], 'M2': many[4:8], 'M3': many[8:]})
         posts = [post('M1'), post('M2'), post('M3')]
         s = self.go(g, posts=posts, ctrl={'comments': {'per_run_cap': 5}})
@@ -217,8 +218,8 @@ class TestRun(Base):
         self.assertEqual(s3.get('stopped'), 'daily_cap')
 
     def test_sleep_budget_stops_early(self):
-        g = FakeGraph({'M1': [cm(f'Is {i} done?') for i in range(3)], 'M2': [cm(f'Is {i} ok?') for i in range(3)],
-                       'M3': [cm(f'Is {i} real?') for i in range(3)], 'M4': [cm(f'Is {i} true?') for i in range(3)]})
+        g = FakeGraph({'M1': [cm(f'Is {chr(65 + i)} done?') for i in range(3)], 'M2': [cm(f'Is {chr(65 + i)} ok?') for i in range(3)],
+                       'M3': [cm(f'Is {chr(65 + i)} real?') for i in range(3)], 'M4': [cm(f'Is {chr(65 + i)} true?') for i in range(3)]})
         with mock.patch.object(C, 'SLEEP_BUDGET', 100):
             s = self.go(g, posts=[post(m) for m in ('M1', 'M2', 'M3', 'M4')], ctrl={'comments': {'per_run_cap': 12}})
         self.assertLessEqual(sum(self.sleeps), 100)
@@ -262,12 +263,21 @@ class TestRun(Base):
         plain = json.loads(self.posts.read_text(encoding='utf-8'))
         self.assertEqual(plain[0]['caption'], 'x')  # the post is not edited
 
-    def test_plain_disagreement_not_flagged(self):
+    def test_plain_disagreement_gets_a_data_backed_reply(self):
+        c = cm('this is fake')
+        g = FakeGraph({'M1': [c]})
+        fc = lambda *a, **k: {'claim': 'post is fake', 'verdict': 'wrong', 'reply': 'Fair to ask! BBC Sport and Romano both reported it on 31 Dec 👀',
+                              'evidence_used': [{'fact': 'reported 31 Dec', 'source': 'BBC Sport'}]}
+        self.go(g, factcheck=fc)
+        self.assertFalse(self.saved()['comments'][c['id']]['flagged'])
+        self.assertEqual(len(g.replies), 1)
+
+    def test_plain_disagreement_without_data_is_flagged_not_answered(self):
         c = cm('this is fake')
         g = FakeGraph({'M1': [c]})
         self.go(g)
-        self.assertFalse(self.saved()['comments'][c['id']]['flagged'])
-        self.assertEqual(len(g.replies), 1)
+        self.assertTrue(self.saved()['comments'][c['id']]['flagged'])
+        self.assertEqual(g.replies, [])
 
     def test_template_variety_24h(self):
         cs = [cm('love this page, keep it up') for _ in range(9)]
