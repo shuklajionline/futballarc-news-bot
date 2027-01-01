@@ -205,7 +205,10 @@
     "xabi alonso": "Q208104",
     "wesley fofana": null,
     "l'entraîneur": null,
-    "zum vorbereitungsstart fcn": null
+    "zum vorbereitungsstart fcn": null,
+    "zakaria aboukhlal": "Q56257819",
+    "al-arabi sc": null,
+    "lensois wesley saïd": null
   },
   "entity": {
     "Q135950093": {
@@ -2057,6 +2060,29 @@
       "manager": true,
       "p18": [
         "Los Caminos del fútbol. Xabi Alonso (39666778464) (cropped).jpg"
+      ]
+    },
+    "Q56257819": {
+      "_t": 1798828344.5120132,
+      "qid": "Q56257819",
+      "footballer": true,
+      "name": "Zakaria Aboukhlal",
+      "sitelinks": 37,
+      "clubs_now": [
+        "Torino FC",
+        "Morocco men's national football team"
+      ],
+      "nationality": [
+        "Morocco",
+        "Netherlands"
+      ],
+      "nat_qids": [
+        "Q1028",
+        "Q55"
+      ],
+      "manager": false,
+      "p18": [
+        "Aboukhlal asse tfc 2425.png"
       ]
     }
   },
