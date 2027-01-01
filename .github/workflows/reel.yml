@@ -17,7 +17,7 @@ permissions:
   contents: write                 # to commit state/ and media/reels back
 
 concurrency:
-  group: news-bot                 # SAME group as news-bot.yml: never overlaps the main bot
+  group: reel                     # own group, so it never cancels the main bot's next waiting run
   cancel-in-progress: false
 
 jobs:

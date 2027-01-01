@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write                 # to commit state/, logs/ and media/ back
+  actions: write                  # fallback: lets a run start the next run
 
 concurrency:
   group: news-bot                 # never two runs at once (no double posts)
@@ -27,7 +28,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 55               # includes up to 30 min waiting for the next slot (fallback)
     steps:
       - uses: actions/checkout@v4
 
@@ -86,3 +87,28 @@ jobs:
           if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
           git commit -q -m "bot: state $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done
+
+      # Fallback while GitHub's own schedule isn't firing: wait for the next :02/:32
+      # and start the next run with GitHub's built-in token. It switches itself off
+      # as soon as a real "schedule" run has happened in the last 45 minutes, and it
+      # never starts a second chain if another run is already waiting or running.
+      - name: Start the next run (fallback)
+        if: always() && inputs.dry_run != true && inputs.check_instagram != true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          api() { curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$@"; }
+          W="https://api.github.com/repos/$REPO/actions/workflows/news-bot.yml"
+          last=$(api "$W/runs?event=schedule&per_page=1" | python -c "import sys,json;r=json.load(sys.stdin).get('workflow_runs',[]);print(r[0]['created_at'] if r else '')")
+          if [ -n "$last" ] && [ $(( $(date -u +%s) - $(date -u -d "$last" +%s) )) -lt 2700 ]; then
+            echo "GitHub's schedule is working (last scheduled run $last). No fallback needed."; exit 0; fi
+          busy=$(api "$W/runs?per_page=20" | python -c "import sys,json,os;me=int(os.environ['GITHUB_RUN_ID']);print(sum(1 for r in json.load(sys.stdin).get('workflow_runs',[]) if r['id']!=me and r['status'] in ('queued','in_progress','waiting','pending','requested')))")
+          if [ "$busy" != "0" ]; then echo "Another run is already queued or running; not starting one."; exit 0; fi
+          m=$(date -u +%-M); s=$(date -u +%-S)
+          if [ $m -lt 2 ]; then t=2; elif [ $m -lt 32 ]; then t=32; else t=62; fi
+          wait=$(( (t - m) * 60 - s )); [ $wait -lt 60 ] && wait=$(( wait + 1800 ))
+          echo "Waiting $wait s for the next slot, then starting the next run."
+          sleep $wait
+          code=$(api -o /dev/null -w "%{http_code}" -X POST "$W/dispatches" -d '{"ref":"main"}')
+          echo "dispatch answered HTTP $code"; [ "$code" = "204" ]
