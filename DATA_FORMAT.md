@@ -68,3 +68,20 @@ Every line has `at` and `kind`:
 | `token_refresh` | `ok, saved_back, expires` |
 
 Later phases add new `kind` values. They never change or remove these.
+
+## control.json additions (panel)
+The admin panel (`panel/`, served on GitHub Pages) edits `control.json` through the GitHub contents API. Every write is one commit with the message `panel: <change>`, the file is saved pretty-printed (2 spaces), and a conflict (file changed meanwhile) is re-read and retried once. New keys; readers must treat every one of them as optional:
+
+| key | type | default | meaning |
+|---|---|---|---|
+| `change_log` | `[{at, change}]` | `[]` | one entry per panel write (ISO UTC time, short description); only the last 200 are kept |
+| `reels_per_day` | int | `1` | Reels (phase 2) to publish per day |
+| `voice` | string or `null` | `null` | voice name for Reels voiceovers; `null` means the Reels default |
+| `comments` | object | see below | comment-reply settings (phase 4) |
+| `notes` | `[{at, text}]` | `[]` | free-text instructions from the panel (key already reserved above; the panel appends `{at, text}` objects) |
+
+`comments`: `{"enabled": false, "tone": "friendly" | "banter" | "neutral", "daily_cap": 30, "blocked_words": []}`.
+
+The panel also writes the existing keys `paused`, `mode`, `posts_per_day`, `window_ist`, `min_score`, `block`, `boost`, `skip_ids` (Skip) and `post_next` (Post this next). **Nothing in `notes` or any other panel setting may switch off the three-check fact-check, the reliable-outlet rule or the photo-licence rules.**
+
+The panel reads (when present) `state/reels.json` (list or `{id: record}`; uses `id, player, status_label, video, cover, voice, voice_file, script, caption, permalink, published_at, insights.views`) and `state/comments.json` (list of `{comment_id, media_id, type, text_excerpt, reply, replied_at, hidden, flagged}`). Missing files show "not active yet".

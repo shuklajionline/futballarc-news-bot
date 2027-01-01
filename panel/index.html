@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080A12">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Football Arc · Bot panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">FA</span>
+    <div>
+      <div class="brand-name">The Football Arc</div>
+      <div class="brand-sub">news bot panel</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="btn-refresh" class="btn ghost small" type="button" aria-label="Reload data">↻</button>
+    <button id="btn-connect" class="btn small" type="button">Connect</button>
+  </div>
+</header>
+
+<div id="statusbar" class="statusbar">Loading…</div>
+
+<nav class="tabs" id="tabs" role="tablist">
+  <button role="tab" data-tab="posts" class="active">Posts</button>
+  <button role="tab" data-tab="queue">Queue</button>
+  <button role="tab" data-tab="reels">Reels</button>
+  <button role="tab" data-tab="voice">Voice</button>
+  <button role="tab" data-tab="skipped">Skipped</button>
+  <button role="tab" data-tab="checks">Fact checks</button>
+  <button role="tab" data-tab="comments">Comments</button>
+  <button role="tab" data-tab="stats">Stats</button>
+  <button role="tab" data-tab="control">Control</button>
+</nav>
+
+<main id="main">
+  <section id="tab-posts" class="tab active"></section>
+  <section id="tab-queue" class="tab"></section>
+  <section id="tab-reels" class="tab"></section>
+  <section id="tab-voice" class="tab"></section>
+  <section id="tab-skipped" class="tab"></section>
+  <section id="tab-checks" class="tab"></section>
+  <section id="tab-comments" class="tab"></section>
+  <section id="tab-stats" class="tab"></section>
+  <section id="tab-control" class="tab"></section>
+</main>
+
+<!-- Connect screen -->
+<div id="connect" class="overlay" hidden>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2>Connect to GitHub</h2>
+      <button class="btn ghost small" type="button" id="connect-close" aria-label="Close">✕</button>
+    </div>
+    <div id="connect-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
