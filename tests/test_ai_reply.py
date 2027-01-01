@@ -210,3 +210,10 @@ class TestSecondRealRun(unittest.TestCase):
             A.gather_evidence(NGUMOHA_COMMENT, NGUMOHA_CAPTION, None, stats=NGUMOHA_STATS)
         self.assertIn('Rio Ngumoha', seen)
         self.assertNotIn('Rio', seen)
+
+
+class TestLiveRunReply(unittest.TestCase):
+    def test_trailing_our_post_said_is_blocked(self):
+        facts = A.gather_evidence(NGUMOHA_COMMENT, NGUMOHA_CAPTION, 'Rio Ngumoha', stats=NGUMOHA_STATS, news=NGUMOHA_NEWS)
+        bad = {'verdict': 'right', 'reply': 'Right on \U0001f605 445 PL minutes, but only 4 starts. Our post said Bayern lost at home to Slavia...'}
+        self.assertIsNone(A.judge(NGUMOHA_COMMENT, facts, FakeLLM(bad), stats=NGUMOHA_STATS))

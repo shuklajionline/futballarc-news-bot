@@ -131,7 +131,7 @@ Answer with JSON only: {{"verdict": "...", "reply": "..."}}"""
 
 EXAMPLES = {
     'right': 'comment "Saka IS playing loads, what are you on about" -> {"verdict": "right", "reply": "Fair shout 😅 '
-             '1,200 PL minutes says you\'re spot on. [then one short line about what OUR post said, from the facts]"}',
+             '1,200 PL minutes says you\'re spot on, even if plenty came off the bench."}',
     'wrong': 'comment "Saka isn\'t even playing" -> {"verdict": "wrong", "reply": "He\'s on 1,200 PL minutes this season, '
              'so he\'s definitely playing 😅 Arsenal fans would riot otherwise."}',
     None: 'comment "Arsenal should sell Saka and buy two wingers" -> {"verdict": "opinion", "reply": "Bold 😂 Reports say '
@@ -249,8 +249,10 @@ def _parse(raw):
 
 def _guard(out, comment, facts):
     reply = out['reply']
-    if not reply or len(reply) > 280 or re.search(r'https?://|www\.|#\w|@\w|\bfacts?\b', reply, re.I):
+    if not reply or len(reply) > 280 or re.search(r'https?://|www\.|#\w|@\w|\bfacts?\b|our post (said|says)', reply, re.I):
         return None
+    if reply.rstrip().endswith(('...', '\u2026')):
+        return None   # trailing off mid-thought
     evidence = '\n'.join(facts)
     if not factcheck.numbers_backed(reply, evidence, comment):
         log.info('ai_reply: reply dropped, it had a number not in the data')
