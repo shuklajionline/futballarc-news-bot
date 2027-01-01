@@ -52,6 +52,22 @@ jobs:
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then python bot.py run --dry-run; else python bot.py run; fi
 
+      - name: Show ranking on the run page
+        if: always()
+        run: |
+          f=$(ls -t out/*/ranking.md 2>/dev/null | head -1)
+          [ -n "$f" ] && cat "$f" >> "$GITHUB_STEP_SUMMARY" || echo "no ranking this run" >> "$GITHUB_STEP_SUMMARY"
+          tail -n 25 logs/bot.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+      - name: Keep this run's posts as a download (7 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: posts-${{ github.run_number }}
+          path: out/
+          retention-days: 7
+          if-no-files-found: ignore
+
       - name: Save state back to the repo
         if: always()
         run: |
