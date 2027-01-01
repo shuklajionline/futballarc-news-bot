@@ -145,7 +145,14 @@
     "big change": null,
     "córdoba": null,
     "cádiz": null,
-    "velodromo di montichiari": null
+    "velodromo di montichiari": null,
+    "gonçalo ramos": "Q60621615",
+    "da pio": null,
+    "franjo ivanovic": "Q121535913",
+    "gianni bruno": "Q1032681",
+    "transferts": null,
+    "driouech": null,
+    "canós": "Q20977918"
   },
   "entity": {
     "Q135950093": {
@@ -1437,6 +1444,93 @@
       "footballer": false,
       "name": "Cádiz",
       "sitelinks": 114
+    },
+    "Q60621615": {
+      "_t": 1798810350.045177,
+      "qid": "Q60621615",
+      "footballer": true,
+      "name": "Gonçalo Ramos",
+      "sitelinks": 47,
+      "clubs_now": [
+        "AC Milan",
+        "Portugal men's national football team"
+      ],
+      "nationality": [
+        "Portugal"
+      ],
+      "nat_qids": [
+        "Q45"
+      ],
+      "manager": false,
+      "p18": [
+        "Gonçalo Ramos USMNT v Portugal Mar 31 2026-32 (cropped).jpg"
+      ]
+    },
+    "Q121535913": {
+      "_t": 1798810350.0453122,
+      "qid": "Q121535913",
+      "footballer": true,
+      "name": "Franjo Ivanović",
+      "sitelinks": 17,
+      "clubs_now": [
+        "S.L. Benfica"
+      ],
+      "nationality": [
+        "Croatia"
+      ],
+      "nat_qids": [
+        "Q224"
+      ],
+      "manager": false,
+      "p18": []
+    },
+    "Q1032681": {
+      "_t": 1798810350.045334,
+      "qid": "Q1032681",
+      "footballer": true,
+      "name": "Gianni Bruno",
+      "sitelinks": 16,
+      "clubs_now": [
+        "KAA Gent"
+      ],
+      "nationality": [
+        "Belgium"
+      ],
+      "nat_qids": [
+        "Q31"
+      ],
+      "manager": false,
+      "p18": [
+        "Gianni Bruno 2016 (cropped).jpg"
+      ]
+    },
+    "Q47800896": {
+      "_t": 1798810351.3658059,
+      "qid": "Q47800896",
+      "footballer": false,
+      "name": "Transfers",
+      "sitelinks": 3
+    },
+    "Q20977918": {
+      "_t": 1798810351.3658133,
+      "qid": "Q20977918",
+      "footballer": true,
+      "name": "Sergi Canós",
+      "sitelinks": 24,
+      "clubs_now": [
+        "Valencia CF",
+        "Brentford F.C."
+      ],
+      "nationality": [
+        "Spain"
+      ],
+      "nat_qids": [
+        "Q29"
+      ],
+      "manager": false,
+      "p18": [
+        "2012 2013 - Sergi Canós - Flickr - Castroquini-FCB.jpg"
+      ]
     }
   },
   "photos": {
