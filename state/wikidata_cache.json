@@ -171,7 +171,13 @@
     "robinio vaz": "Q131826846",
     "maguire": null,
     "shaw": null,
-    "poch": null
+    "poch": null,
+    "mohamed sylla": null,
+    "mauricio pochettino": "Q313000",
+    "morten hjulmand": "Q55761514",
+    "lamine yamal": "Q113704154",
+    "corum ma": null,
+    "caos stankovic": null
   },
   "entity": {
     "Q135950093": {
@@ -1675,6 +1681,67 @@
       "footballer": false,
       "name": "Poch",
       "sitelinks": 4
+    },
+    "Q313000": {
+      "_t": 1798815767.0880594,
+      "qid": "Q313000",
+      "footballer": true,
+      "name": "Mauricio Pochettino",
+      "sitelinks": 64,
+      "clubs_now": [],
+      "nationality": [
+        "Argentina"
+      ],
+      "nat_qids": [
+        "Q414"
+      ],
+      "manager": true,
+      "p18": [
+        "Mauricio Pochettino USMNT v Belgium Mar 28 2026-2.jpg"
+      ]
+    },
+    "Q55761514": {
+      "_t": 1798815767.0882225,
+      "qid": "Q55761514",
+      "footballer": true,
+      "name": "Morten Hjulmand",
+      "sitelinks": 35,
+      "clubs_now": [
+        "Atlético Madrid",
+        "Denmark men's national football team"
+      ],
+      "nationality": [
+        "Denmark"
+      ],
+      "nat_qids": [
+        "Q35"
+      ],
+      "manager": false,
+      "p18": [
+        "Morten Hjulmand, FC Admira Wacker Mödling vs. LASK Linz 2018-08-12.jpg",
+        "MortenHjulmandSporting24.jpg"
+      ]
+    },
+    "Q113704154": {
+      "_t": 1798815767.0882478,
+      "qid": "Q113704154",
+      "footballer": true,
+      "name": "Lamine Yamal",
+      "sitelinks": 103,
+      "clubs_now": [
+        "Spain men's national football team",
+        "FC Barcelona"
+      ],
+      "nationality": [
+        "Spain"
+      ],
+      "nat_qids": [
+        "Q29"
+      ],
+      "manager": false,
+      "p18": [
+        "Lamine Yamal Argentina v Spain 19 July 2026-214 (new cropped).jpg"
+      ]
     }
   },
   "photos": {
