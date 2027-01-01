@@ -196,5 +196,82 @@
     ],
     "story_latest": "2027-01-01T12:53:31+00:00",
     "created": "2027-01-01T13:02:17.508665+00:00"
+  },
+  "20270101-1904-reel-max_dowman": {
+    "id": "20270101-1904-reel-max_dowman",
+    "type": "reel",
+    "story_id": "Q130442747-official-20261231",
+    "key": "REEL|Q130442747|OFFICIAL|Arsenal",
+    "check_key": "Q130442747|OFFICIAL|Arsenal",
+    "source_id": "20270101-1708-max_dowman",
+    "status": "ready",
+    "status_label": "OFFICIAL",
+    "score": 57.5,
+    "check": "official, 4 reliable outlet(s): Sky Sports, BBC Sport, Fabrizio Romano (via Dave.Sport), L'Equipe",
+    "image": "media/reels/20270101-1904-reel-max_dowman.jpg",
+    "video": "media/reels/20270101-1904-reel-max_dowman.mp4",
+    "cover": "media/reels/20270101-1904-reel-max_dowman.jpg",
+    "caption": "Max Dowman transfer news: it’s official, he’s staying at Arsenal ✅\n\nMax Dowman has signed a new contract with Arsenal. Reported by Sky Sports, BBC Sport, Fabrizio Romano.\n\nFuture superstar or too much hype? Be honest 👇\nSend this to an Arsenal fan 📩\n\nSource: Sky Sports, BBC Sport, Fabrizio Romano (latest report 31 Dec 2026)\nPhoto: Chensiyuan / CC BY-SA 4.0 (cropped, text added), via Wikimedia Commons. This image is shared under the same licence.\n\nFollow @futballarc for transfer news you can actually trust.\n\n#MaxDowman #Arsenal #TransferNews #FootballNews #TheFootballArc",
+    "player": "Max Dowman",
+    "photo": {
+      "title": "File:1 max dowman 2026b (cropped).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/1_max_dowman_2026b_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "width": 1600,
+      "height": 1806,
+      "page": "https://commons.wikimedia.org/wiki/File:1_max_dowman_2026b_(cropped).jpg",
+      "licence": "CC BY-SA 4.0",
+      "artist": "Chensiyuan",
+      "year": 2026,
+      "is_p18": true,
+      "reject": null
+    },
+    "sources": [
+      {
+        "outlet": "Sky Sports",
+        "title": "Dowman signs first professional Arsenal contract after turning 17",
+        "link": "https://www.skysports.com/football/news/11095/13628835/max-dowman-arsenal-midfielder-signs-first-professional-contract-with-gunners-after-turning-17",
+        "published": "2026-12-31T12:00:00+00:00",
+        "lang": "en",
+        "tier": 1
+      },
+      {
+        "outlet": "BBC Sport",
+        "title": "Arsenal's Dowman signs first professional contract",
+        "link": "https://www.bbc.co.uk/sport/football/articles/crq55z5j50vjo?at_medium=RSS&at_campaign=rss",
+        "published": "2026-12-31T12:01:21+00:00",
+        "lang": "en",
+        "tier": 1
+      },
+      {
+        "outlet": "Fabrizio Romano (via Dave.Sport)",
+        "title": "Fabrizio Romano: Max Dowman's big Arsenal contract until 2029",
+        "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5mUTN5OE5JZGw3TFVKSW5aRUNFOTl3OEFXWlJieDdoQ3B0OWFoYUplbTk0dVJseWVqdG0yU2NKNjJjNkxZS1hZUmFURFdYVDB5cHhYVFdwbFJfd1RXMWVxNnJyOFZwaTFibzBZRHNwMmtMVmJtVlFJ?oc=5",
+        "published": "2026-12-31T12:57:30+00:00",
+        "lang": "en",
+        "tier": 1
+      },
+      {
+        "outlet": "L'Equipe",
+        "title": "Max Dowman signe son premier contrat pro avec Arsenal le jour de ses 17 ans",
+        "link": "https://www.lequipe.fr/Football/Actualites/Max-dowman-signe-son-premier-contrat-pro-avec-arsenal-le-jour-de-ses-17-ans/1754018#at_medium=RSS_feeds",
+        "published": "2026-12-31T13:57:56+00:00",
+        "lang": "fr",
+        "tier": 1
+      }
+    ],
+    "story_latest": "2026-12-31T13:57:56+00:00",
+    "created": "2027-01-01T13:35:05.644079+00:00",
+    "script": "It's done. Max Dowman is a Arsenal player. Sky Sports and BBC Sport are reporting it as confirmed, so this one is not a rumour any more. Our call: official. That's as solid as transfer news gets. Good signing for Arsenal, or too much money? Be honest. Follow for transfer news: REAL or FAKE.",
+    "voice": {
+      "voice": "am_michael",
+      "lang": "a",
+      "speed": 1.0,
+      "engine": "kokoro",
+      "model": "hexgrad/Kokoro-82M",
+      "timing": "tokens",
+      "duration": 21.2
+    },
+    "duration": 22.4,
+    "window_general": false
   }
 }
