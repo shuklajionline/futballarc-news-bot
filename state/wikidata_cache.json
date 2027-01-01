@@ -166,7 +166,12 @@
     "angers": null,
     "toulouse": null,
     "championnats": null,
-    "afrique": null
+    "afrique": null,
+    "jack grealish": "Q16056053",
+    "robinio vaz": "Q131826846",
+    "maguire": null,
+    "shaw": null,
+    "poch": null
   },
   "entity": {
     "Q135950093": {
@@ -1615,6 +1620,61 @@
       "footballer": false,
       "name": "Toulouse",
       "sitelinks": 177
+    },
+    "Q16056053": {
+      "_t": 1798813950.8185976,
+      "qid": "Q16056053",
+      "footballer": true,
+      "name": "Jack Grealish",
+      "sitelinks": 59,
+      "clubs_now": [
+        "Everton F.C.",
+        "Manchester City F.C."
+      ],
+      "nationality": [
+        "Republic of Ireland",
+        "England"
+      ],
+      "nat_qids": [
+        "Q27",
+        "Q21"
+      ],
+      "manager": false,
+      "p18": [
+        "ManCity20240722-017 (cropped).jpg"
+      ]
+    },
+    "Q131826846": {
+      "_t": 1798813950.8187606,
+      "qid": "Q131826846",
+      "footballer": true,
+      "name": "Robinio Vaz",
+      "sitelinks": 15,
+      "clubs_now": [],
+      "nationality": [
+        "France"
+      ],
+      "nat_qids": [
+        "Q142"
+      ],
+      "manager": false,
+      "p18": [
+        "Vaz asse om cdf 2024.png"
+      ]
+    },
+    "Q4274203": {
+      "_t": 1798813951.4620407,
+      "qid": "Q4274203",
+      "footballer": false,
+      "name": "Maguire",
+      "sitelinks": 8
+    },
+    "Q1905430": {
+      "_t": 1798813951.4620447,
+      "qid": "Q1905430",
+      "footballer": false,
+      "name": "Poch",
+      "sitelinks": 4
     }
   },
   "photos": {
