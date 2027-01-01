@@ -4,7 +4,7 @@
     "story_id": "Q313316-fake-20270101",
     "key": "Q313316|FAKE|Manchester United",
     "check_key": "Q313316|FAKE|Manchester United",
-    "status": "ready",
+    "status": "skipped",
     "status_label": "FAKE",
     "score": 69.6,
     "check": "fake, 2 reliable outlet(s): Fabrizio Romano (via TEAMtalk), Marca",
@@ -43,7 +43,8 @@
       }
     ],
     "story_latest": "2027-01-01T10:10:39+00:00",
-    "created": "2027-01-01T11:38:36.123975+00:00"
+    "created": "2027-01-01T11:38:36.123975+00:00",
+    "skip_reason": "wrong FAKE: denial was about another club (Celta), pulled by hand"
   },
   "20270101-1708-max_dowman": {
     "id": "20270101-1708-max_dowman",

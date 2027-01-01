@@ -21,6 +21,7 @@ NOT_OFFICIAL = re.compile(r"approach|talks|interest|contact|\bbid\b|offer|target
 ROUNDUP = re.compile(r"latest news, transfer rumours|gossip|round-?up|deals for \d|\blive\b|as it happened|every .* club|all you need to know|transfer window \d{4}|ratings|predicted", re.I)
 DENIAL = re.compile(r"\bden(y|ies|ied)\b|no truth|nothing ongoing|no talks|not happening|no contact|not true|\bfake\b|nonsense|dismiss(es|ed) (the )?(reports?|rumou?rs?|links?)|shuts? down (rumou?rs?|reports?)|desmient|falso|smentit|smentisc|d[eé]ment|dementiert|ontkent", re.I)
 PROGRESS = re.compile(r"\bagree[sd]?\b|contact|approach|\bata\b|cierra|amarra|chiude|\d+m .{0,25}deal|agreement|here we go|talks|advanced|negotiat|\bbid\b|\boffer|medical|close to|closing in|set to|personal terms|acuerdo|negociaci|oferta|trattativ|accordo|offerta|visite mediche|n[eé]gociation|\baccord|\boffre|verhandl|einigung|angebot|akkoord|onderhandel|\bbod\b", re.I)
+MOVE_FOR = re.compile(r"greenlit|green light|bombshell|\bsign(ing)?\b|\bmove for\b|swoop|target|set to|close in|bid", re.I)
 RENEW = re.compile(r"new (contract|deal)|(first|new) (professional )?contract|extends?|extension|renew|renov|rinnov|prolong|verl[aä]nger|verlengt", re.I)
 DEBATE = re.compile(r"shock|snub|rival|u-turn|betray|\breturn|record|bargain|flop|\bfree\b|controvers|fury|furious|slam|war\b|hijack|stun", re.I)
 
@@ -45,6 +46,12 @@ CLUBS = {
     'Juventus': (['juventus', 'juve'], 3, 'it'), 'Inter': (['inter milan', 'inter '], 2, 'it'), 'AC Milan': (['ac milan', 'milan'], 2, 'it'),
     'Napoli': (['napoli'], 2, 'it'), 'Roma': (['roma'], 1, 'it'), 'Lazio': (['lazio'], 1, 'it'), 'Atalanta': (['atalanta'], 1, 'it'),
     'Como': (['como'], 1, 'it'), 'Fiorentina': (['fiorentina'], 1, 'it'),
+    'Torino': (['torino'], 1, 'it'), 'Bologna': (['bologna'], 1, 'it'), 'Genoa': (['genoa'], 1, 'it'), 'Udinese': (['udinese'], 1, 'it'),
+    'Celta Vigo': (['celta'], 1, 'es'), 'Espanyol': (['espanyol'], 1, 'es'), 'Getafe': (['getafe'], 1, 'es'), 'Osasuna': (['osasuna'], 1, 'es'),
+    'Mallorca': (['mallorca'], 1, 'es'), 'Rayo Vallecano': (['rayo vallecano', 'rayo'], 1, 'es'), 'Alaves': (['alaves', 'alavés'], 1, 'es'),
+    'Werder Bremen': (['werder', 'bremen'], 1, 'de'), 'Freiburg': (['freiburg'], 1, 'de'), 'Hoffenheim': (['hoffenheim'], 1, 'de'),
+    'Nice': (['ogc nice'], 1, 'fr'), 'Lens': (['rc lens'], 1, 'fr'), 'Rennes': (['rennes'], 1, 'fr'),
+    'Besiktas': (['besiktas', 'beşiktaş'], 1, 'tr'), 'Red Star Belgrade': (['red star'], 1, 'rs'),
     'Benfica': (['benfica'], 1, 'pt'), 'Porto': (['porto'], 1, 'pt'), 'Sporting CP': (['sporting'], 1, 'pt'),
     'Ajax': (['ajax'], 1, 'nl'), 'PSV': (['psv'], 1, 'nl'), 'Feyenoord': (['feyenoord'], 1, 'nl'),
     'Club Brugge': (['club brugge', 'brugge'], 1, 'be'), 'Anderlecht': (['anderlecht'], 1, 'be'), 'Genk': (['genk'], 1, 'be'),
@@ -173,8 +180,25 @@ def build_stories(items, cfg, history):
             sources.setdefault(k, i)  # earliest item per outlet
         reliable = [s for s in sources.values() if s['tier'] == 1]
 
+        # clubs
+        now_clubs = [c for c in (club_of_label(l) for l in p.get('clubs_now', [])) if c]
+        mentioned = Counter(c for i in its for c in clubs_in(i['title']))
+        others = [c for c, _ in mentioned.most_common() if c not in now_clubs]
+        renewal = bool(RENEW.search(text_all)) and (not others or not now_clubs)
+        dest = (now_clubs[0] if renewal and now_clubs else (others[0] if others else None))
+        if renewal and not now_clubs:
+            now_clubs = [dest] if dest else []
+        from_club = now_clubs[0] if now_clubs else (p.get('clubs_now') or [None])[0]
+
         official_hits = [i for i in its if i['tier'] == 1 and OFFICIAL.search(i['title']) and not NOT_OFFICIAL.search(i['title'])]
-        denial_hits = [i for i in its if i['tier'] == 1 and DENIAL.search(i['title'])]
+        # a denial only counts if it is about THIS move: it must name the destination club
+        # (a denial about another club, e.g. "agent denies Celta deal", is not a denial of a Man Utd story)
+        denial_hits = [i for i in its if i['tier'] == 1 and DENIAL.search(i['title']) and dest
+                       and dest in clubs_in(i['title'])]
+        if denial_hits and any(i['tier'] == 1 and not DENIAL.search(i['title']) and dest in clubs_in(i['title'])
+                               and (PROGRESS.search(i['title']) or MOVE_FOR.search(i['title']))
+                               and i['published'] > min(d['published'] for d in denial_hits) for i in its):
+            denial_hits = []  # a newer reliable report says the move is on: not FAKE
         if official_hits:
             status, evidence = 'OFFICIAL', official_hits
         elif denial_hits:
@@ -189,15 +213,6 @@ def build_stories(items, cfg, history):
         verified = (status == 'OFFICIAL' and bool(official_hits)) or n_rel >= cfg['min_reliable_outlets']
         reason = f'{status.lower()}, {n_rel} reliable outlet(s): ' + ', '.join(s['outlet'] for s in reliable)
 
-        # clubs
-        now_clubs = [c for c in (club_of_label(l) for l in p.get('clubs_now', [])) if c]
-        mentioned = Counter(c for i in its for c in clubs_in(i['title']))
-        others = [c for c, _ in mentioned.most_common() if c not in now_clubs]
-        renewal = bool(RENEW.search(text_all)) and (not others or not now_clubs)
-        dest = (now_clubs[0] if renewal and now_clubs else (others[0] if others else None))
-        if renewal and not now_clubs:
-            now_clubs = [dest] if dest else []
-        from_club = now_clubs[0] if now_clubs else (p.get('clubs_now') or [None])[0]
 
         latest = max(datetime.fromisoformat(i['published']) for i in its)
         age_h = (t_now - latest).total_seconds() / 3600

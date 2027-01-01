@@ -30,7 +30,7 @@ RELIABLE = re.compile(r"BBC|Sky Sports|Guardian|ESPN|\bGoal\b|Marca|Diario AS|\b
                       r"Mundo Deportivo|Corriere dello Sport|Sky Sport|RMC|De Telegraaf|Het Laatste Nieuws|Sporza", re.I)
 DENIER = re.compile(r"Romano|Di Marzio|Plettenberg|Ornstein|\bclub\b|statement|agent|himself|\bcamp\b|representatives|"
                     r"insists|says|slams|responds|rules out|nothing ongoing|no truth", re.I)
-CONTRA_FAKE = re.compile(r"here we go|\bagreed\b|agreement reached|\bofficial\b|confirmed|complete[sd]? (move|transfer|signing)|"
+CONTRA_FAKE = re.compile(r"here we go|greenlit|green light|bombshell|set to sign|close to|closing in|talks|bid|\bagreed\b|agreement reached|\bofficial\b|confirmed|complete[sd]? (move|transfer|signing)|"
                          r"signs for|has signed|medical", re.I)
 
 

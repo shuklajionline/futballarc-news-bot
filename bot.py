@@ -12,7 +12,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import approve, checks, collect, compose, publish, rank, render, tokens, wiki
-from common import (BOT, DAILY, IST, LOG_JSONL, MEDIA, OUT, STATE, get_logger, kill_switch, load_config,
+from common import (BOT, DAILY, IST, LOG_JSONL, MEDIA, OUT, STATE, fix_mojibake, get_logger, kill_switch, load_config,
                     load_control, log_event, now, read_json, write_json)
 
 log = get_logger()
@@ -251,6 +251,12 @@ def publish_due(cfg, ctrl):
     for v in cands:
         if v['key'] in posted_keys:
             v['status'] = 'skipped'; log_event('story', key=v['key'], player=v['player'], outcome='skipped', reason='duplicate'); continue
+        cap = fix_mojibake(v['caption'])
+        if cap is None:
+            v['status'] = 'skipped'
+            log_event('story', key=v['key'], player=v['player'], outcome='skipped', reason='caption has broken characters')
+            continue
+        v['caption'] = cap
         ok, detail = checks.check3(v)
         if not ok:
             v['status'] = 'skipped'

@@ -127,3 +127,26 @@ def kill_switch():
     if (BOT / 'STOP').exists():
         return 'STOP file present'
     return None
+
+
+# ---------------------------------------------------------------- text safety
+MOJIBAKE_RE = re.compile('\u00e2\u20ac|\u00c3[\u0080-\u00bf\u2018-\u203a]|\u00e2\u0080|\u00f0\u0178|\u00e2\u009d|\u00c2\u00a0|[\udc80-\udcff]|\ufffd')
+
+
+def has_mojibake(text):
+    return bool(MOJIBAKE_RE.search(text or ''))
+
+
+def fix_mojibake(text):
+    """Repair UTF-8 text that was decoded twice (e.g. 'Itâ€™s' -> 'It\u2019s').
+    Returns the repaired text, or None if it can't be repaired safely."""
+    if not has_mojibake(text):
+        return text
+    for enc in ('cp1252', 'latin-1'):
+        try:
+            fixed = text.encode(enc, errors='strict').decode('utf-8', errors='strict')
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            continue
+        if not has_mojibake(fixed):
+            return fixed
+    return None

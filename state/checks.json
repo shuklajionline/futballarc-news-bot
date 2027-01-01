@@ -33,7 +33,7 @@
   "Q313316|FAKE|Manchester United": {
     "player": "Romelu Lukaku",
     "label": "FAKE",
-    "state": "passed",
+    "state": "failed",
     "checks": [
       {
         "n": 1,
@@ -53,6 +53,17 @@
           "Marca: El agente de Lukaku desmiente que haya un acuerdo con el Celta"
         ],
         "contradicted_by": []
+      },
+      {
+        "n": "manual",
+        "at": "2027-01-01T13:15:06.291245+00:00",
+        "ok": false,
+        "sources": [
+          "Marca denial is about Celta, not Manchester United"
+        ],
+        "contradicted_by": [
+          "Fabrizio Romano (via TEAMtalk): Man Utd moving for Lukaku"
+        ]
       }
     ]
   },
