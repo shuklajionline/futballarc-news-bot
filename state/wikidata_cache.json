@@ -184,7 +184,12 @@
     "turkey": null,
     "richarlison": "Q20806743",
     "dijk": null,
-    "coventry": null
+    "coventry": null,
+    "jude bellingham": "Q66241169",
+    "stade brestois brendan chardonnet": null,
+    "winter-zugänge der drittligisten": null,
+    "xabi alonso rogers": null,
+    "landry dimata": "Q26212069"
   },
   "entity": {
     "Q135950093": {
@@ -1842,6 +1847,52 @@
       "footballer": false,
       "name": "Coventry",
       "sitelinks": 106
+    },
+    "Q66241169": {
+      "_t": 1798819341.2035823,
+      "qid": "Q66241169",
+      "footballer": true,
+      "name": "Jude Bellingham",
+      "sitelinks": 82,
+      "clubs_now": [
+        "Real Madrid Club de Fútbol",
+        "England men's national association football team"
+      ],
+      "nationality": [
+        "England"
+      ],
+      "nat_qids": [
+        "Q21"
+      ],
+      "manager": false,
+      "p18": [
+        "Jude Bellingham England v Ghana 23 June 2026-061 (second cropped).jpg"
+      ]
+    },
+    "Q26212069": {
+      "_t": 1798819341.2037005,
+      "qid": "Q26212069",
+      "footballer": true,
+      "name": "Landry Dimata",
+      "sitelinks": 18,
+      "clubs_now": [
+        "RCD Espanyol de Barcelona",
+        "R.S.C. Anderlecht",
+        "Belgium national under-21 football team",
+        "Belgium national under-19 football team",
+        "Belgium national under-17 association football team",
+        "Belgium national under-18 football team"
+      ],
+      "nationality": [
+        "Belgium"
+      ],
+      "nat_qids": [
+        "Q31"
+      ],
+      "manager": false,
+      "p18": [
+        "Landry Dimata.jpg"
+      ]
     }
   },
   "photos": {
