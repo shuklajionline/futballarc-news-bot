@@ -196,3 +196,17 @@ class TestCodeDecides(unittest.TestCase):
                 return next(answers)
         facts = A.gather_evidence(RUDIGER_COMMENT, RUDIGER_CAPTION, 'Antonio Rudiger', stats=[], news=RUDIGER_NEWS)
         self.assertIsNone(A.judge(RUDIGER_COMMENT, facts, Flaky(None)))
+
+
+class TestSecondRealRun(unittest.TestCase):
+    def test_right_verdict_with_undercutting_words_is_blocked(self):
+        facts = A.gather_evidence(NGUMOHA_COMMENT, NGUMOHA_CAPTION, 'Rio Ngumoha', stats=NGUMOHA_STATS, news=NGUMOHA_NEWS)
+        bad = {'verdict': 'right', 'reply': "He's played 445 PL minutes this season, but only 4 starts. Maybe you meant someone else? \U0001f605"}
+        self.assertIsNone(A.judge(NGUMOHA_COMMENT, facts, FakeLLM(bad), stats=NGUMOHA_STATS))
+
+    def test_news_queries_use_full_names_only(self):
+        seen = []
+        with mock.patch.object(A, '_gn', side_effect=lambda q, n=5: seen.append(q) or [f'{q} story']):
+            A.gather_evidence(NGUMOHA_COMMENT, NGUMOHA_CAPTION, None, stats=NGUMOHA_STATS)
+        self.assertIn('Rio Ngumoha', seen)
+        self.assertNotIn('Rio', seen)

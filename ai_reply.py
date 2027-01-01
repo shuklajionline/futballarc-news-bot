@@ -60,9 +60,11 @@ def names_in(text):
 
 
 def gather_evidence(comment, caption, post_player=None, stats=None, news=None):
-    """Numbered facts, each with its source. Nothing here comes from a model."""
+    """Facts, each with its source. Nothing here comes from a model."""
     facts = []
-    for s in (stats if stats is not None else factcheck.fpl_stats([comment, caption, post_player or ''])):
+    if stats is None:
+        stats = factcheck.fpl_stats([comment, caption, post_player or ''])
+    for s in stats:
         facts.append(f"{s['player']} ({s['club']}): {s['pl_minutes']} Premier League minutes, {s['pl_starts']} starts, "
                      f"{s['pl_goals']} goals, {s['pl_assists']} assists this season [{s['source']}]")
     for line in (caption or '').splitlines():
@@ -70,9 +72,11 @@ def gather_evidence(comment, caption, post_player=None, stats=None, news=None):
             facts.append(f'Our post says: {line.strip()} [post caption]')
     if news is None:
         news = []
-        queries = ([post_player] if post_player else []) + names_in(comment)
+        full = [s_['player'] for s_ in (stats or [])] + ([post_player] if post_player else [])
+        queries = full + [n for n in names_in(comment) if ' ' in n or len(n) >= 6]
         for q in list(dict.fromkeys(queries))[:3]:
-            news += [f'{h} [news headline]' for h in _gn(q)]
+            key = q.split()[-1].lower()
+            news += [f'{h} [news headline]' for h in _gn(q) if key in h.lower()]
     facts += news
     return [f for f in dict.fromkeys(facts) if f][:16]
 
@@ -117,12 +121,22 @@ Comment: "{comment}"
 Facts you may use. Use ONLY these facts and numbers. Never add a number that is not written here. Never mention the word "fact":
 {facts}
 {decided}
-Example of the style (different player): comment "Saka isn't even playing" -> {{"verdict": "wrong", "reply": "He's played 1,200 PL minutes this season, so he's definitely playing 😅 Maybe you meant the England squad?"}}
+{example}
 
 Task:
 1. Decide the verdict (if it is decided above, use that one): "right" (the commenter is correct), "wrong" (they are not), "partly" (some of it is right), "opinion" (mainly an opinion with facts inside), or "unknown" (the facts above don't cover it).
 2. Write ONE reply, max 2 short sentences, under 240 characters, in the comment's language. Light football banter, one emoji is fine. Joke about the situation or the club, never about the commenter. If right, admit it with the number. If wrong, correct kindly with the number. If partly, say which part. If opinion, react to each fact with the numbers and end with a short question. Say "reports say" for things a club hasn't confirmed. No links, hashtags or @mentions. If unknown, leave reply empty.
 Answer with JSON only: {{"verdict": "...", "reply": "..."}}"""
+
+
+EXAMPLES = {
+    'right': 'comment "Saka IS playing loads, what are you on about" -> {"verdict": "right", "reply": "Fair shout 😅 '
+             '1,200 PL minutes says you\'re spot on. The point was about his new contract, not game time."}',
+    'wrong': 'comment "Saka isn\'t even playing" -> {"verdict": "wrong", "reply": "He\'s on 1,200 PL minutes this season, '
+             'so he\'s definitely playing 😅 Arsenal fans would riot otherwise."}',
+    None: 'comment "Arsenal should sell Saka and buy two wingers" -> {"verdict": "opinion", "reply": "Bold 😂 Reports say '
+          'his deal runs to 2027, so any sale would cost a fortune. Who are the two wingers?"}',
+}
 
 
 class LocalLLM:
@@ -187,8 +201,9 @@ def _ask(comment, facts, llm, decided=None):
     if decided:
         hint = (f'\nThe verdict is already decided from official numbers: "{decided[0]}". '
                 f'Key point: {decided[1]}. Write the reply for that verdict.\n')
+    ex = EXAMPLES.get(decided[0] if decided else None, EXAMPLES[None])
     prompt = PROMPT.format(comment=comment.replace('"', "'")[:400], facts='\n'.join(f'- {f}' for f in facts),
-                           decided=hint)
+                           decided=hint, example='Example of the style (a different player): ' + ex)
     return llm(prompt)
 
 
@@ -205,7 +220,8 @@ def judge(comment, facts, llm, stats=None):
         if out['verdict'] != decided[0]:
             out['verdict'] = decided[0]      # code wins; the wording must still pass the guards
         low = out['reply'].lower()
-        if decided[0] == 'right' and re.search(r"\b(you'?re|you are) wrong\b|\bnot true\b|\bincorrect\b|\bnope\b", low):
+        if decided[0] == 'right' and re.search(r"\b(you'?re|you are) wrong\b|\bnot true\b|\bincorrect\b|\bnope\b|"
+                                               r"meant someone else|maybe you meant|not quite", low):
             return None                      # wording contradicts the verdict
         if decided[0] == 'wrong' and re.search(r"\b(you'?re|you are) right\b|\bfair (shout|point)\b|\bspot on\b", low):
             return None
