@@ -150,5 +150,50 @@
     ],
     "story_latest": "2027-01-01T05:23:36+00:00",
     "created": "2027-01-01T11:38:36.124373+00:00"
+  },
+  "20270101-1832-artem_dovbyk": {
+    "id": "20270101-1832-artem_dovbyk",
+    "story_id": "Q20066885-deal_not_done-20270101",
+    "key": "Q20066885|DEAL NOT DONE|Valencia",
+    "check_key": "Q20066885|DEAL NOT DONE|Valencia",
+    "status": "ready",
+    "status_label": "DEAL NOT DONE",
+    "score": 51.8,
+    "check": "deal not done, 2 reliable outlet(s): Marca, Fabrizio Romano (via Dave.Sport)",
+    "image": "media/posts/20270101-1832-artem_dovbyk.jpg",
+    "caption": "Artem Dovbyk transfer news: close, but it’s NOT done yet ⏳\n\nValencia are in talks with Roma over Artem Dovbyk. Nothing is signed yet. Reported by Marca, Fabrizio Romano.\n\nGets done or falls apart at the last minute? 👇\nSend this to a Valencia fan 📩\n\nSource: Marca, Fabrizio Romano (latest report 1 Jan 2027)\nPhoto: Original: LittleWhites / Derivative work: Danyele / CC BY-SA 4.0 (cropped, text added), via Wikimedia Commons. This image is shared under the same licence.\n\nFollow @futballarc for transfer news you can actually trust.\n\n#ArtemDovbyk #Valencia #TransferNews #FootballNews #TheFootballArc",
+    "player": "Artem Dovbyk",
+    "photo": {
+      "title": "File:Artem Dovbyk 2025 (cropped).jpeg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Artem_Dovbyk_2025_%28cropped%29.jpeg/960px-Artem_Dovbyk_2025_%28cropped%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 1600,
+      "height": 2240,
+      "page": "https://commons.wikimedia.org/wiki/File:Artem_Dovbyk_2025_(cropped).jpeg",
+      "licence": "CC BY-SA 4.0",
+      "artist": "Original: LittleWhites / Derivative work: Danyele",
+      "year": 2025,
+      "is_p18": false,
+      "reject": null
+    },
+    "sources": [
+      {
+        "outlet": "Marca",
+        "title": "El Valencia ata a Artem Dovbyk",
+        "link": "https://www.marca.com/futbol/valencia/2026/12/31/valencia-ata-artem-dovbyk.html",
+        "published": "2026-12-31T10:59:51+00:00",
+        "lang": "es",
+        "tier": 1
+      },
+      {
+        "outlet": "Fabrizio Romano (via Dave.Sport)",
+        "title": "Fabrizio Romano: Artem Dovbyk's big €17m Valencia deal",
+        "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE04X25La1IxU1ZFVDFRMWpaYnFPUWNPM01YSnF1U2pONGdjTElJWFM0MjZEN0VkdU5OVHlvWXZfUUlBOHBNLVoxaGxFT3htWHVXTFA2VlF1aHQ3OUhvTmpDekppaU1rdUplZWVubFVzU09Ed0JtcFRLNzNHcw?oc=5",
+        "published": "2026-12-31T13:26:57+00:00",
+        "lang": "en",
+        "tier": 1
+      }
+    ],
+    "story_latest": "2027-01-01T12:53:31+00:00",
+    "created": "2027-01-01T13:02:17.508665+00:00"
   }
 }
