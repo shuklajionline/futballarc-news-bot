@@ -208,7 +208,14 @@
     "zum vorbereitungsstart fcn": null,
     "zakaria aboukhlal": "Q56257819",
     "al-arabi sc": null,
-    "lensois wesley saïd": null
+    "lensois wesley saïd": null,
+    "ismael saibari": "Q98784065",
+    "james trafford": "Q107985608",
+    "amad": null,
+    "hammers": null,
+    "cardiff": null,
+    "moylan": null,
+    "toffees": null
   },
   "entity": {
     "Q135950093": {
@@ -2084,6 +2091,76 @@
       "p18": [
         "Aboukhlal asse tfc 2425.png"
       ]
+    },
+    "Q98784065": {
+      "_t": 1798829630.6508565,
+      "qid": "Q98784065",
+      "footballer": true,
+      "name": "Ismael Saibari",
+      "sitelinks": 45,
+      "clubs_now": [
+        "FC Bayern Munich",
+        "Morocco men's national football team"
+      ],
+      "nationality": [
+        "Morocco"
+      ],
+      "nat_qids": [
+        "Q1028"
+      ],
+      "manager": false,
+      "p18": [
+        "Ismael Saibari Brazil V Morocco 13 June 2026-152.jpg"
+      ]
+    },
+    "Q107985608": {
+      "_t": 1798829630.650981,
+      "qid": "Q107985608",
+      "footballer": true,
+      "name": "James Trafford",
+      "sitelinks": 38,
+      "clubs_now": [
+        "Manchester City F.C.",
+        "England men's national association football team"
+      ],
+      "nationality": [
+        "England"
+      ],
+      "nat_qids": [
+        "Q21"
+      ],
+      "manager": false,
+      "p18": [
+        "James Trafford England v Ghana 23 June 2026-027.jpg"
+      ]
+    },
+    "Q25294": {
+      "_t": 1798829631.395375,
+      "qid": "Q25294",
+      "footballer": false,
+      "name": "hammer",
+      "sitelinks": 144
+    },
+    "Q10690": {
+      "_t": 1798829631.3953798,
+      "qid": "Q10690",
+      "footballer": false,
+      "name": "Cardiff",
+      "sitelinks": 164
+    },
+    "Q21504657": {
+      "_t": 1798829631.3953817,
+      "qid": "Q21504657",
+      "footballer": false,
+      "name": "Moylan",
+      "sitelinks": 4
+    },
+    "Q5794": {
+      "_t": 1798829631.395383,
+      "qid": "Q5794",
+      "footballer": false,
+      "name": "Everton F.C.",
+      "sitelinks": 103
     }
   },
   "photos": {
