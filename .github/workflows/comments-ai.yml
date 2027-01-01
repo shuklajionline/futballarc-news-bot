@@ -1,0 +1,79 @@
+# Smart, data-backed replies to factual comments with a FREE model on the runner:
+# Qwen3-4B (Apache-2.0, official GGUF from Qwen/Qwen3-4B-GGUF) via llama.cpp on CPU.
+# No paid API key. Started by the main bot when flagged claims are waiting, or by hand.
+name: comments-ai
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: write the replies to the run page, post nothing"
+        type: boolean
+        default: true
+      force_comment_id:
+        description: "Also (re)consider this comment id (owner-approved follow-up)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: comments-ai
+  cancel-in-progress: false
+
+env:
+  LLAMA_TAG: b13882
+  MODEL_FILE: Qwen3-4B-Q4_K_M.gguf
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests pillow
+      - name: Restore model and llama.cpp
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: llm
+          key: llm-${{ env.LLAMA_TAG }}-${{ env.MODEL_FILE }}
+      - name: Download (first run only)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p llm && cd llm
+          curl -sSfL -o llama.tgz "https://github.com/ggml-org/llama.cpp/releases/download/${LLAMA_TAG}/llama-${LLAMA_TAG}-bin-ubuntu-x64.tar.gz"
+          tar xzf llama.tgz && rm llama.tgz
+          srv=$(find . -name llama-server -type f | head -1); cp "$srv" ./llama-server
+          cp -n $(dirname "$srv")/*.so* . 2>/dev/null || true
+          chmod +x llama-server
+          curl -sSfL -o "$MODEL_FILE" "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/${MODEL_FILE}"
+          ls -la
+      - name: Answer flagged factual comments
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          PAUSE: ${{ vars.PAUSE }}
+          LLAMA_SERVER: llm/llama-server
+          LLM_MODEL: llm/${{ env.MODEL_FILE }}
+          LD_LIBRARY_PATH: ${{ github.workspace }}/llm
+        run: |
+          start=$(date +%s)
+          args=""
+          [ "${{ inputs.dry_run }}" != "false" ] && args="--dry-run"
+          [ -n "${{ inputs.force_comment_id }}" ] && args="$args --force ${{ inputs.force_comment_id }}"
+          python ai_reply.py $args
+          echo "Total job step time: $(( $(date +%s) - start )) s (CPU cores: $(nproc))" >> "$GITHUB_STEP_SUMMARY"
+      - name: Save results
+        if: always() && inputs.dry_run == false
+        run: |
+          git config user.name "futballarc-news-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/ai_replies.json logs/decisions.jsonl 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "bot: AI comment replies $(date -u +%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done

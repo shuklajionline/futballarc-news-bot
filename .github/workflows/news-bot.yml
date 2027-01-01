@@ -51,7 +51,6 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}        # hosts Reel videos as release assets
@@ -90,6 +89,28 @@ jobs:
           if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
           git commit -q -m "bot: state $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done
+
+      # Factual comments flagged this run -> start the free on-runner AI replier.
+      - name: Start AI replies for flagged claims
+        if: always() && inputs.dry_run != true && inputs.check_instagram != true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          n=$(python -c "
+          import json
+          try: c=json.load(open('state/comments.json',encoding='utf-8')).get('comments',[])
+          except Exception: c=[]
+          try: a=json.load(open('state/ai_replies.json',encoding='utf-8'))
+          except Exception: a={}
+          print(sum(1 for r in c if r.get('flagged') and r.get('flag_reason')=='needs a fact check' and not r.get('reply') and r['comment_id'] not in a))")
+          [ "$n" = "0" ] && { echo "No factual comments waiting."; exit 0; }
+          api() { curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$@"; }
+          W="https://api.github.com/repos/$REPO/actions/workflows/comments-ai.yml"
+          busy=$(api "$W/runs?per_page=5" | python -c "import sys,json;print(sum(1 for r in json.load(sys.stdin).get('workflow_runs',[]) if r['status']!='completed'))")
+          [ "$busy" != "0" ] && { echo "AI replier already running."; exit 0; }
+          code=$(api -o /dev/null -w "%{http_code}" -X POST "$W/dispatches" -d '{"ref":"main","inputs":{"dry_run":"false"}}')
+          echo "$n waiting; comments-ai dispatch answered HTTP $code"
 
       # Reels fallback: GitHub's schedule isn't firing, so once a day (after 15:30 IST)
       # start the reel workflow from here if no Reel was built today.

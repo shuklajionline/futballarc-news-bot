@@ -19,7 +19,7 @@ This is the automation for **The Football Arc** Instagram account (**@futballarc
    - Rejected: NC, ND, all-rights-reserved, anything from Getty, Reuters, AP, AFP, PA, Shutterstock or Imago, and files that don't name the player.
    - Credit line: "Photo: creator / licence (cropped, text added), via source", with the same-licence line for BY-SA.
    - If no photo passes: a **text-only card**, never a press photo.
-6. **Caption**: keyword in line 1, the facts with the source, a question that splits fans, "Send this to a … fan", the source with date, the photo credit, the follow line, and exactly 5 hashtags. Templates work without any AI. The Claude API (`claude-opus-5-6`) is optional: with no key, or if the call fails, the template is used and the bot still posts.
+6. **Caption**: keyword in line 1, the facts with the source, a question that splits fans, "Send this to a … fan", the source with date, the photo credit, the follow line, and exactly 5 hashtags. Templates only: no paid AI is used anywhere.
 7. **Publish**:
    - Slots: 17:00, 19:30, 22:00 or 00:30 IST.
    - At most 3 posts a day (`posts_per_day`, up to 4), at least 2 hours apart, inside the 5 PM–1 AM window.
@@ -87,7 +87,6 @@ I chose this flow because it **doesn't need a Facebook Page**. Its token lasts 6
 | `IG_USER_ID` | the Instagram user ID | yes |
 | `GH_SECRETS_TOKEN` | see step 4 | strongly recommended |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | for post alerts and the daily summary (see below) | optional |
-| `ANTHROPIC_API_KEY` | Claude API key from platform.claude.com, for nicer captions | optional |
 
 Secrets are never written to code, logs or commits. GitHub masks them in the run output.
 
@@ -164,21 +163,12 @@ You sign in yourself; nobody else handles your password.
 
 ---
 
-## Data-backed comment replies (optional Claude API key)
-Comments that state or question a **fact** ("Rio IS getting minutes", "he already signed", "this is fake") are answered only with checked data:
-- official Premier League stats from the FPL public API (minutes, starts, goals, assists),
-- a web search by Claude (`claude-opus-5-6`, Anthropic's web search tool), and the post's own sources.
+## Data-backed comment replies (free AI on GitHub, no paid key)
+Comments that state or question a **fact** ("Rio IS getting minutes", "he already signed", "this is fake") never get a generic line.
+1. The main bot run **flags** them ("needs a fact check", shown in the panel).
+2. It then starts the **comments-ai** workflow. That workflow runs **Qwen3-4B** (Apache-2.0, the official `Qwen/Qwen3-4B-GGUF` file) with llama.cpp on the GitHub runner's CPU. It's free: no API key, no credits.
+3. The numbers are fetched **by code**: official Premier League stats from the FPL public API, recent news headlines (Google News), and the post's own caption and sources. The model only judges the comment (right / wrong / partly / opinion) and writes a short, lightly funny reply from those numbered facts.
+4. **Guard:** every number in the reply must appear in the fetched facts or in the comment itself, and a verdict must quote at least one fetched number. Otherwise nothing is posted and the comment stays flagged for you.
+5. Results go to `state/ai_replies.json`. At most 6 replies per run. It never replies twice.
 
-The verdict is right, wrong or partly right, with the numbers, in a light banter tone. Every number must come from the evidence, or the reply is thrown away. **Without a key, or without data, factual claims are flagged in the panel and not answered.** Praise, jokes and simple debate still get template replies.
-
-**Turn it on (your decision, it costs money per reply):**
-```
-ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
-```
-For GitHub Actions you need an API key: create one in the Claude Console (platform.claude.com → API keys), then add it as the repo secret `ANTHROPIC_API_KEY`. Set a monthly spend limit in the Console (Settings → Limits) before switching on.
-
-**Rough cost** at current prices (Opus 5.6: $4 per million input tokens, $20 per million output; web search $10 per 1,000 searches):
-- a fact-checked reply (1–2 searches): about **$0.08–0.10**
-- another reply written by Claude (praise or debate): about **$0.01–0.02**
-- at today's volume (a handful of comments a day): about **$5–10 a month**
-- worst case at the full caps (150 Instagram + 100 YouTube replies a day, 40% of them factual): about **$11 a day, around $340 a month**. Lower `daily_cap` in the panel to limit this.
+GitHub Models (the free hosted option) was retired by GitHub on 30 July 2026, so it can't be used. The model files (~2.6 GB) are cached in Actions after the first download.

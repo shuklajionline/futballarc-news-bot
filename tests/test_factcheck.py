@@ -4,7 +4,6 @@ evidence, and the verdict decides the reply. Nothing calls the real Claude or FP
 import json, random, shutil, sys, tempfile, unittest
 from datetime import timedelta
 from pathlib import Path
-from types import SimpleNamespace
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -21,27 +20,9 @@ FPL = [{'id': 1, 'first_name': 'Rio', 'second_name': 'Ngumoha', 'web_name': 'Ngu
 TEAMS = {'12': 'Liverpool'}
 
 
-class FakeClaude:
-    """Returns a fixed structured answer; records what it was sent."""
-    def __init__(self, answer):
-        self.answer, self.sent = answer, []
-        self.beta = SimpleNamespace(messages=SimpleNamespace(create=self.create))
-
-    def create(self, **kw):
-        self.sent.append(kw)
-        return SimpleNamespace(stop_reason='end_turn',
-                               content=[SimpleNamespace(type='text', text=json.dumps(self.answer))])
-
-
 RIGHT = {'claim': 'Ngumoha is getting minutes', 'verdict': 'right',
          'reply': "Fair shout \U0001f605 441 PL mins so far, but only 4 starts, and that's Plettenberg's point. Enough to keep Bayern away?",
          'evidence_used': [{'fact': '441 Premier League minutes, 4 starts', 'source': 'official FPL data'}]}
-WRONG = {'claim': 'Salah has 20 league goals', 'verdict': 'wrong',
-         'reply': 'Close but not quite \U0001f604 Salah is on 12 PL goals this season, still flying though.',
-         'evidence_used': [{'fact': 'Salah 12 Premier League goals', 'source': 'official FPL data'}]}
-PARTLY = {'claim': 'Ngumoha has started loads and scored 5', 'verdict': 'partly',
-          'reply': 'Half right! He is playing (441 mins) but only 4 starts and 1 PL goal so far \u26bd',
-          'evidence_used': [{'fact': '441 minutes, 4 starts, 1 goal', 'source': 'official FPL data'}]}
 
 
 class TestDetectAndStats(unittest.TestCase):
@@ -60,43 +41,15 @@ class TestDetectAndStats(unittest.TestCase):
         self.assertIn('FPL', s[0]['source'])
 
 
-class TestVerdicts(unittest.TestCase):
-    def run_check(self, answer, comment):
-        fake = FakeClaude(answer)
-        stats = F.fpl_stats([comment, RIO_CAPTION], elements=FPL, teams=TEAMS)
-        out = F.check_claim(comment, {'caption': RIO_CAPTION, 'caption_only': True}, 'en', 'friendly',
-                            {'caption': {'model': 'claude-opus-5-6'}}, stats=stats, client=fake)
-        return out, fake
+class TestGuard(unittest.TestCase):
+    def test_numbers_backed(self):
+        ev = 'Rio Ngumoha: 441 Premier League minutes, 4 starts [FPL]'
+        self.assertTrue(F.numbers_backed('441 mins and 4 starts', ev))
+        self.assertFalse(F.numbers_backed('900 mins', ev))
+        self.assertTrue(F.numbers_backed('on a 2 year deal? 441 mins', ev, comment='sign him on a 2 year contract'))
 
-    def test_ngumoha_commenter_right_with_numbers(self):
-        out, fake = self.run_check(RIGHT, 'Rio IS getting minutes what are you talking about ?')
-        self.assertEqual(out['verdict'], 'right')
-        self.assertIn('441', out['reply']); self.assertIn('4 starts', out['reply'])
-        sent = json.loads(fake.sent[0]['messages'][0]['content'])
-        self.assertEqual(sent['stats'][0]['pl_minutes'], 441)          # real data went to the model
-        self.assertEqual(fake.sent[0]['model'], 'claude-opus-5-6')
-        self.assertEqual(fake.sent[0]['tools'][0]['type'], 'web_search_20260318')
-
-    def test_wrong_claim_corrected_with_number(self):
-        out, _ = self.run_check(WRONG, 'Salah has 20 league goals this season')
-        self.assertEqual(out['verdict'], 'wrong'); self.assertIn('12', out['reply'])
-
-    def test_partly_right(self):
-        out, _ = self.run_check(PARTLY, 'Rio has started loads and scored 5')
-        self.assertEqual(out['verdict'], 'partly'); self.assertIn('4 starts', out['reply'])
-
-    def test_invented_number_is_rejected(self):
-        bad = {**RIGHT, 'reply': 'He has 900 minutes already \U0001f602'}
-        out, _ = self.run_check(bad, 'Rio IS getting minutes')
-        self.assertIsNone(out)
-
-    def test_unknown_verdict_gives_nothing(self):
-        out, _ = self.run_check({'claim': 'x', 'verdict': 'unknown', 'reply': '', 'evidence_used': []}, 'Rio got 3 red cards')
-        self.assertIsNone(out)
-
-    def test_no_key_no_client_returns_none(self):
-        with mock.patch.object(F.common, 'secret', return_value=''):
-            self.assertIsNone(F.check_claim('Rio IS getting minutes', {}, 'en', 'friendly', {}))
+    def test_main_run_never_calls_paid_ai(self):
+        self.assertIsNone(F.check_claim('Rio IS getting minutes', {}, 'en', 'friendly', {}))
 
 
 class TestReplierUsesData(unittest.TestCase):
@@ -126,7 +79,7 @@ class TestReplierUsesData(unittest.TestCase):
         return s, g, c
 
     def test_ngumoha_reply_is_the_data_backed_one(self):
-        s, g, c = self.go(lambda *a, **k: F.validate(RIGHT))
+        s, g, c = self.go(lambda *a, **k: RIGHT)
         self.assertEqual(len(g.replies), 1)
         self.assertIn('441', g.replies[0][1])
         self.assertNotIn("hasn't been reported", g.replies[0][1])
