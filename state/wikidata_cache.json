@@ -189,7 +189,12 @@
     "stade brestois brendan chardonnet": null,
     "winter-zugänge der drittligisten": null,
     "xabi alonso rogers": null,
-    "landry dimata": "Q26212069"
+    "landry dimata": "Q26212069",
+    "neil pierre": "Q135184662",
+    "manuel ugarte": null,
+    "hansi flick": "Q577384",
+    "alexis sánchez": "Q180553",
+    "anfield": null
   },
   "entity": {
     "Q135950093": {
@@ -1893,6 +1898,71 @@
       "p18": [
         "Landry Dimata.jpg"
       ]
+    },
+    "Q135184662": {
+      "_t": 1798821147.486113,
+      "qid": "Q135184662",
+      "footballer": true,
+      "name": "Neil Pierre",
+      "sitelinks": 6,
+      "clubs_now": [
+        "Philadelphia Union"
+      ],
+      "nationality": [
+        "United States"
+      ],
+      "nat_qids": [
+        "Q30"
+      ],
+      "manager": false,
+      "p18": [
+        "NeilPierre (cropped).jpg"
+      ]
+    },
+    "Q577384": {
+      "_t": 1798821147.4862554,
+      "qid": "Q577384",
+      "footballer": true,
+      "name": "Hansi Flick",
+      "sitelinks": 59,
+      "clubs_now": [],
+      "nationality": [
+        "Germany"
+      ],
+      "nat_qids": [
+        "Q183"
+      ],
+      "manager": true,
+      "p18": [
+        "2022 Hansi Flick (cropped).jpg"
+      ]
+    },
+    "Q180553": {
+      "_t": 1798821147.4862914,
+      "qid": "Q180553",
+      "footballer": true,
+      "name": "Alexis Sánchez",
+      "sitelinks": 75,
+      "clubs_now": [
+        "Chile men's national football team"
+      ],
+      "nationality": [
+        "Chile"
+      ],
+      "nat_qids": [
+        "Q298"
+      ],
+      "manager": false,
+      "p18": [
+        "Alexis Sanchez Arsenal Vs Burnley (24736448805) (cropped) (cropped).jpg"
+      ]
+    },
+    "Q45671": {
+      "_t": 1798821148.1099434,
+      "qid": "Q45671",
+      "footballer": false,
+      "name": "Anfield",
+      "sitelinks": 78
     }
   },
   "photos": {
