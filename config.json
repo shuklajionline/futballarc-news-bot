@@ -31,7 +31,7 @@
 
   "instagram": {
     "enabled": false,
-    "api": "instagram",
+    "api": "facebook",
     "graph_version": "v23.0",
     "image_host": "repo",
     "github_repo": "shuklajionline/futballarc-news-bot",
