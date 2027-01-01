@@ -46,6 +46,19 @@ class FakeGraph:
     def username(self):
         return ME
 
+    posts = ()            # set by Base.go(): the bot's posts.json
+    extra_media = ()      # posts/Reels the bot didn't make: dicts with id, caption, timestamp
+
+    def media(self):
+        out = []
+        for p in self.posts:
+            ts = datetime.fromisoformat(p['published_at']).strftime('%Y-%m-%dT%H:%M:%S+0000')
+            out.append({'id': p['media_id'], 'caption': p.get('caption', ''), 'timestamp': ts,
+                        'comments_count': len(self.by_media.get(p['media_id'], []))})
+        for m in self.extra_media:
+            out.append({**m, 'comments_count': len(self.by_media.get(m['id'], []))})
+        return out
+
     def comments(self, mid):
         return list(self.by_media.get(mid, []))
 
@@ -73,8 +86,13 @@ class Base(unittest.TestCase):
         self.p1.stop(); self.p2.stop()
         shutil.rmtree(self.dir, ignore_errors=True)
 
-    def go(self, graph, posts=None, ctrl=None, claude=None, seed=1):
-        self.posts.write_text(json.dumps(posts if posts is not None else [post()]), encoding='utf-8')
+    def go(self, graph, posts=None, ctrl=None, claude=None, seed=1, catchup=False):
+        posts = posts if posts is not None else [post()]
+        self.posts.write_text(json.dumps(posts), encoding='utf-8')
+        graph.posts = posts
+        if not catchup and not self.state.exists():   # most tests: catch-up already done, 48 h window
+            self.state.write_text(json.dumps({'version': 1, 'comments': [], 'recent_templates': [],
+                                              'catchup_done': NOW.isoformat()}), encoding='utf-8')
         return C.run({'caption': {'model': 'claude-opus-5-6'}}, ctrl if ctrl is not None else {'comments': {}},
                      client=graph, sleep=self.sleeps.append, rng=random.Random(seed), clock=lambda: NOW,
                      claude=claude or (lambda *a, **k: None), state_path=self.state, posts_path=self.posts)
@@ -298,7 +316,7 @@ class TestRun(Base):
 
     def test_old_comments_and_old_posts_ignored(self):
         g = FakeGraph({'M1': [cm('Is it done?', hours_ago=50)], 'M9': [cm('Is it done?')]})
-        s = self.go(g, posts=[post('M1'), post('M9', days_ago=8)])
+        s = self.go(g, posts=[post('M1'), post('M9', days_ago=70)])
         self.assertEqual((s['checked'], len(g.replies)), (0, 0))
 
     def test_disabled_and_kill_switch(self):
@@ -408,3 +426,54 @@ class TestGraphClient(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestAllMedia(Base):
+    def test_caption_only_post_question_never_invents_facts(self):
+        g = FakeGraph({'X1': [cm('Is he joining Chelsea?')]})
+        g.extra_media = [{'id': 'X1', 'caption': 'Big news today\n\nSource: Sky Sports (latest report 1 Jan 2027)',
+                          'timestamp': ts(5)}]
+        s = self.go(g, posts=[])
+        self.assertEqual(s['media_with_comments'], 1)
+        self.assertEqual(len(g.replies), 1)
+        msg = g.replies[0][1].lower()
+        self.assertNotIn('official', msg); self.assertNotIn('confirmed', msg)
+
+    def test_story_reel_question_is_not_answered_with_news_templates(self):
+        g = FakeGraph({'S1': [cm('Is this real? When is part 2?')]})
+        g.extra_media = [{'id': 'S1', 'caption': 'THE CLIQ ARC · EPISODE 12\nJasey makes his choice', 'timestamp': ts(3)}]
+        self.go(g, posts=[])
+        self.assertEqual(g.replies, [])
+
+    def test_story_reel_praise_gets_a_light_reply(self):
+        g = FakeGraph({'S2': [cm('This series is fire, love it 🔥')]})
+        g.extra_media = [{'id': 'S2', 'caption': 'Big Match: the night it all changed', 'timestamp': ts(3)}]
+        for seed in range(6):
+            self.state.unlink(missing_ok=True)
+            g.replies = []
+            self.go(g, posts=[], seed=seed)
+            if g.replies:
+                break
+        self.assertTrue(g.replies)
+
+    def test_one_time_catchup_reaches_30_days_then_48h(self):
+        old = cm('Is this confirmed?', hours_ago=24 * 20)
+        g = FakeGraph({'M1': [old]})
+        s = self.go(g, posts=[post(days_ago=25)], catchup=True)
+        self.assertTrue(s['catchup']); self.assertEqual(len(g.replies), 1)
+        self.assertTrue(self.saved().get('catchup_done') or json.loads(self.state.read_text())['catchup_done'])
+        older = cm('Any update?', hours_ago=24 * 10)
+        g2 = FakeGraph({'M1': [older]})
+        s2 = self.go(g2, posts=[post(days_ago=25)])
+        self.assertFalse(s2['catchup']); self.assertEqual(g2.replies, [])
+
+    def test_media_without_comments_not_fetched(self):
+        class Count(FakeGraph):
+            calls = 0
+            def comments(self, mid):
+                Count.calls += 1
+                return super().comments(mid)
+        g = Count({})
+        g.extra_media = [{'id': 'E1', 'caption': 'x', 'timestamp': ts(2)}]
+        self.go(g, posts=[])
+        self.assertEqual(Count.calls, 0)

@@ -24,6 +24,9 @@ DEFAULTS = {'enabled': True, 'tone': 'friendly', 'daily_cap': 150, 'hourly_cap':
             'blocked_words': [], 'use_claude': True}
 POST_MAX_AGE = timedelta(days=7)
 COMMENT_MAX_AGE = timedelta(hours=48)
+CATCHUP_MAX_AGE = timedelta(days=30)   # one-time catch-up window, until a run finishes without hitting a cap
+MEDIA_MAX_AGE = timedelta(days=60)     # posts/Reels older than this are not checked
+STORY_RE = re.compile(r'cliq arc|jasey|big match|forgotten battles?', re.I)
 KEEP_STATE = timedelta(days=30)
 TEMPLATE_REUSE = timedelta(hours=24)
 PER_POST_RUN_CAP = 3          # don't reply to every comment on a big post
@@ -104,6 +107,20 @@ class Graph:
             if after:
                 p['after'] = after
             r = self._call('GET', f'{media_id}/comments', p, 2)
+            out += r.get('data') or []
+            after = ((r.get('paging') or {}).get('cursors') or {}).get('after')
+            if not after or not (r.get('paging') or {}).get('next'):
+                break
+        return out
+
+    def media(self, max_pages=4):
+        """All recent posts and Reels on the account (newest first), up to 100."""
+        out, after = [], None
+        for _ in range(max_pages):
+            p = {'fields': 'id,caption,media_type,timestamp,permalink,comments_count', 'limit': 25}
+            if after:
+                p['after'] = after
+            r = self._call('GET', f'{self.uid}/media', p, 2)
             out += r.get('data') or []
             after = ((r.get('paging') or {}).get('cursors') or {}).get('after')
             if not after or not (r.get('paging') or {}).get('next'):
@@ -339,6 +356,27 @@ def post_facts(post, lang='en'):
             'sources': [f"{_outlet(s['outlet'])} ({(s.get('published') or '')[:10]}): {s.get('title', '')[:140]}" for s in srcs[:6]]}
 
 
+def caption_facts(post, lang='en'):
+    """Facts for a post the bot didn't make: ONLY what its own caption says."""
+    cap = post.get('caption') or ''
+    m = re.search(r'^\s*Source[s]?:\s*(.+)$', cap, re.I | re.M)
+    source, date = None, None
+    if m:
+        line = m.group(1).strip()
+        dm = re.search(r'(\d{1,2}\s+[A-Z][a-z]{2}(?:\s+\d{4})?)', line)
+        date = dm.group(1) if dm else None
+        source = re.sub(r'\(.*?\)', '', line).strip(' .,;-') or None
+    if source and not date:
+        try:
+            d = datetime.fromisoformat(post.get('published_at')).astimezone(common.IST)
+            date = f'{d.day} {T.ES_MONTHS[d.month - 1]}' if lang == 'es' else f'{d.day} {d:%b}'
+        except Exception:
+            date = {'es': 'la fecha del post', 'hi': 'post wale din'}.get(lang, 'the day we posted')
+    return {'player': None, 'label': None, 'club': None, 'source': source, 'date': date, 'status': None,
+            'Status': None, 'video': T.VIDEO_URL, 'sources': [], 'caption': cap[:600],
+            'story': bool(STORY_RE.search(cap)), 'caption_only': True}
+
+
 def sanitize(reply):
     """1-2 short sentences, no hashtags, no @mentions, no links except the full-video link."""
     r = (reply or '').replace('\u2014', ',').replace('\u2013', '-')
@@ -373,14 +411,19 @@ def pick_template(lang, tone, kind, facts, recent, rng, at):
     L = lang if lang in T.TEMPLATES else 'en'
     tone = tone if tone in T.TONES else 'friendly'
     opts = T.TEMPLATES[L][tone][kind]
+    # never use a template that needs a fact we don't have (caption-only posts)
+    usable = [i for i, o in enumerate(opts)
+              if all(facts.get(k) for k in re.findall(r'\{(\w+)\}', o))]
+    if not usable:
+        return None, None
     cutoff = at - TEMPLATE_REUSE
     used = {r['id'] for r in recent if _dt(r.get('at')) and _dt(r['at']) > cutoff}
-    free = [i for i in range(len(opts)) if f'{L}/{tone}/{kind}/{i}' not in used]
+    free = [i for i in usable if f'{L}/{tone}/{kind}/{i}' not in used]
     if not free:
         if kind in ('praise', 'joke', 'debate'):
             return None, None  # never copy-paste thanks; just skip
         last = {r['id']: r['at'] for r in recent}
-        free = [min(range(len(opts)), key=lambda i: last.get(f'{L}/{tone}/{kind}/{i}', ''))]
+        free = [min(usable, key=lambda i: last.get(f'{L}/{tone}/{kind}/{i}', ''))]
     i = rng.choice(free)
     return f'{L}/{tone}/{kind}/{i}', sanitize(opts[i].format(**facts))
 
@@ -396,7 +439,10 @@ CLAUDE_SYSTEM = (
     "players, clubs, fees, dates or contracts beyond the facts given; if the comment asks something the facts do not "
     "cover, say we'll update when there's news. If someone says the post is fake or wrong, stay calm and name the "
     "source and its date from the facts. If the comment is spam, hateful, threatening or harassing, set type to spam "
-    "or hate and leave reply empty. If no reply is needed, set skip to true. Answer only with the JSON schema.")
+    "or hate and leave reply empty. If no reply is needed, set skip to true. When post_facts has caption_only true, "
+    "the caption is the ONLY source of facts: say nothing the caption doesn't say. When post_facts.story is true the "
+    "post is a story (Big Match, Forgotten Battles, or Jasey 'The Cliq Arc', which is an original fictional series): "
+    "talk about the story or the match as a story and never present fiction as real events. Answer only with the JSON schema.")
 CLAUDE_SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['type', 'language', 'reply', 'skip'],
                  'properties': {'type': {'type': 'string', 'enum': ['question', 'debate', 'praise', 'disagreement', 'joke', 'spam', 'hate']},
                                 'language': {'type': 'string', 'enum': ['en', 'hi', 'es', 'other']},
@@ -414,7 +460,8 @@ def claude_reply(text, ctype, lang, facts, tone, cfg):
         return None
     wants_video = bool(VIDEO_RE.search(_plain(text)))
     info = {'comment': clean_excerpt(text, 300), 'rule_based_type': ctype, 'rule_based_language': lang, 'tone': tone,
-            'post_facts': {k: facts[k] for k in ('player', 'label', 'club', 'source', 'date', 'sources')},
+            'post_facts': {k: facts.get(k) for k in ('player', 'label', 'club', 'source', 'date', 'sources',
+                                                     'caption', 'story', 'caption_only') if facts.get(k) is not None},
             'full_video_link_allowed': T.VIDEO_URL if wants_video else None}
     try:
         client = anthropic.Anthropic(api_key=key)
@@ -467,6 +514,8 @@ def save_state(path, s):
     out = {'version': s.get('version', 1),
            'comments': sorted(s['comments'].values(), key=lambda r: str(r.get('timestamp') or '')),
            'recent_templates': s.get('recent_templates', [])}
+    if s.get('catchup_done'):
+        out['catchup_done'] = s['catchup_done']
     common.write_json(path, out)
 
 
@@ -533,10 +582,7 @@ def _run(cfg, ctrl, client, sleep, rng, clock, claude, state_path, posts_path, s
     at = clock()
     state = load_state(state_path)
     prune_state(state, at)
-    posts = [p for p in common.read_json(posts_path, []) if p.get('media_id') and _dt(p.get('published_at'))
-             and at - _dt(p['published_at']) <= POST_MAX_AGE]
-    if not posts:
-        save_state(state_path, state); return
+    bot_posts = {p['media_id']: p for p in common.read_json(posts_path, []) if p.get('media_id')}
     client = client or Graph(cfg)
     try:
         me = (client.username() or '').lower()
@@ -545,6 +591,26 @@ def _run(cfg, ctrl, client, sleep, rng, clock, claude, state_path, posts_path, s
         summary['error'] = 'username'; return
     if not me:
         summary['error'] = 'username'; return
+    try:
+        media = client.media()
+    except Exception as e:
+        log.warning('comments: could not list our posts (%s)', type(e).__name__)
+        summary['error'] = 'media list'; return
+    posts = []
+    for m in media:
+        ts = _dt(m.get('timestamp'))
+        if not m.get('id') or not ts or at - ts > MEDIA_MAX_AGE or not m.get('comments_count'):
+            continue
+        bp = bot_posts.get(m['id'])
+        posts.append(bp if bp else {'media_id': m['id'], 'caption': m.get('caption') or '', 'published_at': ts.isoformat(),
+                                    'media_type': m.get('media_type'), 'caption_only': True})
+    summary['media_listed'], summary['media_with_comments'] = len(media), len(posts)
+    catchup = not state.get('catchup_done')
+    max_age = CATCHUP_MAX_AGE if catchup else COMMENT_MAX_AGE
+    if not posts:
+        if catchup:
+            state['catchup_done'] = at.isoformat()
+        save_state(state_path, state); return
     if claude is None:
         use_claude = st.get('use_claude', True) and bool(common.secret('ANTHROPIC_API_KEY'))
         claude = claude_reply if use_claude else (lambda *a, **k: None)
@@ -560,7 +626,7 @@ def _run(cfg, ctrl, client, sleep, rng, clock, claude, state_path, posts_path, s
             continue
         for c in items or []:
             cid, ts = c.get('id'), _dt(c.get('timestamp'))
-            if not cid or cid in state['comments'] or not ts or at - ts > COMMENT_MAX_AGE:
+            if not cid or cid in state['comments'] or not ts or at - ts > max_age:
                 continue
             if (c.get('username') or '').lower() == me:
                 continue  # our own comment
@@ -620,7 +686,12 @@ def _run(cfg, ctrl, client, sleep, rng, clock, claude, state_path, posts_path, s
 
         reply, tpl_id, ctype, kind, lang = None, None, x['type'], x['kind'], x['lang']
         rlang = lang if lang in T.LANGS else 'en'
-        facts = post_facts(x['post'], rlang)
+        facts = caption_facts(x['post'], rlang) if x['post'].get('caption_only') else post_facts(x['post'], rlang)
+        if facts.get('caption_only'):
+            if facts['story'] and kind in ('question', 'disagreement', 'recheck', 'unknown'):
+                kind = 'story_skip'   # a story post: templates can't talk about the story itself
+            elif kind == 'question':
+                kind = 'unknown'      # caption has no answer: "we'll share more when there's news"
         cl = None
         try:
             cl = claude(x['text'], ctype, lang, facts, st['tone'], cfg)
@@ -642,7 +713,7 @@ def _run(cfg, ctrl, client, sleep, rng, clock, claude, state_path, posts_path, s
             cand = sanitize(cl['reply'])
             if reply_ok(cand, facts) and cand not in recent_texts:
                 reply = cand
-        if not reply:
+        if not reply and kind != 'story_skip':
             tpl_id, reply = pick_template(rlang, st['tone'], kind, facts, state['recent_templates'], rng, at)
             if reply and reply in recent_texts and kind in ('praise', 'joke', 'debate'):
                 tpl_id, reply = None, None
@@ -680,6 +751,9 @@ def _run(cfg, ctrl, client, sleep, rng, clock, claude, state_path, posts_path, s
         save_state(state_path, state)
     if stopped:
         summary['stopped'] = stopped
+    elif catchup:
+        state['catchup_done'] = at.isoformat()   # catch-up finished; from now on only the last 48 h
+    summary['catchup'] = catchup
     save_state(state_path, state)
     log.info('comments: %s', summary)
 

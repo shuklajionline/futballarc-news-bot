@@ -168,3 +168,8 @@ Candidates: queue items that are `ready`/`approved`/`published` and `state/posts
 | `reel_built` | `id, source_id, player, label, seconds, voice, timing, render_seconds, status` |
 | `reel_skipped` | `reason` (`reels_per_day N reached` / `no candidate`), `dry_run` |
 | `reel_failed` | `source_id, player, error, dry_run` |
+
+### Comments: all posts on the account (update)
+- The replier now lists every post and Reel on @futballarc (`GET /{ig-user-id}/media`, up to 100, last 60 days) and checks each one that has comments. Bot posts use their saved facts; any other post uses **only its own caption** (`Source:` line if present). Story Reels (Big Match, Forgotten Battles, Jasey "The Cliq Arc", which is fiction) get only light replies to praise, jokes or debate, never news-style answers.
+- `state/comments.json` gains `catchup_done` (ISO time). Until it is set, a run looks back 30 days (the one-time catch-up); it is set when a run finishes without hitting a cap. After that the window is 48 h.
+- Run summaries in the log add `media_listed`, `media_with_comments` and `catchup`.
