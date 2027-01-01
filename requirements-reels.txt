@@ -1,0 +1,7 @@
+# Phase 2 (Reels). Installed only by .github/workflows/reel.yml and voice-test.yml.
+# torch is installed first from the CPU-only index (much smaller than the CUDA build):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+kokoro>=0.9.4
+soundfile>=0.12
+numpy>=1.26

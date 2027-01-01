@@ -1,0 +1,76 @@
+# The Football Arc daily news Reel: picks the best fact-checked story of the day,
+# voices it with Kokoro (stock voice), renders a 1080x1920 MP4 and puts it in
+# state/queue.json. Publishing is done by the main bot (news-bot.yml) in a slot.
+name: reel
+
+on:
+  schedule:
+    - cron: "7 10 * * *"          # 10:07 UTC = 15:37 IST, before the 17:00 IST slot
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (build the Reel as a download only, queue nothing)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write                 # to commit state/ and media/reels back
+
+concurrency:
+  group: news-bot                 # SAME group as news-bot.yml: never overlaps the main bot
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-reels.txt
+
+      - name: Cache Kokoro model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: kokoro-82m-reel-v1
+          restore-keys: kokoro-82m-
+
+      - name: Install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng fonts-liberation > /dev/null
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-reels.txt
+          mkdir -p fonts
+          # Anton (SIL Open Font License) stands in for Impact on Linux
+          [ -f fonts/Anton-Regular.ttf ] || curl -sSfL -o fonts/Anton-Regular.ttf https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf
+
+      - name: Build the Reel
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then python -m reels.build --dry-run
+          else python -m reels.build; fi
+          tail -n 15 logs/bot.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+      - name: Keep the Reel as a download (7 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ github.run_number }}
+          path: out/reels/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Save state back to the repo
+        if: always() && inputs.dry_run != true
+        run: |
+          git config user.name "futballarc-news-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state logs/decisions.jsonl media 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
+          git commit -q -m "bot: reel $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done

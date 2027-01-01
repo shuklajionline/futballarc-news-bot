@@ -174,6 +174,11 @@ def cmd_run(cfg, dry):
     approve.save_queue(queue)
     write_json(HISTORY_F, history)
     publish_due(cfg, ctrl)
+    if cfg['instagram'].get('enabled'):
+        import comments  # phase 4: replies to comments on our own posts; never raises
+        summary = comments.run(cfg, load_control())
+        if summary.get('flagged'):
+            approve.notify(f"{summary['flagged']} comment(s) flagged for you (hate/abuse or a re-check request). See the panel's Comments tab.", cfg)
     try:
         tokens.maintain(cfg)
     except Exception as e:
@@ -253,7 +258,13 @@ def publish_due(cfg, ctrl):
             log_event('would_publish', id=v['id'], player=v['player'], slot=slot.isoformat())
             approve.save_queue(queue); return
         try:
-            mid, link, url = publish.publish(BOT / v['image'], v['caption'], cfg)
+            if v.get('type') == 'reel':
+                if not cfg.get('reels', {}).get('enabled'):
+                    continue
+                from reels.publish_reel import publish_reel
+                mid, link, url = publish_reel(BOT / v['video'], v['caption'], BOT / v['cover'], cfg)
+            else:
+                mid, link, url = publish.publish(BOT / v['image'], v['caption'], cfg)
         except Exception as e:
             v['status'] = 'failed'; v['error'] = str(e)[:300]
             log.error('publish %s failed: %s', v['id'], e)
@@ -261,9 +272,15 @@ def publish_due(cfg, ctrl):
             approve.notify(f"Could not post {v['player']}: {str(e)[:200]}", cfg)
             continue
         v.update(status='published', published_at=now().isoformat(), media_id=mid, permalink=link, image_url=url)
+        if v.get('type') == 'reel':
+            reels_f = STATE / 'reels.json'
+            rj = read_json(reels_f, {})
+            if v['id'] in rj:
+                rj[v['id']].update(status='published', permalink=link, published_at=v['published_at'])
+                write_json(reels_f, rj)
         checks.mark_posted(v['check_key'])
         posts = read_json(POSTS_F, [])
-        posts.append({k: v.get(k) for k in ('id', 'key', 'player', 'status_label', 'score', 'check', 'caption', 'sources',
+        posts.append({k: v.get(k) for k in ('id', 'type', 'key', 'player', 'status_label', 'score', 'check', 'caption', 'sources',
                                             'photo', 'image_url', 'media_id', 'permalink', 'published_at')} | {'slot': slot.isoformat()})
         write_json(POSTS_F, posts)
         history.setdefault('_posted_keys', []).append(v['key'])

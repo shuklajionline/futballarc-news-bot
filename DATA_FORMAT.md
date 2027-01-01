@@ -85,3 +85,86 @@ The admin panel (`panel/`, served on GitHub Pages) edits `control.json` through 
 The panel also writes the existing keys `paused`, `mode`, `posts_per_day`, `window_ist`, `min_score`, `block`, `boost`, `skip_ids` (Skip) and `post_next` (Post this next). **Nothing in `notes` or any other panel setting may switch off the three-check fact-check, the reliable-outlet rule or the photo-licence rules.**
 
 The panel reads (when present) `state/reels.json` (list or `{id: record}`; uses `id, player, status_label, video, cover, voice, voice_file, script, caption, permalink, published_at, insights.views`) and `state/comments.json` (list of `{comment_id, media_id, type, text_excerpt, reply, replied_at, hidden, flagged}`). Missing files show "not active yet".
+
+## Comments (phase 4)
+`comments.py` runs once per bot run (after publishing) and answers comments on our own posts from the last 7 days, through the official Graph API (`GET /{media-id}/comments`, `POST /{comment-id}/replies`, `POST /{comment-id}` with `hide=true`). Only comments from the last 48 h are considered. Usernames are read only in memory, to skip our own comments and comments we already answered; they are **never** stored or logged.
+
+### `state/comments.json`
+```json
+{"version": 1,
+ "comments": [{
+   "comment_id": "17890000000000000", "media_id": "17840000000000000",
+   "timestamp": "2027-01-01T14:00:00+0000", "lang": "en", "type": "question",
+   "text_excerpt": "Is this confirmed?", "reply": "As of 31 Dec, Fabrizio Romano says ...",
+   "replied_at": "2027-01-01T15:00:05+00:00", "hidden": false, "flagged": false, "flag_reason": null}],
+ "recent_templates": [{"id": "en/friendly/praise/3", "at": "2027-01-01T15:00:05+00:00"}]}
+```
+- `lang`: `en` | `hi` (Hindi or romanised Hinglish) | `es` | `other` (answered in English).
+- `type`: `question` | `debate` | `praise` | `disagreement` | `joke` | `spam` | `hate` | `tag` (only tags friends, never answered).
+- `comments` is a list (oldest first), matching what the panel reads; `recent_templates` holds template ids used in the last 24 h so the same text is not reused.
+- `text_excerpt`: at most 80 characters with @mentions, links, emails and phone numbers removed. Spam and hate are stored as `[hidden: spam]` / `[hidden: abusive]` so abuse is not republished.
+- `reply` / `replied_at`: `null` when we chose not to reply (skipped, hidden, or no fresh template).
+- `flag_reason`: `"recheck requested"` (someone says the post is wrong and points to a newer report or link; the post itself is not changed), `"abusive or threatening"`, or `"blocked word"`. Flagged items are for the owner to look at.
+- A comment id in this file is never answered again. Comments skipped only because a cap was reached are **not** stored, so a later run can answer them. Records older than 30 days and `recent_templates` older than 24 h are pruned.
+
+### `control.json` → `comments`
+```json
+"comments": {"enabled": true, "tone": "friendly", "daily_cap": 150, "hourly_cap": 30,
+             "per_run_cap": 8, "blocked_words": [], "use_claude": true}
+```
+All keys are optional (these are the defaults). `tone`: `friendly` | `banter` | `neutral`. Caps count replies in `state/comments.json` (hour and day are rolling). `blocked_words`: any comment containing one is hidden and flagged, never answered. `use_claude`: Claude writes replies only if this is true **and** `ANTHROPIC_API_KEY` is set; otherwise, or on any failure, templates from `comment_templates.py` are used. The kill switch (PAUSE / `paused` / STOP file) also stops comment replies. Fixed limits in `comments.py`: 3 replies per post per run, 15 per post per day, a random 20–90 s pause between replies, at most 6 min of pauses per run.
+
+### `logs/decisions.jsonl`, kind `comment`
+`action, comment_id, media_id, lang, type`, plus depending on the action:
+
+| action | extra fields |
+|---|---|
+| `replied` | `reply, source ("template"/"claude"), flagged, flag_reason` |
+| `hidden` | `flagged, flag_reason` (spam: not flagged; hate/blocked word: flagged) |
+| `flagged` | `flag_reason` (flagged without a reply or a hide) |
+| `skipped` | `reason` |
+| `reply_failed` / `hide_failed` | `error` (short message, no token) |
+| `error` | `error` (only `action` and `error`: the whole comment step failed, bot run continues) |
+
+No usernames, profile names or @mentions in any of these.
+
+## Reels (phase 2)
+Built once a day by `.github/workflows/reel.yml` (`python -m reels.build`, same `news-bot` concurrency group as the main bot). Publishing is done by the main bot in a normal slot (`reels.publish_reel.publish_reel`). Photo news Reels only: the licensed photo already chosen for the story, or the brand text card when its `photo` is `null`. Voice: Kokoro-82M stock voices (Apache 2.0), no cloning.
+
+| path | written by | what |
+|---|---|---|
+| `state/reels.json` | `reels.build` (the bot updates it after publishing) | every Reel built: `{reel_id: record}` |
+| `media/reels/<reel_id>.mp4` | `reels.build` | 1080x1920 H.264/AAC 48 kHz, 20-32 s, committed so later runs can publish it |
+| `media/reels/<reel_id>.jpg` | `reels.build` | cover (first frame without captions), 1080x1920 |
+| `out/reels/<reel_id>/` | `reels.build` | work folder (not committed): `reel.mp4, cover.jpg, voice.wav, words.json, script.txt, caption.txt` |
+
+`media/voice/` stays reserved; the voice WAV is not committed (the MP4 carries the audio).
+
+**reel id**: `"<YYYYmmdd-HHMM IST>-reel-<player_slug>"`.
+
+### reel record (`state/reels.json`)
+`id, key (the story key), source_id (queue/post id it was made from), player, status_label, built_at, status, video, cover, seconds, voice, voice_file (null), script, caption, permalink, published_at`. `status` follows the queue item (`hold` / `ready` / `pending` / `published` / `failed` / `expired`). Insights are added later under `insights: {views, ...}`.
+
+### reel queue item (`state/queue.json`)
+All queue item fields (`id, story_id, key, check_key, status, status_label, score, check, image, caption, player, photo, sources[], story_latest, created`) plus:
+- `type`: `"reel"` (picture posts have no `type`; treat missing as `"post"`)
+- `key`: `"REEL|<story key>"`, so a Reel of a story that was already posted as a picture is not a duplicate; `check_key` is the story's own key (check 3 runs on it for FAKE/OFFICIAL)
+- `source_id`: the queue/post id the Reel was made from
+- `video`, `cover`: repo-relative paths under `media/reels/`; `image` = `cover`
+- `script`: the spoken text; `voice`: `{voice, lang, speed, engine, model, timing ("tokens"|"estimated"), duration}`
+- `duration` (seconds of video), `window_general` (true only for a story about the January window in general; then the caption has the line "Full video on YouTube: youtu.be/KnlzDm3eXCc")
+- `status`: `hold` until `config.json` has `"reels": {"enabled": true}` (the bot can publish Reels), then `ready` (`pending` in approve mode)
+- after publishing, like picture posts: `published_at, media_id, permalink`, and `video_url` instead of `image_url`
+
+Candidates: queue items that are `ready`/`approved`/`published` and `state/posts.json` records, at most `max_story_age_hours + 12` old, never reeled before (`key` not in `state/reels.json`), not in `skip_ids`; FAKE and OFFICIAL only when their `state/checks.json` state is `passed` or `posted`. Highest score first, at most `reels_per_day` a day.
+
+### settings
+- `reels_per_day` (control.json from the panel, else config.json, default 1) and `voice` (control.json, else `config.json reels.voice`, default `am_michael`; must be a Kokoro id like `am_michael`, `bm_george`, `hm_omega`).
+- `config.json` `"reels"`: `{"enabled": false, "voice": "am_michael", "speed": 1.0, "video_host": "release"}`. `video_host` `"release"` = temporary asset on the GitHub Release `reel-hosting` of this repo (deleted right after publishing); `"repo"` = raw.githubusercontent link of the committed MP4.
+
+### decisions log kinds
+| kind | extra fields |
+|---|---|
+| `reel_built` | `id, source_id, player, label, seconds, voice, timing, render_seconds, status` |
+| `reel_skipped` | `reason` (`reels_per_day N reached` / `no candidate`), `dry_run` |
+| `reel_failed` | `source_id, player, error, dry_run` |

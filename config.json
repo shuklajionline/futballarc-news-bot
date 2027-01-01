@@ -18,6 +18,8 @@
     "external_posts_ist": ["2027-01-01 17:00", "2027-01-01 20:30"]
   },
 
+  "reels": {"enabled": true, "voice": "am_michael", "speed": 1.0, "video_host": "release"},
+
   "caption": {
     "use_claude": false,
     "model": "claude-opus-5-6",

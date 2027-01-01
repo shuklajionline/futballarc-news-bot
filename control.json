@@ -3,11 +3,28 @@
   "paused": false,
   "mode": "auto",
   "posts_per_day": 3,
-  "window_ist": {"start": "17:00", "end": "01:00"},
+  "window_ist": {
+    "start": "17:00",
+    "end": "01:00"
+  },
   "min_score": 45,
-  "block": {"players": [], "clubs": [], "words": []},
-  "boost": {"players": [], "clubs": []},
+  "block": {
+    "players": [],
+    "clubs": [],
+    "words": []
+  },
+  "boost": {
+    "players": [],
+    "clubs": []
+  },
   "skip_ids": [],
   "post_next": null,
-  "notes": []
+  "notes": [],
+  "comments": {
+    "enabled": true,
+    "tone": "friendly",
+    "daily_cap": 150,
+    "blocked_words": []
+  },
+  "reels_per_day": 1
 }
