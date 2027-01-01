@@ -91,6 +91,38 @@ jobs:
           git commit -q -m "bot: state $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done
 
+      # Reels fallback: GitHub's schedule isn't firing, so once a day (after 15:30 IST)
+      # start the reel workflow from here if no Reel was built today.
+      - name: Start today's Reel build (fallback)
+        if: always() && inputs.dry_run != true && inputs.check_instagram != true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          python - <<'PY' > /tmp/reel_due || true
+          import json, datetime as d
+          ist = d.datetime.now(d.timezone(d.timedelta(hours=5, minutes=30)))
+          try:
+              r = json.load(open('state/reels.json', encoding='utf-8'))
+          except Exception:
+              r = {}
+          today = ist.strftime('%Y-%m-%d')
+          built = any((v.get('built_at') or '').startswith(today) or
+                      (v.get('built_at') and d.datetime.fromisoformat(v['built_at']).astimezone(ist.tzinfo).strftime('%Y-%m-%d') == today)
+                      for v in r.values())
+          cfg = json.load(open('config.json', encoding='utf-8'))
+          print('yes' if cfg.get('reels', {}).get('enabled') and not built and (ist.hour, ist.minute) >= (15, 30) else 'no')
+          PY
+          [ "$(cat /tmp/reel_due)" = "yes" ] || { echo "No Reel build needed now."; exit 0; }
+          api() { curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$@"; }
+          R="https://api.github.com/repos/$REPO/actions/workflows/reel.yml"
+          since=$(date -u -d '-6 hours' +%Y-%m-%dT%H:%M:%SZ)
+          read running recent <<< $(api "$R/runs?per_page=10" | python -c "import sys,json;rs=json.load(sys.stdin).get('workflow_runs',[]);print(sum(1 for r in rs if r['status']!='completed'), sum(1 for r in rs if r['created_at']>='$since'))")
+          if [ "$running" != "0" ]; then echo "A Reel build is already running."; exit 0; fi
+          if [ "$recent" -ge 2 ]; then echo "Already tried twice in the last 6 h; not retrying."; exit 0; fi
+          code=$(api -o /dev/null -w "%{http_code}" -X POST "$R/dispatches" -d '{"ref":"main","inputs":{"dry_run":"false"}}')
+          echo "reel dispatch answered HTTP $code"
+
       # Fallback while GitHub's own schedule isn't firing: wait for the next :02/:32
       # and start the next run with GitHub's built-in token. It switches itself off
       # as soon as a real "schedule" run has happened in the last 45 minutes, and it
