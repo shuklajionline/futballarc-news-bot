@@ -30,7 +30,7 @@
   },
 
   "instagram": {
-    "enabled": false,
+    "enabled": true,
     "api": "facebook",
     "graph_version": "v23.0",
     "image_host": "repo",

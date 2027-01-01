@@ -11,6 +11,10 @@ on:
         description: "Dry run (build posts, post nothing)"
         type: boolean
         default: false
+      check_instagram:
+        description: "Only test the Instagram connection (posts nothing)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write                 # to commit state/, logs/ and media/ back
@@ -50,7 +54,10 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PAUSE: ${{ vars.PAUSE }}                      # kill switch: set repo variable PAUSE=true
         run: |
-          if [ "${{ inputs.dry_run }}" = "true" ]; then python bot.py run --dry-run; else python bot.py run; fi
+          if [ "${{ inputs.check_instagram }}" = "true" ]; then
+            python bot.py check-instagram 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "${{ inputs.dry_run }}" = "true" ]; then python bot.py run --dry-run
+          else python bot.py run; fi
 
       - name: Show ranking on the run page
         if: always()
