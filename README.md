@@ -161,3 +161,24 @@ You sign in yourself; nobody else handles your password.
    Paste the client ID and secret when asked. A browser opens: sign in with the channel's Google account and click Allow. The script prints a refresh token and checks it belongs to channel `UCcTHmbA7cRWcpvnw3nNPs8A`.
 6. **GitHub repo → Settings → Secrets and variables → Actions:** add `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN`.
 7. Turn it on: `"youtube_comments": {"enabled": true}` in `control.json`, or in the panel.
+
+---
+
+## Data-backed comment replies (optional Claude API key)
+Comments that state or question a **fact** ("Rio IS getting minutes", "he already signed", "this is fake") are answered only with checked data:
+- official Premier League stats from the FPL public API (minutes, starts, goals, assists),
+- a web search by Claude (`claude-opus-5-6`, Anthropic's web search tool), and the post's own sources.
+
+The verdict is right, wrong or partly right, with the numbers, in a light banter tone. Every number must come from the evidence, or the reply is thrown away. **Without a key, or without data, factual claims are flagged in the panel and not answered.** Praise, jokes and simple debate still get template replies.
+
+**Turn it on (your decision, it costs money per reply):**
+```
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+```
+For GitHub Actions you need an API key: create one in the Claude Console (platform.claude.com → API keys), then add it as the repo secret `ANTHROPIC_API_KEY`. Set a monthly spend limit in the Console (Settings → Limits) before switching on.
+
+**Rough cost** at current prices (Opus 5.6: $4 per million input tokens, $20 per million output; web search $10 per 1,000 searches):
+- a fact-checked reply (1–2 searches): about **$0.08–0.10**
+- another reply written by Claude (praise or debate): about **$0.01–0.02**
+- at today's volume (a handful of comments a day): about **$5–10 a month**
+- worst case at the full caps (150 Instagram + 100 YouTube replies a day, 40% of them factual): about **$11 a day, around $340 a month**. Lower `daily_cap` in the panel to limit this.
