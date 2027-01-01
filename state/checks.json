@@ -1,0 +1,48 @@
+{
+  "Q135950093|OFFICIAL|Real Madrid": {
+    "player": "JJ Gabriel",
+    "label": "OFFICIAL",
+    "state": "waiting",
+    "checks": [
+      {
+        "n": 1,
+        "at": "2027-01-01T10:40:58.371538+00:00",
+        "ok": true,
+        "sources": [
+          "The Guardian: JJ Gabriel seals Real Madrid move as Manchester United get fee and sell-on clause"
+        ]
+      }
+    ]
+  },
+  "Q313316|FAKE|Manchester United": {
+    "player": "Romelu Lukaku",
+    "label": "FAKE",
+    "state": "waiting",
+    "checks": [
+      {
+        "n": 1,
+        "at": "2027-01-01T10:40:58.371538+00:00",
+        "ok": true,
+        "sources": [
+          "Marca: El agente de Lukaku desmiente que haya un acuerdo con el Celta"
+        ]
+      }
+    ]
+  },
+  "Q130442747|OFFICIAL|Arsenal": {
+    "player": "Max Dowman",
+    "label": "OFFICIAL",
+    "state": "waiting",
+    "checks": [
+      {
+        "n": 1,
+        "at": "2027-01-01T10:40:58.371538+00:00",
+        "ok": true,
+        "sources": [
+          "BBC Sport: Arsenal's Dowman signs first professional contract",
+          "Sky Sports: Dowman signs first professional Arsenal contract after turning 17"
+        ]
+      }
+    ]
+  }
+}

@@ -128,7 +128,12 @@
     "toney": null,
     "arabia": null,
     "freedman": null,
-    "kid messi": null
+    "kid messi": null,
+    "ruben amorim": "Q368682",
+    "lewis hall": null,
+    "captain over": null,
+    "bayer": null,
+    "amazulu": null
   },
   "entity": {
     "Q135950093": {
@@ -1333,6 +1338,38 @@
       "footballer": false,
       "name": "freedman",
       "sitelinks": 24
+    },
+    "Q368682": {
+      "_t": 1798800057.513033,
+      "qid": "Q368682",
+      "footballer": true,
+      "name": "Ruben Amorim",
+      "sitelinks": 47,
+      "clubs_now": [],
+      "nationality": [
+        "Portugal"
+      ],
+      "nat_qids": [
+        "Q45"
+      ],
+      "manager": true,
+      "p18": [
+        "RubenAmorim3.png"
+      ]
+    },
+    "Q152051": {
+      "_t": 1798800058.3256702,
+      "qid": "Q152051",
+      "footballer": false,
+      "name": "Bayer",
+      "sitelinks": 66
+    },
+    "Q129962": {
+      "_t": 1798800058.3256748,
+      "qid": "Q129962",
+      "footballer": false,
+      "name": "Zulu people",
+      "sitelinks": 90
     }
   },
   "photos": {
