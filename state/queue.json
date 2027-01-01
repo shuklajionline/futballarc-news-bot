@@ -1,1 +1,154 @@
-{}
+{
+  "20270101-1708-romelu_lukaku": {
+    "id": "20270101-1708-romelu_lukaku",
+    "story_id": "Q313316-fake-20270101",
+    "key": "Q313316|FAKE|Manchester United",
+    "check_key": "Q313316|FAKE|Manchester United",
+    "status": "ready",
+    "status_label": "FAKE",
+    "score": 69.6,
+    "check": "fake, 2 reliable outlet(s): Fabrizio Romano (via TEAMtalk), Marca",
+    "image": "media/posts/20270101-1708-romelu_lukaku.jpg",
+    "caption": "Romelu Lukaku transfer story: FAKE. It’s been shot down ❌\n\nReports linking Romelu Lukaku with Manchester United have been denied. Reported by Fabrizio Romano, Marca.\n\nDid you fall for it? Be honest 👇\nSend this to a Manchester United fan 📩\n\nSource: Fabrizio Romano, Marca (latest report 1 Jan 2027)\nPhoto: Bryan Berlin / CC BY-SA 4.0 (cropped, text added), via Wikimedia Commons. This image is shared under the same licence.\n\nFollow @futballarc for transfer news you can actually trust.\n\n#RomeluLukaku #ManchesterUnited #TransferNews #FootballNews #TheFootballArc",
+    "player": "Romelu Lukaku",
+    "photo": {
+      "title": "File:Romelu Lukaku Belgium v USA 6 July 2026-038.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Romelu_Lukaku_Belgium_v_USA_6_July_2026-038.jpg/1920px-Romelu_Lukaku_Belgium_v_USA_6_July_2026-038.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 1600,
+      "height": 2400,
+      "page": "https://commons.wikimedia.org/wiki/File:Romelu_Lukaku_Belgium_v_USA_6_July_2026-038.jpg",
+      "licence": "CC BY-SA 4.0",
+      "artist": "Bryan Berlin",
+      "year": 2026,
+      "is_p18": true,
+      "reject": null,
+      "source": "Wikimedia Commons"
+    },
+    "sources": [
+      {
+        "outlet": "Fabrizio Romano (via TEAMtalk)",
+        "title": "Romano drops bombshell on Man Utd signing Lukaku after transfer greenlit",
+        "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOd0U0eXJjSjlOMzhlRkY1WlIyaVdFLU9LQ2RSMHVydXZ1dXNVVzNNNnFjVDl2OUNfM3N3WFdCYkpNbDZhbDFjTjZ4T05FSE5YcTViLUtCbFhQMFNfSkxoZDNNQUtXcVVUS1hrOGsxM1Fiem9NVWZYSHV2NlE5WWhJb3Vzd01qU0lPc1ZOczNicU5nd2hkWU0zUU5VcE1WTFVGR0JaZ0xhQk5XN084ZjhFN3RzZEhEUHE5emt2dWZnWGNfMmFBSUVFUXhuSUU4SUk?oc=5",
+        "published": "2026-12-31T12:09:41+00:00",
+        "lang": "en",
+        "tier": 1
+      },
+      {
+        "outlet": "Marca",
+        "title": "El agente de Lukaku desmiente que haya un acuerdo con el Celta",
+        "link": "https://www.marca.com/futbol/celta/2027/01/01/agente-lukaku-desmiente-haya-acuerdo-celta.html",
+        "published": "2027-01-01T10:10:39+00:00",
+        "lang": "es",
+        "tier": 1
+      }
+    ],
+    "story_latest": "2027-01-01T10:10:39+00:00",
+    "created": "2027-01-01T11:38:36.123975+00:00"
+  },
+  "20270101-1708-max_dowman": {
+    "id": "20270101-1708-max_dowman",
+    "story_id": "Q130442747-official-20261231",
+    "key": "Q130442747|OFFICIAL|Arsenal",
+    "check_key": "Q130442747|OFFICIAL|Arsenal",
+    "status": "ready",
+    "status_label": "OFFICIAL",
+    "score": 57.5,
+    "check": "official, 4 reliable outlet(s): Sky Sports, BBC Sport, Fabrizio Romano (via Dave.Sport), L'Equipe",
+    "image": "media/posts/20270101-1708-max_dowman.jpg",
+    "caption": "Max Dowman transfer news: it’s official, he’s staying at Arsenal ✅\n\nMax Dowman has signed a new contract with Arsenal. Reported by Sky Sports, BBC Sport, Fabrizio Romano.\n\nFuture superstar or too much hype? Be honest 👇\nSend this to an Arsenal fan 📩\n\nSource: Sky Sports, BBC Sport, Fabrizio Romano (latest report 31 Dec 2026)\nPhoto: Chensiyuan / CC BY-SA 4.0 (cropped, text added), via Wikimedia Commons. This image is shared under the same licence.\n\nFollow @futballarc for transfer news you can actually trust.\n\n#MaxDowman #Arsenal #TransferNews #FootballNews #TheFootballArc",
+    "player": "Max Dowman",
+    "photo": {
+      "title": "File:1 max dowman 2026b (cropped).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/1_max_dowman_2026b_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "width": 1600,
+      "height": 1806,
+      "page": "https://commons.wikimedia.org/wiki/File:1_max_dowman_2026b_(cropped).jpg",
+      "licence": "CC BY-SA 4.0",
+      "artist": "Chensiyuan",
+      "year": 2026,
+      "is_p18": true,
+      "reject": null
+    },
+    "sources": [
+      {
+        "outlet": "Sky Sports",
+        "title": "Dowman signs first professional Arsenal contract after turning 17",
+        "link": "https://www.skysports.com/football/news/11095/13628835/max-dowman-arsenal-midfielder-signs-first-professional-contract-with-gunners-after-turning-17",
+        "published": "2026-12-31T12:00:00+00:00",
+        "lang": "en",
+        "tier": 1
+      },
+      {
+        "outlet": "BBC Sport",
+        "title": "Arsenal's Dowman signs first professional contract",
+        "link": "https://www.bbc.co.uk/sport/football/articles/crq55z5j50vjo?at_medium=RSS&at_campaign=rss",
+        "published": "2026-12-31T12:01:21+00:00",
+        "lang": "en",
+        "tier": 1
+      },
+      {
+        "outlet": "Fabrizio Romano (via Dave.Sport)",
+        "title": "Fabrizio Romano: Max Dowman's big Arsenal contract until 2029",
+        "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5mUTN5OE5JZGw3TFVKSW5aRUNFOTl3OEFXWlJieDdoQ3B0OWFoYUplbTk0dVJseWVqdG0yU2NKNjJjNkxZS1hZUmFURFdYVDB5cHhYVFdwbFJfd1RXMWVxNnJyOFZwaTFibzBZRHNwMmtMVmJtVlFJ?oc=5",
+        "published": "2026-12-31T12:57:30+00:00",
+        "lang": "en",
+        "tier": 1
+      },
+      {
+        "outlet": "L'Equipe",
+        "title": "Max Dowman signe son premier contrat pro avec Arsenal le jour de ses 17 ans",
+        "link": "https://www.lequipe.fr/Football/Actualites/Max-dowman-signe-son-premier-contrat-pro-avec-arsenal-le-jour-de-ses-17-ans/1754018#at_medium=RSS_feeds",
+        "published": "2026-12-31T13:57:56+00:00",
+        "lang": "fr",
+        "tier": 1
+      }
+    ],
+    "story_latest": "2026-12-31T13:57:56+00:00",
+    "created": "2027-01-01T11:38:36.124199+00:00"
+  },
+  "20270101-1708-lamine_camara": {
+    "id": "20270101-1708-lamine_camara",
+    "story_id": "Q116896436-deal_not_done-20270101",
+    "key": "Q116896436|DEAL NOT DONE|Liverpool",
+    "check_key": "Q116896436|DEAL NOT DONE|Liverpool",
+    "status": "ready",
+    "status_label": "DEAL NOT DONE",
+    "score": 53.8,
+    "check": "deal not done, 2 reliable outlet(s): Fabrizio Romano (via DaveOCKOP), Goal",
+    "image": "media/posts/20270101-1708-lamine_camara.jpg",
+    "caption": "Lamine Camara transfer news: close, but it’s NOT done yet ⏳\n\nLiverpool are in talks over Lamine Camara. Nothing is signed yet. Reported by Fabrizio Romano, Goal.\n\nGets done or falls apart at the last minute? 👇\nSend this to a Liverpool fan 📩\n\nSource: Fabrizio Romano, Goal (latest report 1 Jan 2027)\nPhoto: Bryan Berlin / CC BY-SA 4.0 (cropped, text added), via Wikimedia Commons. This image is shared under the same licence.\n\nFollow @futballarc for transfer news you can actually trust.\n\n#LamineCamara #Liverpool #TransferNews #FootballNews #TheFootballArc",
+    "player": "Lamine Camara",
+    "photo": {
+      "title": "File:Lamine Camara France v Senegal 16 June 2026-445.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Lamine_Camara_France_v_Senegal_16_June_2026-445.jpg/1920px-Lamine_Camara_France_v_Senegal_16_June_2026-445.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 1600,
+      "height": 2400,
+      "page": "https://commons.wikimedia.org/wiki/File:Lamine_Camara_France_v_Senegal_16_June_2026-445.jpg",
+      "licence": "CC BY-SA 4.0",
+      "artist": "Bryan Berlin",
+      "year": 2026,
+      "is_p18": false,
+      "reject": null
+    },
+    "sources": [
+      {
+        "outlet": "Fabrizio Romano (via DaveOCKOP)",
+        "title": "Fabrizio Romano confirms direct contact over Lamine Camara deal",
+        "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPOFJJQ1JUcHVSc2JHR0c5TkFLLWpUTGYzQndDUC0ybkhLdFI0V0tfWHBOSnBqYnBNVm0yX2tmODYwLTV1S05HeUF1S2J0RER0ZV9uRmVrY053TUdhbDVocVBJUGd2LXB2eTJ6S2RONF83MWpiQnJZaVpzSU5HeFlGLUNmbWdYQy10S3N6SF80MEFodHA3ODluajdxVGFEb1ROeG8yUXVuUQ?oc=5",
+        "published": "2026-12-31T11:04:25+00:00",
+        "lang": "en",
+        "tier": 1
+      },
+      {
+        "outlet": "Goal",
+        "title": "Transfer hijack! Liverpool plot January swoop for Monaco star Camara after Chelsea's Deadline Day collapse",
+        "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNX1RKTEwyWUZ4U1dsUGNnbkVva0hJUE51WW1haXdlRTl1VUQySFJzaHBTQ3ZKWHhrdk5mOVpSaE1ZQmViQ19qTHNzSDFlakVFWHQ0aExUd2o3R2dBbGhnV2g4WkViaFRzNWJLYlVGQVVWMGVUWlRVVkZZUkR6M2dhclhwQXJkOE1nWTVKdVNycFV4RUdVX0xybTlSdllQTEZqZTN6akEwRQ?oc=5",
+        "published": "2027-01-01T05:23:36+00:00",
+        "lang": "en",
+        "tier": 1
+      }
+    ],
+    "story_latest": "2027-01-01T05:23:36+00:00",
+    "created": "2027-01-01T11:38:36.124373+00:00"
+  }
+}

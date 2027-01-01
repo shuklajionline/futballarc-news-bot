@@ -2,7 +2,7 @@
   "Q135950093|OFFICIAL|Real Madrid": {
     "player": "JJ Gabriel",
     "label": "OFFICIAL",
-    "state": "waiting",
+    "state": "passed",
     "checks": [
       {
         "n": 1,
@@ -11,13 +11,29 @@
         "sources": [
           "The Guardian: JJ Gabriel seals Real Madrid move as Manchester United get fee and sell-on clause"
         ]
+      },
+      {
+        "n": 2,
+        "at": "2027-01-01T11:38:33.950966+00:00",
+        "ok": true,
+        "sources": [
+          "Fabrizio Romano (via Tribuna.com): Fabrizio Romano confirms JJ Gabriel's Real Madrid move: 'Here we go!'",
+          "Marca: El Real Madrid cierra el fichaje de JJ Gabriel",
+          "Sky Sports: Real Madrid agree deal with Man Utd to sign 16-year-old JJ Gabriel",
+          "BBC Sport: Real Madrid agree to sign Gabriel, 16, on three-year deal",
+          "L'Equipe: Le Real Madrid et Manchester United s'accordent sur le transfert de la pépite JJ Gabriel",
+          "The Guardian: JJ Gabriel seals Real Madrid move as Manchester United get fee and sell-on clause",
+          "Goal: JJ Gabriel breaks his silence after Real Madrid move",
+          "The Guardian: JJ Gabriel seals Real Madrid move as Manchester United get fee and sell-on clause"
+        ],
+        "contradicted_by": []
       }
     ]
   },
   "Q313316|FAKE|Manchester United": {
     "player": "Romelu Lukaku",
     "label": "FAKE",
-    "state": "waiting",
+    "state": "passed",
     "checks": [
       {
         "n": 1,
@@ -26,13 +42,24 @@
         "sources": [
           "Marca: El agente de Lukaku desmiente que haya un acuerdo con el Celta"
         ]
+      },
+      {
+        "n": 2,
+        "at": "2027-01-01T11:38:33.950966+00:00",
+        "ok": true,
+        "sources": [
+          "Fabrizio Romano (via TEAMtalk): Romano drops bombshell on Man Utd signing Lukaku after transfer greenlit",
+          "Marca: El agente de Lukaku desmiente que haya un acuerdo con el Celta",
+          "Marca: El agente de Lukaku desmiente que haya un acuerdo con el Celta"
+        ],
+        "contradicted_by": []
       }
     ]
   },
   "Q130442747|OFFICIAL|Arsenal": {
     "player": "Max Dowman",
     "label": "OFFICIAL",
-    "state": "waiting",
+    "state": "passed",
     "checks": [
       {
         "n": 1,
@@ -42,6 +69,20 @@
           "BBC Sport: Arsenal's Dowman signs first professional contract",
           "Sky Sports: Dowman signs first professional Arsenal contract after turning 17"
         ]
+      },
+      {
+        "n": 2,
+        "at": "2027-01-01T11:38:33.950966+00:00",
+        "ok": true,
+        "sources": [
+          "Sky Sports: Dowman signs first professional Arsenal contract after turning 17",
+          "BBC Sport: Arsenal's Dowman signs first professional contract",
+          "Fabrizio Romano (via Dave.Sport): Fabrizio Romano: Max Dowman's big Arsenal contract until 2029",
+          "L'Equipe: Max Dowman signe son premier contrat pro avec Arsenal le jour de ses 17 ans",
+          "BBC Sport: Arsenal's Dowman signs first professional contract",
+          "Sky Sports: Dowman signs first professional Arsenal contract after turning 17"
+        ],
+        "contradicted_by": []
       }
     ]
   }
