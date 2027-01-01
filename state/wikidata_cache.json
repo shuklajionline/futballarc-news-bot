@@ -177,7 +177,14 @@
     "morten hjulmand": "Q55761514",
     "lamine yamal": "Q113704154",
     "corum ma": null,
-    "caos stankovic": null
+    "caos stankovic": null,
+    "cavan sullivan": "Q124960371",
+    "yunus musah": "Q99304192",
+    "trabzonspor": null,
+    "turkey": null,
+    "richarlison": "Q20806743",
+    "dijk": null,
+    "coventry": null
   },
   "entity": {
     "Q135950093": {
@@ -1742,6 +1749,99 @@
       "p18": [
         "Lamine Yamal Argentina v Spain 19 July 2026-214 (new cropped).jpg"
       ]
+    },
+    "Q124960371": {
+      "_t": 1798817543.8648095,
+      "qid": "Q124960371",
+      "footballer": true,
+      "name": "Cavan Sullivan",
+      "sitelinks": 21,
+      "clubs_now": [
+        "Philadelphia Union",
+        "United States boys' national under-15 soccer team",
+        "Philadelphia Union II"
+      ],
+      "nationality": [
+        "United States"
+      ],
+      "nat_qids": [
+        "Q30"
+      ],
+      "manager": false,
+      "p18": [
+        "Cavan Sullivan Philadelphia Union New York City FC Nov 23 2025-016 (cropped).jpg"
+      ]
+    },
+    "Q99304192": {
+      "_t": 1798817543.8649168,
+      "qid": "Q99304192",
+      "footballer": true,
+      "name": "Yunus Musah",
+      "sitelinks": 31,
+      "clubs_now": [
+        "AC Milan",
+        "United States men's national soccer team"
+      ],
+      "nationality": [
+        "England",
+        "United States"
+      ],
+      "nat_qids": [
+        "Q21",
+        "Q30"
+      ],
+      "manager": false,
+      "p18": [
+        "2022 FIFA World Cup United States 1–1 Wales - (13) (cropped).jpg"
+      ]
+    },
+    "Q192641": {
+      "_t": 1798817545.253113,
+      "qid": "Q192641",
+      "footballer": false,
+      "name": "Trabzonspor",
+      "sitelinks": 62
+    },
+    "Q43": {
+      "_t": 1798817545.253118,
+      "qid": "Q43",
+      "footballer": false,
+      "name": "Turkey",
+      "sitelinks": 434
+    },
+    "Q20806743": {
+      "_t": 1798817545.2531226,
+      "qid": "Q20806743",
+      "footballer": true,
+      "name": "Richarlison",
+      "sitelinks": 61,
+      "clubs_now": [
+        "Trabzonspor"
+      ],
+      "nationality": [
+        "Brazil"
+      ],
+      "nat_qids": [
+        "Q155"
+      ],
+      "manager": false,
+      "p18": [
+        "Richarlison é homenageado na ALES (10.July.2019) 08 (cropped).jpg"
+      ]
+    },
+    "Q105190": {
+      "_t": 1798817545.2531528,
+      "qid": "Q105190",
+      "footballer": false,
+      "name": "levee",
+      "sitelinks": 83
+    },
+    "Q6225": {
+      "_t": 1798817545.2531548,
+      "qid": "Q6225",
+      "footballer": false,
+      "name": "Coventry",
+      "sitelinks": 106
     }
   },
   "photos": {
