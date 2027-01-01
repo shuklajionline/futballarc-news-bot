@@ -196,7 +196,15 @@
     "alexis sánchez": "Q180553",
     "anfield": null,
     "alessandro bastoni": "Q28561068",
-    "marcus rashford": "Q22951255"
+    "marcus rashford": "Q22951255",
+    "frank de boer": "Q219657",
+    "marc casado": "Q114085673",
+    "sabah fk": null,
+    "al qadsiah": null,
+    "alex scott": null,
+    "xabi alonso": "Q208104",
+    "wesley fofana": null,
+    "l'entraîneur": null
   },
   "entity": {
     "Q135950093": {
@@ -1982,6 +1990,72 @@
       "manager": false,
       "p18": [
         "Norway Italy - June 2025 A 36 (cropped).jpg"
+      ]
+    },
+    "Q219657": {
+      "_t": 1798824741.5682259,
+      "qid": "Q219657",
+      "footballer": true,
+      "name": "Frank de Boer",
+      "sitelinks": 56,
+      "clubs_now": [],
+      "nationality": [
+        "Netherlands"
+      ],
+      "nat_qids": [
+        "Q55"
+      ],
+      "manager": true,
+      "p18": [
+        "FrankBoer.JPG"
+      ]
+    },
+    "Q114085673": {
+      "_t": 1798824741.5683477,
+      "qid": "Q114085673",
+      "footballer": true,
+      "name": "Marc Casadó",
+      "sitelinks": 37,
+      "clubs_now": [
+        "Deportivo de A Coruña",
+        "Spain men's national football team",
+        "Spain national under-21 association football team",
+        "FC Barcelona"
+      ],
+      "nationality": [
+        "Spain"
+      ],
+      "nat_qids": [
+        "Q29"
+      ],
+      "manager": false,
+      "p18": [
+        "Marc Casadó, durant la gira de pretemporada a EUA. (05-08-2024) (cropped).jpg"
+      ]
+    },
+    "Q43082535": {
+      "_t": 1798824741.5683784,
+      "qid": "Q43082535",
+      "footballer": false,
+      "name": "Sabah Football Club",
+      "sitelinks": 41
+    },
+    "Q208104": {
+      "_t": 1798824741.5683837,
+      "qid": "Q208104",
+      "footballer": true,
+      "name": "Xabi Alonso",
+      "sitelinks": 88,
+      "clubs_now": [],
+      "nationality": [
+        "Spain"
+      ],
+      "nat_qids": [
+        "Q29"
+      ],
+      "manager": true,
+      "p18": [
+        "Los Caminos del fútbol. Xabi Alonso (39666778464) (cropped).jpg"
       ]
     }
   },
