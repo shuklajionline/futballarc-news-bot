@@ -5,6 +5,7 @@ name: news-bot
 on:
   schedule:
     - cron: "2,32 * * * *"        # every 30 min (GitHub may start it a few minutes late)
+    - cron: "17,47 * * * *"       # backup line 15 min later, in case GitHub drops a run
   workflow_dispatch:
     inputs:
       dry_run:

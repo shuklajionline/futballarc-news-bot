@@ -57,7 +57,7 @@ def headline(story):
     else:
         action = f'LINKED WITH {D}' if dest else 'TRANSFER TALK'
     day = _day(story['latest'])
-    sub = [english_line(story) or fallback_sentence(story), f"Source: {', '.join(source_names(story))}, {day}"]
+    sub = [plain_line(story), f"Source: {', '.join(source_names(story))}, {day}"]
     return [(name, YEL), (action, WHITE)], sub
 
 
@@ -156,7 +156,7 @@ def claude_caption(story, cfg):
 
 def caption(story, photo, cfg):
     first, q, send = template_caption(story)
-    body = english_line(story) or fallback_sentence(story)
+    body = plain_line(story) + f" Reported by {', '.join(source_names(story, 3))}."
     if cfg['caption'].get('use_claude'):
         c = claude_caption(story, cfg)
         if c:
@@ -175,3 +175,23 @@ def photo_credit(photo):
     if 'SA' in photo['licence'].upper().replace('-', ' ').split():
         c += '. This image is shared under the same licence.'
     return c
+
+
+def plain_line(story):
+    """Our own plain sentence from the facts (label, player, clubs), never a copied
+    outlet headline, so it can't carry stale or odd wording."""
+    p, st, dest, frm = story['player']['name'], story['status'], story['dest'], story['from_club']
+    frm = frm if frm and frm != dest else None
+    if story.get('renewal') and dest:
+        return f'{p} has signed a new contract with {dest}.'
+    if st == 'OFFICIAL':
+        if dest and frm:
+            return f"{p}'s move from {frm} to {dest} is confirmed."
+        return f"{p}'s move to {dest} is confirmed." if dest else f"{p}'s transfer is confirmed."
+    if st == 'DEAL NOT DONE':
+        if dest and frm:
+            return f'{dest} are in talks with {frm} over {p}. Nothing is signed yet.'
+        return f'{dest} are in talks over {p}. Nothing is signed yet.' if dest else f'Talks over {p} are ongoing. Nothing is signed yet.'
+    if st == 'FAKE':
+        return f'Reports linking {p} with {dest} have been denied.' if dest else f'The latest {p} transfer report has been denied.'
+    return f'{p} is being linked with {dest}. Not confirmed yet.' if dest else f'{p} is the subject of transfer talk. Not confirmed yet.'
