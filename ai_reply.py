@@ -131,7 +131,7 @@ Answer with JSON only: {{"verdict": "...", "reply": "..."}}"""
 
 EXAMPLES = {
     'right': 'comment "Saka IS playing loads, what are you on about" -> {"verdict": "right", "reply": "Fair shout 😅 '
-             '1,200 PL minutes says you\'re spot on. The point was about his new contract, not game time."}',
+             '1,200 PL minutes says you\'re spot on. [then one short line about what OUR post said, from the facts]"}',
     'wrong': 'comment "Saka isn\'t even playing" -> {"verdict": "wrong", "reply": "He\'s on 1,200 PL minutes this season, '
              'so he\'s definitely playing 😅 Arsenal fans would riot otherwise."}',
     None: 'comment "Arsenal should sell Saka and buy two wingers" -> {"verdict": "opinion", "reply": "Bold 😂 Reports say '
