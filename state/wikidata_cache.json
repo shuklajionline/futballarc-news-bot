@@ -1,0 +1,1540 @@
+{
+  "search": {
+    "jj gabriel": "Q135950093",
+    "roberto fernandez": null,
+    "rayan cherki": "Q64736321",
+    "artem dovbyk": "Q20066885",
+    "max dowman": "Q130442747",
+    "lamine camara": "Q116896436",
+    "turki alalshikh": null,
+    "fergie guardiola mourinho klopp": null,
+    "wrexham parkinson": null,
+    "vangelis pavlidis": "Q24231840",
+    "five south american u21": null,
+    "roberto fernández": null,
+    "jacobo ramon": "Q121817143",
+    "december dovbyk": null,
+    "ait-nouri van bommel": null,
+    "nick woltemade": "Q84158344",
+    "donyell malen": "Q24084301",
+    "kolo muani": "Q59655998",
+    "antonio nusa": "Q107357509",
+    "anis hadj moussa": "Q121946144",
+    "alex freeman": "Q111604014",
+    "cavan sullivan red bull": null,
+    "ibrahim maza": "Q118118504",
+    "joao pedro": null,
+    "thandolwenkosi ngwenya": "Q141989866",
+    "emanuel emegha": "Q99352518",
+    "noussair mazraoui": "Q26266244",
+    "teun koopmeiners": "Q39498277",
+    "unai emery": "Q295610",
+    "lisandro martinez": "Q30881092",
+    "ayyoub bouaddi": "Q122971833",
+    "oliver glasner": "Q874777",
+    "dominic solanke": "Q18336397",
+    "mexx meerdink": "Q111845115",
+    "joey veerman": "Q27518278",
+    "jurrien timber": "Q53952196",
+    "aurelien tchouameni": "Q46951844",
+    "dayot upamecano": "Q20723878",
+    "moises caicedo": "Q87715532",
+    "jordan henderson": "Q273715",
+    "alexander isak": "Q23759917",
+    "viktor gyoekeres": null,
+    "luka modric": "Q483837",
+    "ea sports": null,
+    "dani herrera": null,
+    "cristian gutiérrez": null,
+    "juan díaz": null,
+    "oficial adrián marín": null,
+    "alexis garcía": "Q2325844",
+    "diallo tresoldi scamacca": null,
+    "bruno genesio": "Q2926833",
+    "lassana diarra": "Q485196",
+    "daniel farke": "Q30015253",
+    "luis enrique": "Q222789",
+    "fabian ruiz": "Q18637930",
+    "ola aina": "Q20730338",
+    "hochbegabter gabriel": null,
+    "erfolgstrainer farke": null,
+    "beeindruckender fünfter": null,
+    "sv ried": null,
+    "kapitän heindl": null,
+    "zweitliga-trainer der saison": null,
+    "spürbarer impact schüller": null,
+    "feuerwerke der offensive": null,
+    "benito raman": "Q2749549",
+    "old trafford": null,
+    "despite alonso omission": null,
+    "exit ruled out": null,
+    "romelu lukaku": "Q313316",
+    "exit stance clarified": null,
+    "antonio rudiger": "Q96755",
+    "gianluigi donnarumma open": null,
+    "named confirms": null,
+    "vinícius júnior": "Q28973866",
+    "patrick dorgu": "Q121903982",
+    "endrick": "Q110644260",
+    "munich": null,
+    "espanyol": null,
+    "pochettino": null,
+    "usmnt": null,
+    "december": null,
+    "mercado": null,
+    "fernandez": null,
+    "make": null,
+    "championship": null,
+    "troy": null,
+    "pitman": null,
+    "jersey": null,
+    "mings": null,
+    "centre": null,
+    "excellent": null,
+    "offer": null,
+    "colwill": null,
+    "parkinson": null,
+    "wrexham": null,
+    "derby": null,
+    "euro": null,
+    "europe": null,
+    "fernández": null,
+    "which": null,
+    "quansah": null,
+    "stones": null,
+    "shortlist": null,
+    "overseas": null,
+    "boca": null,
+    "rashford": "Q22951255",
+    "sportmediaset": null,
+    "yildiz": null,
+    "wait": null,
+    "besiktas": null,
+    "league-bound": null,
+    "hall": null,
+    "notebook": null,
+    "mehmeti": null,
+    "big six": null,
+    "bernabéu": null,
+    "julian alvarez": "Q59381180",
+    "rooney rashford": null,
+    "enzo fernández": "Q96105248",
+    "mourinho": "Q79983",
+    "transfernieuws": null,
+    "araújo": null,
+    "sources": null,
+    "alonso": null,
+    "rogers": null,
+    "toney": null,
+    "arabia": null,
+    "freedman": null,
+    "kid messi": null
+  },
+  "entity": {
+    "Q135950093": {
+      "_t": 1798795623.7358384,
+      "qid": "Q135950093",
+      "footballer": true,
+      "name": "JJ Gabriel",
+      "sitelinks": 12,
+      "clubs_now": [
+        "Manchester United F.C."
+      ],
+      "nationality": [
+        "Republic of Ireland",
+        "United Kingdom"
+      ],
+      "nat_qids": [
+        "Q27",
+        "Q145"
+      ],
+      "manager": false,
+      "p18": [
+        "JJ Gabriel.jpg"
+      ]
+    },
+    "Q64736321": {
+      "_t": 1798795623.7360184,
+      "qid": "Q64736321",
+      "footballer": true,
+      "name": "Rayan Cherki",
+      "sitelinks": 53,
+      "clubs_now": [
+        "Manchester City F.C.",
+        "France men's national association football team",
+        "France national under-16 association football team"
+      ],
+      "nationality": [
+        "France"
+      ],
+      "nat_qids": [
+        "Q142"
+      ],
+      "manager": false,
+      "p18": [
+        "Rayan Cherki France v Norway 26 June 26-114.jpg"
+      ]
+    },
+    "Q20066885": {
+      "_t": 1798795623.7360673,
+      "qid": "Q20066885",
+      "footballer": true,
+      "name": "Artem Dovbyk",
+      "sitelinks": 42,
+      "clubs_now": [
+        "Bologna F.C. 1909",
+        "AS Roma",
+        "Ukraine men's national football team"
+      ],
+      "nationality": [
+        "Ukraine"
+      ],
+      "nat_qids": [
+        "Q212"
+      ],
+      "manager": false,
+      "p18": [
+        "Artem Dovbyk.jpg"
+      ]
+    },
+    "Q130442747": {
+      "_t": 1798795623.736089,
+      "qid": "Q130442747",
+      "footballer": true,
+      "name": "Max Dowman",
+      "sitelinks": 33,
+      "clubs_now": [],
+      "nationality": [
+        "England"
+      ],
+      "nat_qids": [
+        "Q21"
+      ],
+      "manager": false,
+      "p18": [
+        "1 max dowman 2026b (cropped).jpg"
+      ]
+    },
+    "Q116896436": {
+      "_t": 1798795623.7361016,
+      "qid": "Q116896436",
+      "footballer": true,
+      "name": "Lamine Camara",
+      "sitelinks": 29,
+      "clubs_now": [],
+      "nationality": [
+        "Senegal"
+      ],
+      "nat_qids": [
+        "Q1041"
+      ],
+      "manager": false,
+      "p18": [
+        "Bara Ndiaye France v Senegal 16 June 2026-239 (cropped).jpg"
+      ]
+    },
+    "Q40353584": {
+      "_t": 1798795623.7361243,
+      "qid": "Q40353584",
+      "footballer": false,
+      "name": "Turki Abdulmuhsen A. AlAl-Shikh",
+      "sitelinks": 11
+    },
+    "Q24231840": {
+      "_t": 1798795623.7361286,
+      "qid": "Q24231840",
+      "footballer": true,
+      "name": "Vangelis Pavlidis",
+      "sitelinks": 31,
+      "clubs_now": [
+        "S.L. Benfica",
+        "Greece men's national football team"
+      ],
+      "nationality": [
+        "Greece"
+      ],
+      "nat_qids": [
+        "Q41"
+      ],
+      "manager": false,
+      "p18": [
+        "Vangelis Pavlidis.jpg"
+      ]
+    },
+    "Q121817143": {
+      "_t": 1798795623.7361472,
+      "qid": "Q121817143",
+      "footballer": true,
+      "name": "Jacobo Ramón",
+      "sitelinks": 22,
+      "clubs_now": [
+        "Spain national under-21 association football team",
+        "Como 1907"
+      ],
+      "nationality": [
+        "Spain"
+      ],
+      "nat_qids": [
+        "Q29"
+      ],
+      "manager": false,
+      "p18": []
+    },
+    "Q84158344": {
+      "_t": 1798795623.7361813,
+      "qid": "Q84158344",
+      "footballer": true,
+      "name": "Nick Woltemade",
+      "sitelinks": 39,
+      "clubs_now": [
+        "Juventus FC",
+        "Newcastle United F.C.",
+        "Germany men's national association football team"
+      ],
+      "nationality": [
+        "Germany"
+      ],
+      "nat_qids": [
+        "Q183"
+      ],
+      "manager": false,
+      "p18": [
+        "Nick Woltemade Ecuador v Germany 25 June 2026-069.jpg"
+      ]
+    },
+    "Q24084301": {
+      "_t": 1798795623.7361977,
+      "qid": "Q24084301",
+      "footballer": true,
+      "name": "Donyell Malen",
+      "sitelinks": 46,
+      "clubs_now": [
+        "AS Roma",
+        "Netherlands national association football team"
+      ],
+      "nationality": [
+        "Netherlands"
+      ],
+      "nat_qids": [
+        "Q55"
+      ],
+      "manager": false,
+      "p18": [
+        "DONYELL MALEN – 2023.08.12 (02).jpg"
+      ]
+    },
+    "Q59655998": {
+      "_t": 1798795623.7362127,
+      "qid": "Q59655998",
+      "footballer": true,
+      "name": "Randal Kolo Muani",
+      "sitelinks": 49,
+      "clubs_now": [
+        "Juventus FC"
+      ],
+      "nationality": [
+        "France"
+      ],
+      "nat_qids": [
+        "Q142"
+      ],
+      "manager": false,
+      "p18": [
+        "Randal Kolo Muani 2020.jpg"
+      ]
+    },
+    "Q107357509": {
+      "_t": 1798795623.7362254,
+      "qid": "Q107357509",
+      "footballer": true,
+      "name": "Antonio Nusa",
+      "sitelinks": 39,
+      "clubs_now": [
+        "RB Leipzig"
+      ],
+      "nationality": [
+        "Norway"
+      ],
+      "nat_qids": [
+        "Q20"
+      ],
+      "manager": false,
+      "p18": [
+        "Antonio Nusa Morocco v Norway 7 June 2026-110 (cropped).jpg"
+      ]
+    },
+    "Q121946144": {
+      "_t": 1798795623.7362363,
+      "qid": "Q121946144",
+      "footballer": true,
+      "name": "Anis Hadj Moussa",
+      "sitelinks": 22,
+      "clubs_now": [],
+      "nationality": [
+        "Algeria"
+      ],
+      "nat_qids": [
+        "Q262"
+      ],
+      "manager": false,
+      "p18": [
+        "MCI VS FER 2024 (Anis Hadj Moussa).jpg"
+      ]
+    },
+    "Q111604014": {
+      "_t": 1798795623.7362435,
+      "qid": "Q111604014",
+      "footballer": true,
+      "name": "Alex Freeman",
+      "sitelinks": 31,
+      "clubs_now": [
+        "Villarreal CF",
+        "United States men's national soccer team",
+        "United States men's national under-23 association football team",
+        "United States men's national under-19 soccer team"
+      ],
+      "nationality": [
+        "United States"
+      ],
+      "nat_qids": [
+        "Q30"
+      ],
+      "manager": false,
+      "p18": [
+        "Alex Freeman Australia v USA 19 June 2026-205 (cropped).jpg"
+      ]
+    },
+    "Q118118504": {
+      "_t": 1798795623.7362585,
+      "qid": "Q118118504",
+      "footballer": true,
+      "name": "Ibrahim Maza",
+      "sitelinks": 29,
+      "clubs_now": [],
+      "nationality": [
+        "Algeria"
+      ],
+      "nat_qids": [
+        "Q262"
+      ],
+      "manager": false,
+      "p18": [
+        "Ibrahim Maza 27 mars 2026.png"
+      ]
+    },
+    "Q141989866": {
+      "_t": 1798795623.7362726,
+      "qid": "Q141989866",
+      "footballer": true,
+      "name": "Thandolwenkosi Ngwenya",
+      "sitelinks": 1,
+      "clubs_now": [
+        "FC Platinum",
+        "Zimbabwe national under-17 football team"
+      ],
+      "nationality": [
+        "Zimbabwe"
+      ],
+      "nat_qids": [
+        "Q954"
+      ],
+      "manager": false,
+      "p18": []
+    },
+    "Q99352518": {
+      "_t": 1798795623.7362819,
+      "qid": "Q99352518",
+      "footballer": true,
+      "name": "Emanuel Emegha",
+      "sitelinks": 23,
+      "clubs_now": [],
+      "nationality": [
+        "Netherlands"
+      ],
+      "nat_qids": [
+        "Q55"
+      ],
+      "manager": false,
+      "p18": [
+        "FC Liefering gegen SK Sturm Graz II (2022-08-26) 16 (cropped).jpg"
+      ]
+    },
+    "Q26266244": {
+      "_t": 1798795623.736289,
+      "qid": "Q26266244",
+      "footballer": true,
+      "name": "Noussair Mazraoui",
+      "sitelinks": 50,
+      "clubs_now": [
+        "Manchester United F.C.",
+        "AFC Ajax",
+        "Morocco men's national football team"
+      ],
+      "nationality": [
+        "Morocco"
+      ],
+      "nat_qids": [
+        "Q1028"
+      ],
+      "manager": false,
+      "p18": [
+        "Noussair Mazraoui France v Morocco 9 July 2026-125 (cropped).jpg"
+      ]
+    },
+    "Q39498277": {
+      "_t": 1798795623.7363238,
+      "qid": "Q39498277",
+      "footballer": true,
+      "name": "Teun Koopmeiners",
+      "sitelinks": 44,
+      "clubs_now": [
+        "Netherlands national association football team"
+      ],
+      "nationality": [
+        "Netherlands"
+      ],
+      "nat_qids": [
+        "Q55"
+      ],
+      "manager": false,
+      "p18": [
+        "Teun Koopmeiners Manchester United v Atalanta BC, 20 October 2021 (12) (cropped).jpg"
+      ]
+    },
+    "Q295610": {
+      "_t": 1798795623.736341,
+      "qid": "Q295610",
+      "footballer": true,
+      "name": "Unai Emery",
+      "sitelinks": 59,
+      "clubs_now": [],
+      "nationality": [
+        "Spain"
+      ],
+      "nat_qids": [
+        "Q29"
+      ],
+      "manager": true,
+      "p18": [
+        "Unai Emery - Sevilla (cropped).jpg"
+      ]
+    },
+    "Q30881092": {
+      "_t": 1798795623.7363663,
+      "qid": "Q30881092",
+      "footballer": true,
+      "name": "Lisandro Martínez",
+      "sitelinks": 54,
+      "clubs_now": [
+        "Manchester United F.C.",
+        "Argentina national football team"
+      ],
+      "nationality": [
+        "Argentina"
+      ],
+      "nat_qids": [
+        "Q414"
+      ],
+      "manager": false,
+      "p18": [
+        "Lisandro Martinez Argentina v Egypt 7 July 2026-343 (cropped).jpg"
+      ]
+    },
+    "Q122971833": {
+      "_t": 1798795623.7363803,
+      "qid": "Q122971833",
+      "footballer": true,
+      "name": "Ayyoub Bouaddi",
+      "sitelinks": 38,
+      "clubs_now": [
+        "Manchester City F.C.",
+        "Morocco men's national football team"
+      ],
+      "nationality": [
+        "France",
+        "Morocco"
+      ],
+      "nat_qids": [
+        "Q142",
+        "Q1028"
+      ],
+      "manager": false,
+      "p18": [
+        "Ayyoub Bouaddi Morocco v Norway 7 June 2026-71.jpg"
+      ]
+    },
+    "Q874777": {
+      "_t": 1798795623.7364094,
+      "qid": "Q874777",
+      "footballer": true,
+      "name": "Oliver Glasner",
+      "sitelinks": 34,
+      "clubs_now": [],
+      "nationality": [
+        "Austria"
+      ],
+      "nat_qids": [
+        "Q40"
+      ],
+      "manager": true,
+      "p18": [
+        "2022128173931 2022-05-08 Fussball Eintracht Frankfurt vs Borussia Mönchengladbach - Sven - 1D X MK II - 2395 - B70I8506 (cropped).jpg"
+      ]
+    },
+    "Q18336397": {
+      "_t": 1798795623.7364213,
+      "qid": "Q18336397",
+      "footballer": true,
+      "name": "Dominic Solanke",
+      "sitelinks": 42,
+      "clubs_now": [
+        "Tottenham Hotspur F.C."
+      ],
+      "nationality": [
+        "England"
+      ],
+      "nat_qids": [
+        "Q21"
+      ],
+      "manager": false,
+      "p18": [
+        "Dominic Solanke at Avatar fire and ash premiere London 2025.jpg"
+      ]
+    },
+    "Q111845115": {
+      "_t": 1798795623.7364554,
+      "qid": "Q111845115",
+      "footballer": true,
+      "name": "Mexx Meerdink",
+      "sitelinks": 12,
+      "clubs_now": [],
+      "nationality": [
+        "Netherlands"
+      ],
+      "nat_qids": [
+        "Q55"
+      ],
+      "manager": false,
+      "p18": []
+    },
+    "Q27518278": {
+      "_t": 1798795623.736463,
+      "qid": "Q27518278",
+      "footballer": true,
+      "name": "Joey Veerman",
+      "sitelinks": 33,
+      "clubs_now": [
+        "Borussia Dortmund",
+        "Netherlands national association football team"
+      ],
+      "nationality": [
+        "Netherlands"
+      ],
+      "nat_qids": [
+        "Q55"
+      ],
+      "manager": false,
+      "p18": [
+        "Joey Veerman sc Heerenveen.png"
+      ]
+    },
+    "Q53952196": {
+      "_t": 1798795623.7364829,
+      "qid": "Q53952196",
+      "footballer": true,
+      "name": "Jurriën Timber",
+      "sitelinks": 45,
+      "clubs_now": [
+        "Arsenal F.C.",
+        "Netherlands national association football team"
+      ],
+      "nationality": [
+        "Netherlands"
+      ],
+      "nat_qids": [
+        "Q55"
+      ],
+      "manager": false,
+      "p18": [
+        "JURRIEN TIMBER.jpg"
+      ]
+    },
+    "Q46951844": {
+      "_t": 1798795623.7364995,
+      "qid": "Q46951844",
+      "footballer": true,
+      "name": "Aurélien Tchouaméni",
+      "sitelinks": 58,
+      "clubs_now": [],
+      "nationality": [
+        "France"
+      ],
+      "nat_qids": [
+        "Q142"
+      ],
+      "manager": false,
+      "p18": [
+        "Aurelien Tchouameni France v Senegal 16 June 2026-447 (cropped).jpg"
+      ]
+    },
+    "Q20723878": {
+      "_t": 1798795623.7365117,
+      "qid": "Q20723878",
+      "footballer": true,
+      "name": "Dayot Upamecano",
+      "sitelinks": 52,
+      "clubs_now": [
+        "FC Bayern Munich",
+        "France men's national association football team"
+      ],
+      "nationality": [
+        "France"
+      ],
+      "nat_qids": [
+        "Q142"
+      ],
+      "manager": false,
+      "p18": [
+        "Dayot Upamecano France v Senegal 16 June 2026-402 (cropped).jpg"
+      ]
+    },
+    "Q87715532": {
+      "_t": 1798795623.7365272,
+      "qid": "Q87715532",
+      "footballer": true,
+      "name": "Moisés Caicedo",
+      "sitelinks": 47,
+      "clubs_now": [
+        "Chelsea F.C.",
+        "Ecuador men's national football team"
+      ],
+      "nationality": [
+        "Ecuador"
+      ],
+      "nat_qids": [
+        "Q736"
+      ],
+      "manager": false,
+      "p18": [
+        "Moises Caicedo Ecuador v Germany 25 June 2026-051 (cropped).jpg"
+      ]
+    },
+    "Q273715": {
+      "_t": 1798795623.7365398,
+      "qid": "Q273715",
+      "footballer": true,
+      "name": "Jordan Henderson",
+      "sitelinks": 77,
+      "clubs_now": [
+        "Chelsea F.C.",
+        "England men's national association football team"
+      ],
+      "nationality": [
+        "England"
+      ],
+      "nat_qids": [
+        "Q21"
+      ],
+      "manager": false,
+      "p18": [
+        "Jordan Henderson England v Ghana 23 June 2026-029 (cropped).jpg"
+      ]
+    },
+    "Q23759917": {
+      "_t": 1798795623.7365556,
+      "qid": "Q23759917",
+      "footballer": true,
+      "name": "Alexander Isak",
+      "sitelinks": 61,
+      "clubs_now": [
+        "Liverpool F.C.",
+        "Sweden men's national football team"
+      ],
+      "nationality": [
+        "Sweden"
+      ],
+      "nat_qids": [
+        "Q34"
+      ],
+      "manager": false,
+      "p18": [
+        "Alexander Isak - Sweden - Greece21 (cropped).jpg",
+        "Alexander Isak France v Sweden 6.30.26-043.jpg"
+      ]
+    },
+    "Q483837": {
+      "_t": 1798795623.7365713,
+      "qid": "Q483837",
+      "footballer": true,
+      "name": "Luka Modrić",
+      "sitelinks": 114,
+      "clubs_now": [
+        "AC Milan",
+        "Croatia men's national football team"
+      ],
+      "nationality": [
+        "Croatia"
+      ],
+      "nat_qids": [
+        "Q224"
+      ],
+      "manager": false,
+      "p18": [
+        "Luka Modric Croatia v Portugal 2 July 2026-055.jpg"
+      ]
+    },
+    "Q869106": {
+      "_t": 1798795623.7365904,
+      "qid": "Q869106",
+      "footballer": false,
+      "name": "EA Sports",
+      "sitelinks": 41
+    },
+    "Q2325844": {
+      "_t": 1798795623.736594,
+      "qid": "Q2325844",
+      "footballer": true,
+      "name": "Alexis García",
+      "sitelinks": 10,
+      "clubs_now": [],
+      "nationality": [
+        "Colombia"
+      ],
+      "nat_qids": [
+        "Q739"
+      ],
+      "manager": true,
+      "p18": [
+        "Alexis Garcia.jpg"
+      ]
+    },
+    "Q2926833": {
+      "_t": 1798795623.7366092,
+      "qid": "Q2926833",
+      "footballer": true,
+      "name": "Bruno Génésio",
+      "sitelinks": 18,
+      "clubs_now": [],
+      "nationality": [
+        "France"
+      ],
+      "nat_qids": [
+        "Q142"
+      ],
+      "manager": true,
+      "p18": [
+        "BrunoGenesio2020.png"
+      ]
+    },
+    "Q485196": {
+      "_t": 1798795623.7366261,
+      "qid": "Q485196",
+      "footballer": true,
+      "name": "Lassana Diarra",
+      "sitelinks": 49,
+      "clubs_now": [
+        "Red Star F.C.",
+        "Royal Charleroi S.C."
+      ],
+      "nationality": [
+        "France"
+      ],
+      "nat_qids": [
+        "Q142"
+      ],
+      "manager": false,
+      "p18": [
+        "Lassana Diarra 2014.jpg"
+      ]
+    },
+    "Q30015253": {
+      "_t": 1798795623.7366505,
+      "qid": "Q30015253",
+      "footballer": true,
+      "name": "Daniel Farke",
+      "sitelinks": 30,
+      "clubs_now": [
+        "Blackburn Rovers F.C."
+      ],
+      "nationality": [
+        "Germany"
+      ],
+      "nat_qids": [
+        "Q183"
+      ],
+      "manager": true,
+      "p18": [
+        "Daniel Farke.jpg"
+      ]
+    },
+    "Q222789": {
+      "_t": 1798795623.7366743,
+      "qid": "Q222789",
+      "footballer": true,
+      "name": "Luis Enrique",
+      "sitelinks": 69,
+      "clubs_now": [],
+      "nationality": [
+        "Spain"
+      ],
+      "nat_qids": [
+        "Q29"
+      ],
+      "manager": true,
+      "p18": [
+        "Luis Enrique 2014.jpg"
+      ]
+    },
+    "Q18637930": {
+      "_t": 1798795623.7366881,
+      "qid": "Q18637930",
+      "footballer": true,
+      "name": "Fabián Ruiz",
+      "sitelinks": 55,
+      "clubs_now": [
+        "Paris Saint-Germain FC"
+      ],
+      "nationality": [
+        "Spain"
+      ],
+      "nat_qids": [
+        "Q29"
+      ],
+      "manager": false,
+      "p18": [
+        "Fabian Ruiz Argentina v Spain 19 July 2026-315 (cropped).jpg"
+      ]
+    },
+    "Q20730338": {
+      "_t": 1798795623.7367036,
+      "qid": "Q20730338",
+      "footballer": true,
+      "name": "Ola Aina",
+      "sitelinks": 42,
+      "clubs_now": [
+        "Chelsea F.C.",
+        "Torino FC",
+        "Nottingham Forest F.C.",
+        "Hull City A.F.C.",
+        "Nigeria men's national football team"
+      ],
+      "nationality": [
+        "England",
+        "Nigeria"
+      ],
+      "nat_qids": [
+        "Q21",
+        "Q1033"
+      ],
+      "manager": false,
+      "p18": [
+        "Ola Aina 2016.jpg"
+      ]
+    },
+    "Q457460": {
+      "_t": 1798795623.7367187,
+      "qid": "Q457460",
+      "footballer": false,
+      "name": "SV Ried",
+      "sitelinks": 40
+    },
+    "Q2749549": {
+      "_t": 1798795623.7367215,
+      "qid": "Q2749549",
+      "footballer": true,
+      "name": "Benito Raman",
+      "sitelinks": 21,
+      "clubs_now": [
+        "KAA Gent"
+      ],
+      "nationality": [
+        "Belgium"
+      ],
+      "nat_qids": [
+        "Q31"
+      ],
+      "manager": false,
+      "p18": [
+        "Zen-Gent15 (10).jpg"
+      ]
+    },
+    "Q83457": {
+      "_t": 1798795623.7367394,
+      "qid": "Q83457",
+      "footballer": false,
+      "name": "Old Trafford",
+      "sitelinks": 85
+    },
+    "Q313316": {
+      "_t": 1798795623.7367435,
+      "qid": "Q313316",
+      "footballer": true,
+      "name": "Romelu Lukaku",
+      "sitelinks": 89,
+      "clubs_now": [
+        "Fenerbahçe Istanbul"
+      ],
+      "nationality": [
+        "Belgium"
+      ],
+      "nat_qids": [
+        "Q31"
+      ],
+      "manager": false,
+      "p18": [
+        "Romelu Lukaku Belgium v USA 6 July 2026-038.jpg",
+        "Romelu Lukaku Fenerbahçe 20261103 (1).JPG"
+      ]
+    },
+    "Q96755": {
+      "_t": 1798795623.7367642,
+      "qid": "Q96755",
+      "footballer": true,
+      "name": "Antonio Rüdiger",
+      "sitelinks": 66,
+      "clubs_now": [],
+      "nationality": [
+        "Germany"
+      ],
+      "nat_qids": [
+        "Q183"
+      ],
+      "manager": false,
+      "p18": [
+        "Antonio Rudiger Ecuador v Germany 25 June 2026-055 (cropped).jpg"
+      ]
+    },
+    "Q28973866": {
+      "_t": 1798795623.7367797,
+      "qid": "Q28973866",
+      "footballer": true,
+      "name": "Vinícius Júnior",
+      "sitelinks": 83,
+      "clubs_now": [
+        "Brazil men's national football team",
+        "Real Madrid Club de Fútbol"
+      ],
+      "nationality": [
+        "Brazil"
+      ],
+      "nat_qids": [
+        "Q155"
+      ],
+      "manager": false,
+      "p18": [
+        "Vinícius Júnior Brazil V Morocco 13 June 2026-207 (cropped).jpg"
+      ]
+    },
+    "Q121903982": {
+      "_t": 1798795623.7367973,
+      "qid": "Q121903982",
+      "footballer": true,
+      "name": "Patrick Dorgu",
+      "sitelinks": 34,
+      "clubs_now": [
+        "Manchester United F.C.",
+        "Denmark men's national football team",
+        "FC Nordsjælland"
+      ],
+      "nationality": [
+        "Denmark"
+      ],
+      "nat_qids": [
+        "Q35"
+      ],
+      "manager": false,
+      "p18": [
+        "Patrick Dorgu Como-Lecce 30 Dec 2024.jpg"
+      ]
+    },
+    "Q110644260": {
+      "_t": 1798795628.692578,
+      "qid": "Q110644260",
+      "footballer": true,
+      "name": "Endrick",
+      "sitelinks": 49,
+      "clubs_now": [
+        "Real Madrid Club de Fútbol",
+        "Brazil national under-23 football team",
+        "Brazil men's national football team"
+      ],
+      "nationality": [
+        "Brazil"
+      ],
+      "nat_qids": [
+        "Q155"
+      ],
+      "manager": false,
+      "p18": [
+        "Team Brazil at 2026 FIFA World Cup by YantsImages (Endrick).jpg"
+      ]
+    },
+    "Q1726": {
+      "_t": 1798795628.6926103,
+      "qid": "Q1726",
+      "footballer": false,
+      "name": "Munich",
+      "sitelinks": 241
+    },
+    "Q8780": {
+      "_t": 1798795628.692613,
+      "qid": "Q8780",
+      "footballer": false,
+      "name": "RCD Espanyol de Barcelona",
+      "sitelinks": 82
+    },
+    "Q2100110": {
+      "_t": 1798795628.6926146,
+      "qid": "Q2100110",
+      "footballer": false,
+      "name": "Pochettino",
+      "sitelinks": 8
+    },
+    "Q164134": {
+      "_t": 1798795628.6926165,
+      "qid": "Q164134",
+      "footballer": false,
+      "name": "United States men's national soccer team",
+      "sitelinks": 88
+    },
+    "Q126": {
+      "_t": 1798795628.6926186,
+      "qid": "Q126",
+      "footballer": false,
+      "name": "December",
+      "sitelinks": 303
+    },
+    "Q164892": {
+      "_t": 1798795628.6926205,
+      "qid": "Q164892",
+      "footballer": false,
+      "name": "Fernández",
+      "sitelinks": 13
+    },
+    "Q1079023": {
+      "_t": 1798795628.6926224,
+      "qid": "Q1079023",
+      "footballer": false,
+      "name": "championship",
+      "sitelinks": 30
+    },
+    "Q22647": {
+      "_t": 1798795628.6926243,
+      "qid": "Q22647",
+      "footballer": false,
+      "name": "Troy",
+      "sitelinks": 124
+    },
+    "Q785": {
+      "_t": 1798795628.6926262,
+      "qid": "Q785",
+      "footballer": false,
+      "name": "Jersey",
+      "sitelinks": 145
+    },
+    "Q37501913": {
+      "_t": 1798795628.692628,
+      "qid": "Q37501913",
+      "footballer": false,
+      "name": "Mings",
+      "sitelinks": 2
+    },
+    "Q37570920": {
+      "_t": 1798795628.6926293,
+      "qid": "Q37570920",
+      "footballer": false,
+      "name": "Colwill",
+      "sitelinks": 4
+    },
+    "Q496368": {
+      "_t": 1798795628.692631,
+      "qid": "Q496368",
+      "footballer": false,
+      "name": "Wrexham",
+      "sitelinks": 58
+    },
+    "Q43475": {
+      "_t": 1798795628.6926334,
+      "qid": "Q43475",
+      "footballer": false,
+      "name": "Derby",
+      "sitelinks": 100
+    },
+    "Q4916": {
+      "_t": 1798795628.6926353,
+      "qid": "Q4916",
+      "footballer": false,
+      "name": "euro",
+      "sitelinks": 242
+    },
+    "Q46": {
+      "_t": 1798795628.6926372,
+      "qid": "Q46",
+      "footballer": false,
+      "name": "Europe",
+      "sitelinks": 408
+    },
+    "Q7268874": {
+      "_t": 1798795628.6926396,
+      "qid": "Q7268874",
+      "footballer": false,
+      "name": "Quansah",
+      "sitelinks": 9
+    },
+    "Q8063": {
+      "_t": 1798795628.6926413,
+      "qid": "Q8063",
+      "footballer": false,
+      "name": "rock",
+      "sitelinks": 177
+    },
+    "Q2280006": {
+      "_t": 1798795628.6926432,
+      "qid": "Q2280006",
+      "footballer": false,
+      "name": "short list",
+      "sitelinks": 8
+    },
+    "Q22951255": {
+      "_t": 1798795628.6926475,
+      "qid": "Q22951255",
+      "footballer": true,
+      "name": "Marcus Rashford",
+      "sitelinks": 88,
+      "clubs_now": [
+        "England men's national association football team",
+        "Manchester United F.C."
+      ],
+      "nationality": [
+        "England"
+      ],
+      "nat_qids": [
+        "Q21"
+      ],
+      "manager": false,
+      "p18": [
+        "Marcus Rashford England v Panama 27 June 26-047.jpg"
+      ]
+    },
+    "Q459495": {
+      "_t": 1798795628.6926615,
+      "qid": "Q459495",
+      "footballer": false,
+      "name": "Beşiktaş",
+      "sitelinks": 57
+    },
+    "Q240854": {
+      "_t": 1798795628.6926632,
+      "qid": "Q240854",
+      "footballer": false,
+      "name": "hall",
+      "sitelinks": 45
+    },
+    "Q43013": {
+      "_t": 1798795628.692665,
+      "qid": "Q43013",
+      "footballer": false,
+      "name": "notebook",
+      "sitelinks": 65
+    },
+    "Q6809663": {
+      "_t": 1798795628.6926665,
+      "qid": "Q6809663",
+      "footballer": false,
+      "name": "Mehmeti",
+      "sitelinks": 2
+    },
+    "Q59381180": {
+      "_t": 1798796108.30217,
+      "qid": "Q59381180",
+      "footballer": true,
+      "name": "Julián Alvarez",
+      "sitelinks": 66,
+      "clubs_now": [
+        "Atlético Madrid",
+        "Argentina national football team"
+      ],
+      "nationality": [
+        "Argentina"
+      ],
+      "nat_qids": [
+        "Q414"
+      ],
+      "manager": false,
+      "p18": [
+        "Julian Alvarez Argentina v Spain 19 July 2026-052 (cropped).jpg"
+      ]
+    },
+    "Q96105248": {
+      "_t": 1798796684.9667177,
+      "qid": "Q96105248",
+      "footballer": true,
+      "name": "Enzo Fernández",
+      "sitelinks": 61,
+      "clubs_now": [
+        "Manchester City F.C.",
+        "Argentina national football team"
+      ],
+      "nationality": [
+        "Argentina"
+      ],
+      "nat_qids": [
+        "Q414"
+      ],
+      "manager": false,
+      "p18": [
+        "Enzo Fernandez Argentina v Spain 19 July 2026-050 (cropped).jpg"
+      ]
+    },
+    "Q79983": {
+      "_t": 1798796687.4446712,
+      "qid": "Q79983",
+      "footballer": true,
+      "name": "José Mourinho",
+      "sitelinks": 113,
+      "clubs_now": [],
+      "nationality": [
+        "Portugal"
+      ],
+      "nat_qids": [
+        "Q45"
+      ],
+      "manager": true,
+      "p18": [
+        "José Mourinho 20250206 (1).jpg",
+        "FC Salzburg gegen AS Roma (UEFA Euroleague play-off, 2023-02-16) 42.jpg",
+        "Fenerbahce manager Jose Mourinho and Ali Koç, June 2024 (cropped).jpg"
+      ]
+    },
+    "Q626620": {
+      "_t": 1798796687.4447262,
+      "qid": "Q626620",
+      "footballer": false,
+      "name": "Araújo",
+      "sitelinks": 14
+    },
+    "Q2650702": {
+      "_t": 1798796687.444729,
+      "qid": "Q2650702",
+      "footballer": false,
+      "name": "Alonso",
+      "sitelinks": 10
+    },
+    "Q31945": {
+      "_t": 1798796687.4447324,
+      "qid": "Q31945",
+      "footballer": false,
+      "name": "Arabian Peninsula",
+      "sitelinks": 151
+    },
+    "Q841571": {
+      "_t": 1798796687.4447348,
+      "qid": "Q841571",
+      "footballer": false,
+      "name": "freedman",
+      "sitelinks": 24
+    }
+  },
+  "photos": {
+    "Q130442747": {
+      "_t": 1798796190.815502,
+      "ok": [
+        {
+          "title": "File:1 max dowman 2026b (cropped).jpg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/1_max_dowman_2026b_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1600,
+          "height": 1806,
+          "page": "https://commons.wikimedia.org/wiki/File:1_max_dowman_2026b_(cropped).jpg",
+          "licence": "CC BY-SA 4.0",
+          "artist": "Chensiyuan",
+          "year": 2026,
+          "is_p18": true,
+          "reject": null
+        },
+        {
+          "title": "File:1 max dowman 2026b.jpg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/1_max_dowman_2026b.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1600,
+          "height": 2525,
+          "page": "https://commons.wikimedia.org/wiki/File:1_max_dowman_2026b.jpg",
+          "licence": "CC BY-SA 4.0",
+          "artist": "Chensiyuan",
+          "year": 2026,
+          "is_p18": false,
+          "reject": null
+        },
+        {
+          "title": "File:1 max dowman arsenal 2025 (cropped).jpg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/1_max_dowman_arsenal_2025_%28cropped%29.jpg/1920px-1_max_dowman_arsenal_2025_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 1600,
+          "height": 2138,
+          "page": "https://commons.wikimedia.org/wiki/File:1_max_dowman_arsenal_2025_(cropped).jpg",
+          "licence": "CC BY-SA 4.0",
+          "artist": "Chensiyuan",
+          "year": 2025,
+          "is_p18": false,
+          "reject": null
+        },
+        {
+          "title": "File:1 max dowman arsenal 2025 (cropped1).jpg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/1_max_dowman_arsenal_2025_%28cropped1%29.jpg/1920px-1_max_dowman_arsenal_2025_%28cropped1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 1600,
+          "height": 2461,
+          "page": "https://commons.wikimedia.org/wiki/File:1_max_dowman_arsenal_2025_(cropped1).jpg",
+          "licence": "CC BY-SA 4.0",
+          "artist": "Chensiyuan",
+          "year": 2025,
+          "is_p18": false,
+          "reject": null
+        },
+        {
+          "title": "File:1 max dowman arsenal 2025.jpg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/1_max_dowman_arsenal_2025.jpg/1920px-1_max_dowman_arsenal_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 1600,
+          "height": 2454,
+          "page": "https://commons.wikimedia.org/wiki/File:1_max_dowman_arsenal_2025.jpg",
+          "licence": "CC BY-SA 4.0",
+          "artist": "Chensiyuan",
+          "year": 2025,
+          "is_p18": false,
+          "reject": null
+        }
+      ],
+      "rej": []
+    },
+    "Q116896436": {
+      "_t": 1798796193.625208,
+      "ok": [
+        {
+          "title": "File:Lamine Camara France v Senegal 16 June 2026-445.jpg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Lamine_Camara_France_v_Senegal_16_June_2026-445.jpg/1920px-Lamine_Camara_France_v_Senegal_16_June_2026-445.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 1600,
+          "height": 2400,
+          "page": "https://commons.wikimedia.org/wiki/File:Lamine_Camara_France_v_Senegal_16_June_2026-445.jpg",
+          "licence": "CC BY-SA 4.0",
+          "artist": "Bryan Berlin",
+          "year": 2026,
+          "is_p18": false,
+          "reject": null
+        },
+        {
+          "title": "File:Lamine Camara Aurelien Tchouameni France v Senegal 16 June 2026-415.jpg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Lamine_Camara_Aurelien_Tchouameni_France_v_Senegal_16_June_2026-415.jpg/1920px-Lamine_Camara_Aurelien_Tchouameni_France_v_Senegal_16_June_2026-415.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 1600,
+          "height": 1067,
+          "page": "https://commons.wikimedia.org/wiki/File:Lamine_Camara_Aurelien_Tchouameni_France_v_Senegal_16_June_2026-415.jpg",
+          "licence": "CC BY-SA 4.0",
+          "artist": "Bryan Berlin",
+          "year": 2026,
+          "is_p18": false,
+          "reject": null
+        }
+      ],
+      "rej": [
+        {
+          "title": "File:MOHAMED LAMINE CAMARA Minoss MEILLEUR PROMOTEUR DE LA DIASPORA 2022.jpg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/MOHAMED_LAMINE_CAMARA_Minoss_MEILLEUR_PROMOTEUR_DE_LA_DIASPORA_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1600,
+          "height": 2434,
+          "page": "https://commons.wikimedia.org/wiki/File:MOHAMED_LAMINE_CAMARA_Minoss_MEILLEUR_PROMOTEUR_DE_LA_DIASPORA_2022.jpg",
+          "licence": "CC BY-SA 4.0",
+          "artist": "Aboubacarkhoraa",
+          "year": 2022,
+          "is_p18": false,
+          "reject": "too small"
+        },
+        {
+          "title": "File:5. Islamic Solidarity Games 2021 Konya 7 Lamine Camara (cropped).jpg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/5._Islamic_Solidarity_Games_2021_Konya_7_Lamine_Camara_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1600,
+          "height": 2860,
+          "page": "https://commons.wikimedia.org/wiki/File:5._Islamic_Solidarity_Games_2021_Konya_7_Lamine_Camara_(cropped).jpg",
+          "licence": "CC BY 2.0",
+          "artist": "Astro medya Org. Ltd. ŞTİ.",
+          "year": 2022,
+          "is_p18": false,
+          "reject": "too small"
+        },
+        {
+          "title": "File:Bara Ndiaye France v Senegal 16 June 2026-239.jpg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Bara_Ndiaye_France_v_Senegal_16_June_2026-239.jpg/1920px-Bara_Ndiaye_France_v_Senegal_16_June_2026-239.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 1600,
+          "height": 2400,
+          "page": "https://commons.wikimedia.org/wiki/File:Bara_Ndiaye_France_v_Senegal_16_June_2026-239.jpg",
+          "licence": "CC BY-SA 4.0",
+          "artist": "Bryan Berlin",
+          "year": 2026,
+          "is_p18": false,
+          "reject": "name not in file title"
+        },
+        {
+          "title": "File:Bara Ndiaye France v Senegal 16 June 2026-239 (cropped).jpg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Bara_Ndiaye_France_v_Senegal_16_June_2026-239_%28cropped%29.jpg/1920px-Bara_Ndiaye_France_v_Senegal_16_June_2026-239_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 1600,
+          "height": 2400,
+          "page": "https://commons.wikimedia.org/wiki/File:Bara_Ndiaye_France_v_Senegal_16_June_2026-239_(cropped).jpg",
+          "licence": "CC BY-SA 4.0",
+          "artist": "Bryan Berlin",
+          "year": 2026,
+          "is_p18": true,
+          "reject": "name not in file title"
+        }
+      ]
+    },
+    "Q20066885": {
+      "_t": 1798796221.034599,
+      "ok": [
+        {
+          "title": "File:Artem Dovbyk 2025 (cropped).jpeg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Artem_Dovbyk_2025_%28cropped%29.jpeg/960px-Artem_Dovbyk_2025_%28cropped%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 1600,
+          "height": 2240,
+          "page": "https://commons.wikimedia.org/wiki/File:Artem_Dovbyk_2025_(cropped).jpeg",
+          "licence": "CC BY-SA 4.0",
+          "artist": "Original: LittleWhites / Derivative work: Danyele",
+          "year": 2025,
+          "is_p18": false,
+          "reject": null
+        },
+        {
+          "title": "File:Artem Dovbyk 2025.jpeg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Artem_Dovbyk_2025.jpeg/1920px-Artem_Dovbyk_2025.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 1600,
+          "height": 2133,
+          "page": "https://commons.wikimedia.org/wiki/File:Artem_Dovbyk_2025.jpeg",
+          "licence": "CC BY-SA 4.0",
+          "artist": "LittleWhites",
+          "year": 2025,
+          "is_p18": false,
+          "reject": null
+        }
+      ],
+      "rej": [
+        {
+          "title": "File:Artem Dovbyk.jpg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Artem_Dovbyk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1600,
+          "height": 2660,
+          "page": "https://commons.wikimedia.org/wiki/File:Artem_Dovbyk.jpg",
+          "licence": "CC BY-SA 3.0",
+          "artist": "СТАНИСЛАВ ВЕДМИДЬ",
+          "year": 2016,
+          "is_p18": true,
+          "reject": "too small"
+        },
+        {
+          "title": "File:Artem Dovbyk.png",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Artem_Dovbyk.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1600,
+          "height": 2149,
+          "page": "https://commons.wikimedia.org/wiki/File:Artem_Dovbyk.png",
+          "licence": "CC BY 3.0",
+          "artist": "Unknown authorUnknown author",
+          "year": 2024,
+          "is_p18": false,
+          "reject": "too small"
+        }
+      ]
+    }
+  }
+}

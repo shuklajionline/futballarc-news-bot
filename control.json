@@ -1,0 +1,13 @@
+{
+  "_help": "Instructions to the bot. Read at the start of every run. Edit on github.com (or from the admin panel later). See DATA_FORMAT.md.",
+  "paused": false,
+  "mode": "auto",
+  "posts_per_day": 3,
+  "window_ist": {"start": "17:00", "end": "01:00"},
+  "min_score": 45,
+  "block": {"players": [], "clubs": [], "words": []},
+  "boost": {"players": [], "clubs": []},
+  "skip_ids": [],
+  "post_next": null,
+  "notes": []
+}

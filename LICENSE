@@ -1,0 +1,10 @@
+Copyright (c) 2027 The Football Arc (futballarc). All rights reserved.
+
+This repository is the automation for the futballarc Instagram account.
+The code, the "The Football Arc" name and branding, the post designs and the
+admin panel may not be copied, reused or redistributed without written permission.
+
+Photos in media/ belong to their creators and are used under the Creative Commons
+or public-domain licence named in each post's caption and in state/posts.json.
+The Anton font used on Linux is under the SIL Open Font License and is not part
+of this repository.

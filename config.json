@@ -1,0 +1,56 @@
+{
+  "_help": "See README.md. Secrets (tokens, keys) never go in this file: put them in news-bot/.env.",
+
+  "_mode": "auto/approve and the kill switch live in control.json (or the PAUSE repo variable)",
+  "posts_per_run": 3,
+  "max_pending": 6,
+  "max_story_age_hours": 36,
+  "min_reliable_outlets": 2,
+  "repeat_player_cooldown_hours": 72,
+  "learning_until": "2027-01-05",
+
+  "schedule": {
+    "timezone": "IST (UTC+5:30)",
+    "slots_ist": ["17:00", "19:30", "22:00", "00:30"],
+    "max_posts_per_day": 3,
+    "min_gap_hours": 2,
+    "publish_grace_minutes": 45,
+    "external_posts_ist": ["2027-01-01 17:00", "2027-01-01 20:30"]
+  },
+
+  "caption": {
+    "use_claude": false,
+    "model": "claude-opus-5-6",
+    "follow_line": "Follow @futballarc for transfer news you can actually trust."
+  },
+
+  "approval": {
+    "telegram": false,
+    "local_review_port": 8765
+  },
+
+  "instagram": {
+    "enabled": false,
+    "api": "instagram",
+    "graph_version": "v23.0",
+    "image_host": "repo",
+    "github_repo": "shuklajionline/futballarc-news-bot",
+    "github_branch": "main",
+    "url_prefix": ""
+  },
+
+  "feeds": [
+    {"name": "BBC Sport", "key": "bbc", "tier": 1, "lang": "en", "url": "https://feeds.bbci.co.uk/sport/football/rss.xml"},
+    {"name": "Sky Sports", "key": "sky", "tier": 1, "lang": "en", "url": "https://www.skysports.com/rss/11095"},
+    {"name": "ESPN", "key": "espn", "tier": 1, "lang": "en", "url": "https://www.espn.com/espn/rss/soccer/news"},
+    {"name": "The Guardian", "key": "guardian", "tier": 1, "lang": "en", "url": "https://www.theguardian.com/football/transfer-window/rss"},
+    {"name": "Goal", "key": "goal", "tier": 1, "lang": "en", "url": "https://news.google.com/rss/search?q=site:goal.com+transfer+when:2d&hl=en-GB&gl=GB&ceid=GB:en", "google_news_only_source": "goal"},
+    {"name": "Marca", "key": "marca", "tier": 1, "lang": "es", "url": "https://e00-marca.uecdn.es/rss/futbol/mercado-fichajes.xml"},
+    {"name": "AS", "key": "as", "tier": 1, "lang": "es", "url": "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/portada/"},
+    {"name": "Gazzetta dello Sport", "key": "gazzetta", "tier": 1, "lang": "it", "url": "https://news.google.com/rss/search?q=site:gazzetta.it+calciomercato+when:2d&hl=it&gl=IT&ceid=IT:it", "google_news_only_source": "gazzetta"},
+    {"name": "L'Equipe", "key": "lequipe", "tier": 1, "lang": "fr", "url": "https://dwh.lequipe.fr/api/edito/rss?path=/Football/"},
+    {"name": "Kicker", "key": "kicker", "tier": 1, "lang": "de", "url": "https://newsfeed.kicker.de/news/fussball"},
+    {"name": "Voetbalkrant", "key": "voetbalkrant", "tier": 1, "lang": "nl", "url": "https://www.voetbalkrant.com/nl/rss"},
+    {"name": "Fabrizio Romano", "key": "romano", "tier": 1, "lang": "en", "url": "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer+when:2d&hl=en-GB&gl=GB&ceid=GB:en", "quoted_reporter": true}
+  ]
+}

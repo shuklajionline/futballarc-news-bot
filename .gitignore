@@ -1,0 +1,13 @@
+# secrets - never commit
+.env
+*.env
+state/new_token.txt
+# local only
+out/
+fonts/
+logs/bot.log*
+logs/task.log
+__pycache__/
+*.pyc
+*.tmp
+STOP.local
