@@ -61,7 +61,7 @@ class TestJudge(unittest.TestCase):
 
     def test_ngumoha_commenter_right_with_minutes(self):
         llm = FakeLLM({'verdict': 'right', 'reply': "Fair shout 😅 445 PL minutes so far, but only 4 starts, and starts were Plettenberg's point. Enough to keep Bayern away?"})
-        out = A.judge(NGUMOHA_COMMENT, self.facts('ngumoha'), llm)
+        out = A.judge(NGUMOHA_COMMENT, self.facts('ngumoha'), llm, stats=NGUMOHA_STATS)
         self.assertEqual(out['verdict'], 'right')
         self.assertIn('445', out['reply']); self.assertIn('4 starts', out['reply'])
         self.assertIn('445 Premier League minutes', llm.prompts[0])   # the data reached the model
@@ -132,15 +132,15 @@ class TestRun(unittest.TestCase):
             p.stop()
         shutil.rmtree(self.dir, ignore_errors=True)
 
-    def ev(self, text, caption, player):
+    def ev(self, text, caption, player, stats=None):
         return A.gather_evidence(text, caption, player, stats=NGUMOHA_STATS, news=NGUMOHA_NEWS)
 
     def test_flagged_claim_gets_data_backed_reply_once(self):
         ig = FakeIG({'N1': NGUMOHA_COMMENT}, NGUMOHA_CAPTION)
         llm = FakeLLM({'verdict': 'right', 'reply': 'Fair shout 😅 445 PL mins, but only 4 starts. Bayern watching?'})
-        s = A.run({}, ig=ig, llm=llm, evidence_fn=self.ev, bot_posts=[])
+        s = A.run({}, ig=ig, llm=llm, evidence_fn=self.ev, bot_posts=[], stats_fn=lambda *a: NGUMOHA_STATS)
         self.assertEqual(s['replied'], 1); self.assertEqual(ig.replies[0][0], 'N1')
-        s2 = A.run({}, ig=ig, llm=llm, evidence_fn=self.ev, bot_posts=[])   # never twice
+        s2 = A.run({}, ig=ig, llm=llm, evidence_fn=self.ev, bot_posts=[], stats_fn=lambda *a: NGUMOHA_STATS)   # never twice
         self.assertEqual((s2['pending'], len(ig.replies)), (0, 1))
         saved = json.loads((self.dir / 'ai.json').read_text(encoding='utf-8'))
         self.assertNotIn('username', json.dumps(saved))
@@ -148,21 +148,51 @@ class TestRun(unittest.TestCase):
     def test_dry_run_posts_nothing(self):
         ig = FakeIG({'N1': NGUMOHA_COMMENT}, NGUMOHA_CAPTION)
         s = A.run({}, dry=True, ig=ig, llm=FakeLLM({'verdict': 'right', 'reply': '445 mins, 4 starts 😅'}),
-                  evidence_fn=self.ev, bot_posts=[])
+                  evidence_fn=self.ev, bot_posts=[], stats_fn=lambda *a: NGUMOHA_STATS)
         self.assertEqual(ig.replies, []); self.assertEqual(len(s['replies']), 1)
 
     def test_force_follow_up_on_an_answered_comment(self):
         ig = FakeIG({'P1': NGUMOHA_COMMENT, 'N1': NGUMOHA_COMMENT}, NGUMOHA_CAPTION)
         llm = FakeLLM({'verdict': 'right', 'reply': 'Fair shout 😅 445 PL mins, only 4 starts though.'})
-        A.run({}, force=('P1',), ig=ig, llm=llm, evidence_fn=self.ev, bot_posts=[])
+        A.run({}, force=('P1',), ig=ig, llm=llm, evidence_fn=self.ev, bot_posts=[], stats_fn=lambda *a: NGUMOHA_STATS)
         self.assertIn('P1', [c for c, _ in ig.replies])
 
     def test_rejected_reply_is_not_posted(self):
         ig = FakeIG({'N1': NGUMOHA_COMMENT}, NGUMOHA_CAPTION)
         s = A.run({}, ig=ig, llm=FakeLLM({'verdict': 'right', 'reply': 'He has 900 minutes 😂'}),
-                  evidence_fn=self.ev, bot_posts=[])
+                  evidence_fn=self.ev, bot_posts=[], stats_fn=lambda *a: NGUMOHA_STATS)
         self.assertEqual(ig.replies, []); self.assertEqual(s['dropped'], 1)
 
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestCodeDecides(unittest.TestCase):
+    def facts(self):
+        return A.gather_evidence(NGUMOHA_COMMENT, NGUMOHA_CAPTION, 'Rio Ngumoha', stats=NGUMOHA_STATS, news=NGUMOHA_NEWS)
+
+    def test_stat_verdicts(self):
+        self.assertEqual(A.stat_verdict(NGUMOHA_COMMENT, NGUMOHA_STATS)[0], 'right')
+        self.assertEqual(A.stat_verdict('Rio never plays, always on the bench', NGUMOHA_STATS)[0], 'wrong')
+        self.assertEqual(A.stat_verdict('Rio starts every game', NGUMOHA_STATS)[0], 'wrong')
+        self.assertIsNone(A.stat_verdict('Rio should join Bayern', NGUMOHA_STATS))
+
+    def test_the_real_bad_answer_from_github_is_blocked(self):
+        # Qwen's real dry-run answer on 1 Jan: wrong verdict and "Fact 1" wording
+        bad = {'verdict': 'wrong', 'reply': "You're wrong. Rio Ngumoha is with Liverpool, not Bayern. Fact 1 shows he's playing for Liverpool this season. \U0001f605"}
+        self.assertIsNone(A.judge(NGUMOHA_COMMENT, self.facts(), FakeLLM(bad), stats=NGUMOHA_STATS))
+
+    def test_code_verdict_overrides_model(self):
+        ans = {'verdict': 'wrong', 'reply': 'Fair shout \U0001f605 445 PL mins so far, just 4 starts though.'}
+        out = A.judge(NGUMOHA_COMMENT, self.facts(), FakeLLM(ans), stats=NGUMOHA_STATS)
+        self.assertEqual(out['verdict'], 'right')
+
+    def test_model_must_agree_with_itself_when_code_cannot_decide(self):
+        answers = iter([json.dumps({'verdict': 'opinion', 'reply': 'Reports say 9m buy-back in 2027 \U0001f9e0'}),
+                        json.dumps({'verdict': 'wrong', 'reply': 'Nope, 9m in 2027'})])
+        class Flaky(FakeLLM):
+            def __call__(self, prompt):
+                return next(answers)
+        facts = A.gather_evidence(RUDIGER_COMMENT, RUDIGER_CAPTION, 'Antonio Rudiger', stats=[], news=RUDIGER_NEWS)
+        self.assertIsNone(A.judge(RUDIGER_COMMENT, facts, Flaky(None)))

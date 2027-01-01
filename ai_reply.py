@@ -77,17 +77,50 @@ def gather_evidence(comment, caption, post_player=None, stats=None, news=None):
     return [f for f in dict.fromkeys(facts) if f][:16]
 
 
+# ------------------------------------------------------------------ verdicts decided by code
+
+PLAYING_RE = re.compile(r"\b(is|are|he'?s|hes)\s+(getting|playing|get)\s+(minutes|mins|games|game time|chances)|"
+                        r"\bplays?\s+(every|all|loads|a lot|regularly)|\bgetting\s+(minutes|mins|games)|\bhas been playing", re.I)
+NOT_PLAYING_RE = re.compile(r"\b(never|doesn'?t|does not|isn'?t|is not|not)\s+(play|playing|get|getting|start|starting)\b|"
+                            r"\bno (minutes|mins|game ?time)\b|\bbench(ed|warmer)?\b|\bnot getting (minutes|games)", re.I)
+STARTS_RE = re.compile(r"\bstarts?\s+(every|all|each)\b|\bstarting every\b|\bregular starter\b|\bstarted every", re.I)
+
+
+def stat_verdict(comment, stats):
+    """Decide right/wrong for common playing-time claims from the official numbers.
+    Returns (verdict, hint) or None when code can't decide."""
+    if not stats:
+        return None
+    s = stats[0]
+    mins, starts = s.get('pl_minutes') or 0, s.get('pl_starts') or 0
+    c = comment or ''
+    if STARTS_RE.search(c):
+        return ('wrong', f"{s['player']} has only {starts} Premier League starts") if starts < 10 else None
+    if NOT_PLAYING_RE.search(c) and not PLAYING_RE.search(c):
+        if mins >= 200:
+            return 'wrong', f"{s['player']} has {mins} Premier League minutes ({starts} starts)"
+        return None
+    if PLAYING_RE.search(c):
+        if mins >= 200:
+            return 'right', f"{s['player']} has {mins} Premier League minutes, but only {starts} starts"
+        if mins < 90:
+            return 'wrong', f"{s['player']} has only {mins} Premier League minutes"
+    return None
+
+
 # ------------------------------------------------------------------ local model
 
 PROMPT = """/no_think
 You reply to Instagram comments for The Football Arc, a football transfer news page.
 Comment: "{comment}"
 
-Facts you may use (numbered). Use ONLY these facts and numbers. Never add a number that is not written here:
+Facts you may use. Use ONLY these facts and numbers. Never add a number that is not written here. Never mention the word "fact":
 {facts}
+{decided}
+Example of the style (different player): comment "Saka isn't even playing" -> {{"verdict": "wrong", "reply": "He's played 1,200 PL minutes this season, so he's definitely playing 😅 Maybe you meant the England squad?"}}
 
 Task:
-1. Decide the verdict: "right" (the commenter is correct), "wrong" (they are not), "partly" (some of it is right), "opinion" (mainly an opinion with facts inside), or "unknown" (the facts above don't cover it).
+1. Decide the verdict (if it is decided above, use that one): "right" (the commenter is correct), "wrong" (they are not), "partly" (some of it is right), "opinion" (mainly an opinion with facts inside), or "unknown" (the facts above don't cover it).
 2. Write ONE reply, max 2 short sentences, under 240 characters, in the comment's language. Light football banter, one emoji is fine. Joke about the situation or the club, never about the commenter. If right, admit it with the number. If wrong, correct kindly with the number. If partly, say which part. If opinion, react to each fact with the numbers and end with a short question. Say "reports say" for things a club hasn't confirmed. No links, hashtags or @mentions. If unknown, leave reply empty.
 Answer with JSON only: {{"verdict": "...", "reply": "..."}}"""
 
@@ -149,13 +182,42 @@ class LocalLLM:
             self.proc = None
 
 
-def judge(comment, facts, llm):
-    """Returns {verdict, reply} only if it passes every guard, else None."""
+def _ask(comment, facts, llm, decided=None):
+    hint = ''
+    if decided:
+        hint = (f'\nThe verdict is already decided from official numbers: "{decided[0]}". '
+                f'Key point: {decided[1]}. Write the reply for that verdict.\n')
+    prompt = PROMPT.format(comment=comment.replace('"', "'")[:400], facts='\n'.join(f'- {f}' for f in facts),
+                           decided=hint)
+    return llm(prompt)
+
+
+def judge(comment, facts, llm, stats=None):
+    """Returns {verdict, reply} only if it passes every guard, else None.
+    Stat claims get their verdict from code; otherwise two model answers must agree."""
     if not facts:
         return None
-    prompt = PROMPT.format(comment=comment.replace('"', "'")[:400],
-                           facts='\n'.join(f'{i}. {f}' for i, f in enumerate(facts, 1)))
-    raw = llm(prompt)
+    decided = stat_verdict(comment, stats)
+    out = _parse(_ask(comment, facts, llm, decided))
+    if not out:
+        return None
+    if decided:
+        if out['verdict'] != decided[0]:
+            out['verdict'] = decided[0]      # code wins; the wording must still pass the guards
+        low = out['reply'].lower()
+        if decided[0] == 'right' and re.search(r"\b(you'?re|you are) wrong\b|\bnot true\b|\bincorrect\b|\bnope\b", low):
+            return None                      # wording contradicts the verdict
+        if decided[0] == 'wrong' and re.search(r"\b(you'?re|you are) right\b|\bfair (shout|point)\b|\bspot on\b", low):
+            return None
+    else:
+        second = _parse(_ask(comment, facts, llm))
+        if not second or second['verdict'] != out['verdict']:
+            log.info('ai_reply: model unsure (two different verdicts), not posting')
+            return None
+    return _guard(out, comment, facts)
+
+
+def _parse(raw):
     if not raw:
         return None
     raw = re.sub(r'<think>.*?</think>', '', raw, flags=re.S).strip()
@@ -166,8 +228,12 @@ def judge(comment, facts, llm):
         out = None
     if not isinstance(out, dict) or out.get('verdict') not in VERDICTS:
         return None
-    reply = re.sub(r'\s+', ' ', out.get('reply') or '').strip()
-    if not reply or len(reply) > 280 or re.search(r'https?://|www\.|#\w|@\w', reply):
+    return {'verdict': out['verdict'], 'reply': re.sub(r'\s+', ' ', out.get('reply') or '').strip()}
+
+
+def _guard(out, comment, facts):
+    reply = out['reply']
+    if not reply or len(reply) > 280 or re.search(r'https?://|www\.|#\w|@\w|\bfacts?\b', reply, re.I):
         return None
     evidence = '\n'.join(facts)
     if not factcheck.numbers_backed(reply, evidence, comment):
@@ -211,7 +277,7 @@ def pending(comments_state, ai_state, force=()):
     return out
 
 
-def run(cfg, dry=False, force=(), ig=None, llm=None, evidence_fn=gather_evidence, bot_posts=None):
+def run(cfg, dry=False, force=(), ig=None, llm=None, evidence_fn=gather_evidence, bot_posts=None, stats_fn=None):
     ai = common.read_json(AI_F, {})
     todo = pending(common.read_json(COMMENTS_F, {}), ai, force)[:PER_RUN]
     summary = {'pending': len(todo), 'replied': 0, 'no_data': 0, 'dropped': 0, 'errors': 0, 'replies': []}
@@ -229,16 +295,19 @@ def run(cfg, dry=False, force=(), ig=None, llm=None, evidence_fn=gather_evidence
             except Exception as e:
                 summary['errors'] += 1; log.warning('ai_reply: could not read comment (%s)', type(e).__name__); continue
             bp = posts.get(mid) or {}
-            facts = evidence_fn(text, caption, bp.get('player'))
-            res = judge(text, facts, llm)
+            stats = factcheck.fpl_stats([text, caption, bp.get('player') or '']) if stats_fn is None else stats_fn(text, caption)
+            facts = evidence_fn(text, caption, bp.get('player'), stats=stats)
+            res = judge(text, facts, llm, stats=stats)
             entry = {'platform': 'instagram', 'media_id': mid, 'at': common.now().isoformat(),
                      'facts_used': [re.sub(r'@\w+', '', f)[:160] for f in facts[:8]]}
             if not res:
                 entry['result'] = 'no reply: no usable data, or the model broke a rule'
+                if dry:
+                    summary['replies'].append({'verdict': None, 'reply': None, 'facts': facts[:8]})
                 summary['no_data' if not facts else 'dropped'] += 1
             elif dry:
                 entry.update(result='dry run', verdict=res['verdict'], reply=res['reply'])
-                summary['replies'].append(res)
+                summary['replies'].append({**res, 'facts': facts[:8]})
             else:
                 try:
                     ig.reply(cid, res['reply'])
