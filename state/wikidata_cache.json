@@ -194,7 +194,9 @@
     "manuel ugarte": null,
     "hansi flick": "Q577384",
     "alexis sánchez": "Q180553",
-    "anfield": null
+    "anfield": null,
+    "alessandro bastoni": "Q28561068",
+    "marcus rashford": "Q22951255"
   },
   "entity": {
     "Q135950093": {
@@ -1963,6 +1965,24 @@
       "footballer": false,
       "name": "Anfield",
       "sitelinks": 78
+    },
+    "Q28561068": {
+      "_t": 1798822946.0210412,
+      "qid": "Q28561068",
+      "footballer": true,
+      "name": "Alessandro Bastoni",
+      "sitelinks": 45,
+      "clubs_now": [],
+      "nationality": [
+        "Italy"
+      ],
+      "nat_qids": [
+        "Q38"
+      ],
+      "manager": false,
+      "p18": [
+        "Norway Italy - June 2025 A 36 (cropped).jpg"
+      ]
     }
   },
   "photos": {
