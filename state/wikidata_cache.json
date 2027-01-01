@@ -152,7 +152,21 @@
     "gianni bruno": "Q1032681",
     "transferts": null,
     "driouech": null,
-    "canós": "Q20977918"
+    "canós": "Q20977918",
+    "iraola": "Q317216",
+    "fofana": null,
+    "lukaku": null,
+    "laliga": null,
+    "hola": null,
+    "ciao": null,
+    "vinicius": null,
+    "grandes": null,
+    "santos": null,
+    "toujours": null,
+    "angers": null,
+    "toulouse": null,
+    "championnats": null,
+    "afrique": null
   },
   "entity": {
     "Q135950093": {
@@ -1531,6 +1545,76 @@
       "p18": [
         "2012 2013 - Sergi Canós - Flickr - Castroquini-FCB.jpg"
       ]
+    },
+    "Q317216": {
+      "_t": 1798812178.6633775,
+      "qid": "Q317216",
+      "footballer": true,
+      "name": "Andoni Iraola",
+      "sitelinks": 49,
+      "clubs_now": [],
+      "nationality": [
+        "Spain",
+        "Basque Country"
+      ],
+      "nat_qids": [
+        "Q29",
+        "Q47588"
+      ],
+      "manager": true,
+      "p18": [
+        "Andoni Iraola Liverpool FC 20261103 (3).JPG",
+        "Andoni Iraola 2023.jpg"
+      ]
+    },
+    "Q350840": {
+      "_t": 1798812178.6635072,
+      "qid": "Q350840",
+      "footballer": false,
+      "name": "Fofana",
+      "sitelinks": 13
+    },
+    "Q3266999": {
+      "_t": 1798812178.6635106,
+      "qid": "Q3266999",
+      "footballer": false,
+      "name": "",
+      "sitelinks": 16
+    },
+    "Q324867": {
+      "_t": 1798812178.6635137,
+      "qid": "Q324867",
+      "footballer": false,
+      "name": "La Liga",
+      "sitelinks": 107
+    },
+    "Q831": {
+      "_t": 1798812178.6635158,
+      "qid": "Q831",
+      "footballer": false,
+      "name": "ciao",
+      "sitelinks": 26
+    },
+    "Q2527089": {
+      "_t": 1798812178.6635184,
+      "qid": "Q2527089",
+      "footballer": false,
+      "name": "Vinicius",
+      "sitelinks": 10
+    },
+    "Q38380": {
+      "_t": 1798812178.6635206,
+      "qid": "Q38380",
+      "footballer": false,
+      "name": "Angers",
+      "sitelinks": 128
+    },
+    "Q7880": {
+      "_t": 1798812178.663523,
+      "qid": "Q7880",
+      "footballer": false,
+      "name": "Toulouse",
+      "sitelinks": 177
     }
   },
   "photos": {
