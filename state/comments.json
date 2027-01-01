@@ -1,5 +1,42 @@
 {
   "version": 1,
-  "comments": [],
-  "recent_templates": []
+  "comments": [
+    {
+      "comment_id": "18217149199315379",
+      "media_id": "18661902379057506",
+      "timestamp": "2026-12-13T12:35:32+0000",
+      "lang": "en",
+      "type": "debate",
+      "text_excerpt": "",
+      "reply": "Interesting take! What would you do instead?",
+      "replied_at": "2027-01-01T12:03:21.749043+00:00",
+      "hidden": false,
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "comment_id": "18162166531459218",
+      "media_id": "18155615668564784",
+      "timestamp": "2027-01-01T11:39:11+0000",
+      "lang": "en",
+      "type": "question",
+      "text_excerpt": "Rio IS getting minutes what are you talking about ?",
+      "reply": "Good one, but that hasn't been reported yet. We'll share it when it is.",
+      "replied_at": "2027-01-01T12:02:31.347185+00:00",
+      "hidden": false,
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "recent_templates": [
+    {
+      "id": "en/friendly/unknown/2",
+      "at": "2027-01-01T12:02:31.347185+00:00"
+    },
+    {
+      "id": "en/friendly/debate/1",
+      "at": "2027-01-01T12:03:21.749043+00:00"
+    }
+  ],
+  "catchup_done": "2027-01-01T12:02:20.442950+00:00"
 }
