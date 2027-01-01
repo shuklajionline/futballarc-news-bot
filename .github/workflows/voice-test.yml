@@ -51,7 +51,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq espeak-ng ffmpeg > /dev/null
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu  # pinned: newer torch dropped torch.jit.script (needed by Kokoro deps)
           pip install -r requirements-reels.txt
           echo "install took $(( $(date +%s) - JOB_START )) s" >> "$GITHUB_STEP_SUMMARY"
 
