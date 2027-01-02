@@ -215,7 +215,36 @@
     "hammers": null,
     "cardiff": null,
     "moylan": null,
-    "toffees": null
+    "toffees": null,
+    "arteta saka": null,
+    "lang chiesa donnarumma": null,
+    "alexis sanchez": "Q180553",
+    "kenan yildiz": "Q113184832",
+    "victor froholdt": "Q123349034",
+    "enzo fernandez": "Q96105248",
+    "caleb wiley": "Q97158493",
+    "andre jardine": null,
+    "leif davis": "Q60194671",
+    "eduardo camavinga": "Q62960177",
+    "cole palmer": "Q99760796",
+    "angeles lakers": null,
+    "grégory lorenzi": "Q44774",
+    "angers toulouse": null,
+    "blessure de nicolaisen": null,
+    "ludovic ajorque": "Q27671219",
+    "noa lang": "Q29441778",
+    "diallo": null,
+    "bassey": null,
+    "papers": null,
+    "ipswich": null,
+    "garnacho": "Q111366053",
+    "villa": null,
+    "decision": null,
+    "manchester": null,
+    "parma": null,
+    "dalla": null,
+    "gila": null,
+    "bernasconi": null
   },
   "entity": {
     "Q135950093": {
@@ -2161,6 +2190,259 @@
       "footballer": false,
       "name": "Everton F.C.",
       "sitelinks": 103
+    },
+    "Q113184832": {
+      "_t": 1798848130.3487482,
+      "qid": "Q113184832",
+      "footballer": true,
+      "name": "Kenan Yıldız",
+      "sitelinks": 47,
+      "clubs_now": [
+        "Turkey men's national football team",
+        "Juventus FC"
+      ],
+      "nationality": [
+        "Turkey"
+      ],
+      "nat_qids": [
+        "Q43"
+      ],
+      "manager": false,
+      "p18": [
+        "Kenan Yıldız in the international match (March 2025) (cropped).jpg"
+      ]
+    },
+    "Q123349034": {
+      "_t": 1798848130.3489263,
+      "qid": "Q123349034",
+      "footballer": true,
+      "name": "Victor Froholdt",
+      "sitelinks": 22,
+      "clubs_now": [
+        "F.C. Copenhagen"
+      ],
+      "nationality": [
+        "Denmark"
+      ],
+      "nat_qids": [
+        "Q35"
+      ],
+      "manager": false,
+      "p18": [
+        "FC Salzburg gegen FC Porto (2025-09-25 UEFA Euro League ) 87 (Victor Froholdt).jpg"
+      ]
+    },
+    "Q97158493": {
+      "_t": 1798848130.3489494,
+      "qid": "Q97158493",
+      "footballer": true,
+      "name": "Caleb Wiley",
+      "sitelinks": 20,
+      "clubs_now": [
+        "Preston North End F.C.",
+        "Chelsea F.C."
+      ],
+      "nationality": [
+        "United States"
+      ],
+      "nat_qids": [
+        "Q30"
+      ],
+      "manager": false,
+      "p18": [
+        "Wiley asse rcsa 2425.jpg"
+      ]
+    },
+    "Q60194671": {
+      "_t": 1798848130.3489733,
+      "qid": "Q60194671",
+      "footballer": true,
+      "name": "Leif Davis",
+      "sitelinks": 19,
+      "clubs_now": [
+        "Ipswich Town F.C.",
+        "Leeds United F.C."
+      ],
+      "nationality": [
+        "England"
+      ],
+      "nat_qids": [
+        "Q21"
+      ],
+      "manager": false,
+      "p18": [
+        "Leif Davis 2021.jpg"
+      ]
+    },
+    "Q62960177": {
+      "_t": 1798848130.348992,
+      "qid": "Q62960177",
+      "footballer": true,
+      "name": "Eduardo Camavinga",
+      "sitelinks": 62,
+      "clubs_now": [
+        "Real Madrid Club de Fútbol",
+        "France men's national association football team"
+      ],
+      "nationality": [
+        "France"
+      ],
+      "nat_qids": [
+        "Q142"
+      ],
+      "manager": false,
+      "p18": [
+        "Ofrenda de la Liga y la Champions-13-L.Millán (52109790215) (cropped).jpg"
+      ]
+    },
+    "Q99760796": {
+      "_t": 1798848130.3490107,
+      "qid": "Q99760796",
+      "footballer": true,
+      "name": "Cole Palmer",
+      "sitelinks": 65,
+      "clubs_now": [],
+      "nationality": [
+        "England"
+      ],
+      "nat_qids": [
+        "Q21"
+      ],
+      "manager": false,
+      "p18": [
+        "Cole Palmer 2025 FIFA Club World Cup Final.jpg"
+      ]
+    },
+    "Q44774": {
+      "_t": 1798848130.349027,
+      "qid": "Q44774",
+      "footballer": true,
+      "name": "Grégory Lorenzi",
+      "sitelinks": 13,
+      "clubs_now": [
+        "Stade Brestois 29"
+      ],
+      "nationality": [
+        "France"
+      ],
+      "nat_qids": [
+        "Q142"
+      ],
+      "manager": false,
+      "p18": [
+        "Grégory Lorenzi.jpg"
+      ]
+    },
+    "Q27671219": {
+      "_t": 1798848130.349045,
+      "qid": "Q27671219",
+      "footballer": true,
+      "name": "Ludovic Ajorque",
+      "sitelinks": 16,
+      "clubs_now": [
+        "RC Strasbourg Alsace"
+      ],
+      "nationality": [
+        "France"
+      ],
+      "nat_qids": [
+        "Q142"
+      ],
+      "manager": false,
+      "p18": [
+        "Ludovic Ajorque par Claude Truong-Ngoc juin 2021.jpg"
+      ]
+    },
+    "Q29441778": {
+      "_t": 1798848130.3490584,
+      "qid": "Q29441778",
+      "footballer": true,
+      "name": "Noa Lang",
+      "sitelinks": 37,
+      "clubs_now": [
+        "SSC Napoli",
+        "Q100969057"
+      ],
+      "nationality": [
+        "Netherlands"
+      ],
+      "nat_qids": [
+        "Q55"
+      ],
+      "manager": false,
+      "p18": [
+        "Austria U-18 vs. Netherlands U-18 2017-03-23 (094).jpg"
+      ]
+    },
+    "Q21449270": {
+      "_t": 1798848132.1555493,
+      "qid": "Q21449270",
+      "footballer": false,
+      "name": "Diallo",
+      "sitelinks": 6
+    },
+    "Q36959094": {
+      "_t": 1798848132.1555536,
+      "qid": "Q36959094",
+      "footballer": false,
+      "name": "Bassey",
+      "sitelinks": 3
+    },
+    "Q184775": {
+      "_t": 1798848132.1555562,
+      "qid": "Q184775",
+      "footballer": false,
+      "name": "Ipswich",
+      "sitelinks": 84
+    },
+    "Q111366053": {
+      "_t": 1798848132.155561,
+      "qid": "Q111366053",
+      "footballer": true,
+      "name": "Alejandro Garnacho",
+      "sitelinks": 46,
+      "clubs_now": [
+        "Aston Villa F.C.",
+        "Argentina national football team"
+      ],
+      "nationality": [
+        "Argentina"
+      ],
+      "nat_qids": [
+        "Q414"
+      ],
+      "manager": false,
+      "p18": [
+        "Alejandro Garnacho 7 August 2022 (cropped).jpg"
+      ]
+    },
+    "Q3950": {
+      "_t": 1798848132.1555955,
+      "qid": "Q3950",
+      "footballer": false,
+      "name": "villa",
+      "sitelinks": 65
+    },
+    "Q18125": {
+      "_t": 1798848132.1555982,
+      "qid": "Q18125",
+      "footballer": false,
+      "name": "Manchester",
+      "sitelinks": 186
+    },
+    "Q2683": {
+      "_t": 1798848132.1556,
+      "qid": "Q2683",
+      "footballer": false,
+      "name": "Parma",
+      "sitelinks": 125
+    },
+    "Q5211091": {
+      "_t": 1798848132.1556025,
+      "qid": "Q5211091",
+      "footballer": false,
+      "name": "Dalla",
+      "sitelinks": 2
     }
   },
   "photos": {
