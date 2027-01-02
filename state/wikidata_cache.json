@@ -289,7 +289,19 @@
     "benitez": null,
     "o'hara": null,
     "blow": null,
-    "pellegrini": null
+    "pellegrini": null,
+    "luke shaw": "Q93563",
+    "jose mourinho": "Q79983",
+    "endrick rossoneri": null,
+    "noni madueke": "Q66801705",
+    "didier digard": "Q267128",
+    "bojan zekovic": null,
+    "liam rosenior": "Q1336865",
+    "wunschspieler milligramm": null,
+    "piero ausilio": null,
+    "jpl-clubs": null,
+    "revealed": null,
+    "abde": null
   },
   "entity": {
     "Q135950093": {
@@ -2814,6 +2826,91 @@
       "footballer": false,
       "name": "Benítez",
       "sitelinks": 5
+    },
+    "Q93563": {
+      "_t": 1798900813.235258,
+      "qid": "Q93563",
+      "footballer": true,
+      "name": "Luke Shaw",
+      "sitelinks": 66,
+      "clubs_now": [],
+      "nationality": [
+        "England"
+      ],
+      "nat_qids": [
+        "Q21"
+      ],
+      "manager": false,
+      "p18": [
+        "Luke Shaw, Manchester United v Newcastle United, 11 September 2021 (44) (cropped).jpg"
+      ]
+    },
+    "Q66801705": {
+      "_t": 1798900813.2353191,
+      "qid": "Q66801705",
+      "footballer": true,
+      "name": "Noni Madueke",
+      "sitelinks": 52,
+      "clubs_now": [],
+      "nationality": [
+        "England"
+      ],
+      "nat_qids": [
+        "Q21"
+      ],
+      "manager": false,
+      "p18": [
+        "Noni Madueke England v Panama 27 June 26-054.jpg"
+      ]
+    },
+    "Q267128": {
+      "_t": 1798900813.2353313,
+      "qid": "Q267128",
+      "footballer": true,
+      "name": "Didier Digard",
+      "sitelinks": 21,
+      "clubs_now": [
+        "Real Betis Balompié",
+        "France national under-16 association football team",
+        "France national under-17 association football team",
+        "France national under-18 association football team",
+        "France national under-20 association football team"
+      ],
+      "nationality": [
+        "France"
+      ],
+      "nat_qids": [
+        "Q142"
+      ],
+      "manager": true,
+      "p18": [
+        "DidierDigardOgcn.JPG"
+      ]
+    },
+    "Q1336865": {
+      "_t": 1798900813.2353501,
+      "qid": "Q1336865",
+      "footballer": true,
+      "name": "Liam Rosenior",
+      "sitelinks": 33,
+      "clubs_now": [],
+      "nationality": [
+        "England"
+      ],
+      "nat_qids": [
+        "Q21"
+      ],
+      "manager": true,
+      "p18": [
+        "Liam Rosenior Lewes 0 BHA 0 18 July 2015.jpg"
+      ]
+    },
+    "Q21207248": {
+      "_t": 1798900813.2353601,
+      "qid": "Q21207248",
+      "footballer": false,
+      "name": "Piero Ausilio",
+      "sitelinks": 4
     }
   },
   "photos": {

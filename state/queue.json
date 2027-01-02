@@ -51,7 +51,7 @@
     "story_id": "Q130442747-official-20261231",
     "key": "Q130442747|OFFICIAL|Arsenal",
     "check_key": "Q130442747|OFFICIAL|Arsenal",
-    "status": "ready",
+    "status": "expired",
     "status_label": "OFFICIAL",
     "score": 57.5,
     "check": "official, 4 reliable outlet(s): Sky Sports, BBC Sport, Fabrizio Romano (via Dave.Sport), L'Equipe",
@@ -204,7 +204,7 @@
     "key": "REEL|Q130442747|OFFICIAL|Arsenal",
     "check_key": "Q130442747|OFFICIAL|Arsenal",
     "source_id": "20270101-1708-max_dowman",
-    "status": "ready",
+    "status": "expired",
     "status_label": "OFFICIAL",
     "score": 57.5,
     "check": "official, 4 reliable outlet(s): Sky Sports, BBC Sport, Fabrizio Romano (via Dave.Sport), L'Equipe",
@@ -279,7 +279,7 @@
     "story_id": "Q113184832-deal_not_done-20270102",
     "key": "Q113184832|DEAL NOT DONE|PSG",
     "check_key": "Q113184832|DEAL NOT DONE|PSG",
-    "status": "ready",
+    "status": "published",
     "status_label": "DEAL NOT DONE",
     "score": 77.0,
     "check": "deal not done, 4 reliable outlet(s): Goal, Gazzetta dello Sport, Marca, L'Equipe",
@@ -322,7 +322,11 @@
       }
     ],
     "story_latest": "2027-01-02T11:57:14+00:00",
-    "created": "2027-01-02T13:29:59.566706+00:00"
+    "created": "2027-01-02T13:29:59.566706+00:00",
+    "published_at": "2027-01-02T14:40:28.081339+00:00",
+    "media_id": "17917975653597606",
+    "permalink": "https://www.instagram.com/p/DhsnP_NDQO5/",
+    "image_url": "https://raw.githubusercontent.com/shuklajionline/futballarc-news-bot/main/media/posts/20270102-1858-kenan_y_ld_z.jpg"
   },
   "20270102-1905-reel-kenan_y_ld_z": {
     "id": "20270102-1905-reel-kenan_y_ld_z",
