@@ -100,7 +100,7 @@
   "Q313316|FAKE|Celta Vigo": {
     "player": "Romelu Lukaku",
     "label": "FAKE",
-    "state": "waiting",
+    "state": "passed",
     "checks": [
       {
         "n": 1,
@@ -109,6 +109,17 @@
         "sources": [
           "Marca: El agente de Lukaku desmiente que haya un acuerdo con el Celta"
         ]
+      },
+      {
+        "n": 2,
+        "at": "2027-01-02T13:28:38.016581+00:00",
+        "ok": true,
+        "sources": [
+          "Marca: El agente de Lukaku desmiente que haya un acuerdo con el Celta",
+          "Voetbalkrant: Na alle transfergeruchten: Romelu Lukaku zorgt op nieuwjaarsdag voor verrassing",
+          "Marca: El agente de Lukaku desmiente que haya un acuerdo con el Celta"
+        ],
+        "contradicted_by": []
       }
     ]
   }

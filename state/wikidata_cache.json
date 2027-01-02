@@ -262,7 +262,34 @@
     "andrea cambiaso": "Q69656941",
     "chile": null,
     "fabregas": null,
-    "montréal": null
+    "montréal": null,
+    "calvert-lewin my": null,
+    "gennaro gattuso": "Q116980",
+    "nico gonzalez": null,
+    "mateu alemany": null,
+    "diego simeone": "Q258115",
+    "eder sarabia": "Q106834887",
+    "vinicius jr": "Q28973866",
+    "jose mourinho slams": null,
+    "nico paz": "Q111336539",
+    "alejandro pozo": "Q26704651",
+    "garcía plaza": null,
+    "américaine kimmi ascanio": null,
+    "ol lyonnes": null,
+    "serge aurier": "Q60605",
+    "flamme duisburg": null,
+    "herthas mamuzah lum": null,
+    "wichtiger baustein": null,
+    "aufstiegsmannschaft wensing": null,
+    "jan mulder": null,
+    "twee italiaanse": null,
+    "amad diallo": "Q72603655",
+    "tell marcus rashford": null,
+    "loan exit": null,
+    "benitez": null,
+    "o'hara": null,
+    "blow": null,
+    "pellegrini": null
   },
   "entity": {
     "Q135950093": {
@@ -2633,6 +2660,160 @@
       "footballer": false,
       "name": "Montreal",
       "sitelinks": 195
+    },
+    "Q116980": {
+      "_t": 1798896517.4246302,
+      "qid": "Q116980",
+      "footballer": true,
+      "name": "Gennaro Gattuso",
+      "sitelinks": 65,
+      "clubs_now": [],
+      "nationality": [
+        "Italy"
+      ],
+      "nat_qids": [
+        "Q38"
+      ],
+      "manager": true,
+      "p18": [
+        "Gennaro Gattuso 2008.jpg"
+      ]
+    },
+    "Q9030500": {
+      "_t": 1798896517.4247212,
+      "qid": "Q9030500",
+      "footballer": false,
+      "name": "Mateu Alemany Font",
+      "sitelinks": 9
+    },
+    "Q258115": {
+      "_t": 1798896517.4247234,
+      "qid": "Q258115",
+      "footballer": true,
+      "name": "Diego Simeone",
+      "sitelinks": 68,
+      "clubs_now": [],
+      "nationality": [
+        "Argentina"
+      ],
+      "nat_qids": [
+        "Q414"
+      ],
+      "manager": true,
+      "p18": [
+        "25th Laureus World Sports Awards - Red Carpet - Diego Simeone - 240422 192621-2 (cropped).jpg"
+      ]
+    },
+    "Q106834887": {
+      "_t": 1798896517.4247336,
+      "qid": "Q106834887",
+      "footballer": true,
+      "name": "Eder Sarabia",
+      "sitelinks": 10,
+      "clubs_now": [],
+      "nationality": [
+        "Spain"
+      ],
+      "nat_qids": [
+        "Q29"
+      ],
+      "manager": true,
+      "p18": [
+        "Eder Sarabia 2016.png",
+        "Eder Sarabia 2016 2.png"
+      ]
+    },
+    "Q111336539": {
+      "_t": 1798896517.4247406,
+      "qid": "Q111336539",
+      "footballer": true,
+      "name": "Nico Paz",
+      "sitelinks": 49,
+      "clubs_now": [
+        "Argentina national football team",
+        "Como 1907"
+      ],
+      "nationality": [
+        "Argentina"
+      ],
+      "nat_qids": [
+        "Q414"
+      ],
+      "manager": false,
+      "p18": [
+        "Nico Paz Argentina v Spain 19 July 2026-057.jpg"
+      ]
+    },
+    "Q26704651": {
+      "_t": 1798896517.4247477,
+      "qid": "Q26704651",
+      "footballer": true,
+      "name": "Alejandro Pozo",
+      "sitelinks": 21,
+      "clubs_now": [
+        "Granada CF"
+      ],
+      "nationality": [
+        "Spain"
+      ],
+      "nat_qids": [
+        "Q29"
+      ],
+      "manager": false,
+      "p18": []
+    },
+    "Q1276685": {
+      "_t": 1798896517.4247525,
+      "qid": "Q1276685",
+      "footballer": false,
+      "name": "OL Lyonnes",
+      "sitelinks": 33
+    },
+    "Q60605": {
+      "_t": 1798896517.4247537,
+      "qid": "Q60605",
+      "footballer": true,
+      "name": "Serge Aurier",
+      "sitelinks": 42,
+      "clubs_now": [
+        "Persepolis F.C.",
+        "Ivory Coast men's national football team"
+      ],
+      "nationality": [
+        "Ivory Coast"
+      ],
+      "nat_qids": [
+        "Q1008"
+      ],
+      "manager": false,
+      "p18": [
+        "2020-03-10 Fußball, Männer, UEFA Champions League Achtelfinale, RB Leipzig - Tottenham Hotspur 1DX 3707 by Stepro (cropped).jpg"
+      ]
+    },
+    "Q72603655": {
+      "_t": 1798896517.4247615,
+      "qid": "Q72603655",
+      "footballer": true,
+      "name": "Amad Diallo",
+      "sitelinks": 47,
+      "clubs_now": [],
+      "nationality": [
+        "Ivory Coast"
+      ],
+      "nat_qids": [
+        "Q1008"
+      ],
+      "manager": false,
+      "p18": [
+        "Amad Diallo Cote D'Ivoire v Ecuador 14 June 2026-256 (cropped 2).jpg"
+      ]
+    },
+    "Q26736553": {
+      "_t": 1798896517.9863214,
+      "qid": "Q26736553",
+      "footballer": false,
+      "name": "Benítez",
+      "sitelinks": 5
     }
   },
   "photos": {
@@ -3162,6 +3343,64 @@
           "licence": "CC BY-SA 2.0",
           "artist": "Александр Осипов from Ukraine",
           "year": 2015,
+          "is_p18": false,
+          "reject": "too small",
+          "source": "Wikimedia Commons"
+        }
+      ]
+    },
+    "Q113184832": {
+      "_t": 1798896599.5365837,
+      "ok": [],
+      "rej": [
+        {
+          "title": "File:Fiola and Kenan Yıldız in the international match (March 2025).jpg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Fiola_and_Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1600,
+          "height": 900,
+          "page": "https://commons.wikimedia.org/wiki/File:Fiola_and_Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_(March_2025).jpg",
+          "licence": "Attribution",
+          "artist": "mlsz.hu – the official website of the Hungarian Football Fed",
+          "year": 2025,
+          "is_p18": false,
+          "reject": "licence 'Attribution' not allowed",
+          "source": "Wikimedia Commons"
+        },
+        {
+          "title": "File:Kenan Yıldız in the international match (March 2025) (cropped).jpg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1600,
+          "height": 2541,
+          "page": "https://commons.wikimedia.org/wiki/File:Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_(March_2025)_(cropped).jpg",
+          "licence": "Attribution",
+          "artist": "Original: mlsz.hu – the official website of the Hungarian Fo",
+          "year": 2025,
+          "is_p18": true,
+          "reject": "licence 'Attribution' not allowed",
+          "source": "Wikimedia Commons"
+        },
+        {
+          "title": "File:Fiola and Kenan Yıldız in the international match (March 2025) (cropped).jpg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Fiola_and_Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1600,
+          "height": 2092,
+          "page": "https://commons.wikimedia.org/wiki/File:Fiola_and_Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_(March_2025)_(cropped).jpg",
+          "licence": "Attribution",
+          "artist": "mlsz.hu – the official website of the Hungarian Football Fed",
+          "year": 2025,
+          "is_p18": false,
+          "reject": "licence 'Attribution' not allowed",
+          "source": "Wikimedia Commons"
+        },
+        {
+          "title": "File:Kenan Yıldız.jpg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Kenan_Y%C4%B1ld%C4%B1z.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1600,
+          "height": 3302,
+          "page": "https://commons.wikimedia.org/wiki/File:Kenan_Y%C4%B1ld%C4%B1z.jpg",
+          "licence": "CC0",
+          "artist": "Esra Sobi",
+          "year": 2025,
           "is_p18": false,
           "reject": "too small",
           "source": "Wikimedia Commons"

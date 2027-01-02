@@ -54,15 +54,6 @@
       "flag_reason": "needs a fact check"
     }
   ],
-  "recent_templates": [
-    {
-      "id": "en/friendly/unknown/2",
-      "at": "2027-01-01T12:02:31.347185+00:00"
-    },
-    {
-      "id": "en/friendly/debate/1",
-      "at": "2027-01-01T12:03:21.749043+00:00"
-    }
-  ],
+  "recent_templates": [],
   "catchup_done": "2027-01-01T12:02:20.442950+00:00"
 }
