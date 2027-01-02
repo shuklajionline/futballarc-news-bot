@@ -480,3 +480,4 @@
 {"at": "2027-01-02T14:40:13.373054+00:00", "kind": "expired", "id": "20270101-1708-max_dowman", "player": "Max Dowman"}
 {"at": "2027-01-02T14:40:13.373105+00:00", "kind": "expired", "id": "20270101-1904-reel-max_dowman", "player": "Max Dowman"}
 {"at": "2027-01-02T14:40:28.081932+00:00", "kind": "published", "id": "20270102-1858-kenan_y_ld_z", "player": "Kenan Yıldız", "label": "DEAL NOT DONE", "permalink": "https://www.instagram.com/p/DhsnP_NDQO5/", "slot": "2027-01-02T19:30:00+05:30"}
+{"at": "2027-01-02T16:52:54.296232+00:00", "kind": "reel_skipped", "reason": "reels_per_day 1 reached"}
