@@ -96,5 +96,20 @@
         "contradicted_by": []
       }
     ]
+  },
+  "Q313316|FAKE|Celta Vigo": {
+    "player": "Romelu Lukaku",
+    "label": "FAKE",
+    "state": "waiting",
+    "checks": [
+      {
+        "n": 1,
+        "at": "2027-01-02T00:45:34.074831+00:00",
+        "ok": true,
+        "sources": [
+          "Marca: El agente de Lukaku desmiente que haya un acuerdo con el Celta"
+        ]
+      }
+    ]
   }
 }
