@@ -15,6 +15,19 @@
       "flag_reason": null
     },
     {
+      "comment_id": "18108381131421019",
+      "media_id": "18207674392387086",
+      "timestamp": "2026-12-31T13:32:49+0000",
+      "lang": "en",
+      "type": "debate",
+      "text_excerpt": "Liverpool are gonna sign Camara",
+      "reply": null,
+      "replied_at": null,
+      "hidden": false,
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
       "comment_id": "18162166531459218",
       "media_id": "18155615668564784",
       "timestamp": "2027-01-01T11:39:11+0000",
@@ -26,6 +39,19 @@
       "hidden": false,
       "flagged": false,
       "flag_reason": null
+    },
+    {
+      "comment_id": "18147338770609469",
+      "media_id": "17928513111224028",
+      "timestamp": "2027-01-01T14:03:57+0000",
+      "lang": "en",
+      "type": "debate",
+      "text_excerpt": "Madrid should let him walk and use buy back clause for Como CB United should sig",
+      "reply": null,
+      "replied_at": null,
+      "hidden": false,
+      "flagged": true,
+      "flag_reason": "needs a fact check"
     }
   ],
   "recent_templates": [

@@ -253,7 +253,16 @@
     "camara": null,
     "turkish": null,
     "mazraoui": "Q26266244",
-    "dovbyk": "Q20066885"
+    "dovbyk": "Q20066885",
+    "ashley hatch": "Q27881117",
+    "washington spirit": null,
+    "utah royals": null,
+    "riccardo calafiori": "Q97999586",
+    "jordi cruijff": "Q294593",
+    "andrea cambiaso": "Q69656941",
+    "chile": null,
+    "fabregas": null,
+    "montréal": null
   },
   "entity": {
     "Q135950093": {
@@ -2510,6 +2519,120 @@
       "p18": [
         "Walid Regragui.jpg"
       ]
+    },
+    "Q27881117": {
+      "_t": 1798874185.4525623,
+      "qid": "Q27881117",
+      "footballer": true,
+      "name": "Ashley Hatch",
+      "sitelinks": 12,
+      "clubs_now": [
+        "Melbourne City FC",
+        "BYU Cougars women's soccer"
+      ],
+      "nationality": [
+        "United States"
+      ],
+      "nat_qids": [
+        "Q30"
+      ],
+      "manager": false,
+      "p18": [
+        "NC Courage vs Washington Spirit (Nov 2024) 074.jpg"
+      ]
+    },
+    "Q1446108": {
+      "_t": 1798874185.4526777,
+      "qid": "Q1446108",
+      "footballer": false,
+      "name": "Washington Spirit",
+      "sitelinks": 19
+    },
+    "Q47005781": {
+      "_t": 1798874185.452681,
+      "qid": "Q47005781",
+      "footballer": false,
+      "name": "Utah Royals FC",
+      "sitelinks": 12
+    },
+    "Q97999586": {
+      "_t": 1798874185.4526854,
+      "qid": "Q97999586",
+      "footballer": true,
+      "name": "Riccardo Calafiori",
+      "sitelinks": 45,
+      "clubs_now": [],
+      "nationality": [
+        "Italy"
+      ],
+      "nat_qids": [
+        "Q38"
+      ],
+      "manager": false,
+      "p18": [
+        "2024 Emirates Cup - Riccardo Calafiori (2) (cropped).jpg"
+      ]
+    },
+    "Q294593": {
+      "_t": 1798874185.4527073,
+      "qid": "Q294593",
+      "footballer": true,
+      "name": "Jordi Cruyff",
+      "sitelinks": 43,
+      "clubs_now": [
+        "AFC Ajax"
+      ],
+      "nationality": [
+        "Netherlands"
+      ],
+      "nat_qids": [
+        "Q55"
+      ],
+      "manager": true,
+      "p18": [
+        "Cruyff, Jordi.jpg"
+      ]
+    },
+    "Q69656941": {
+      "_t": 1798874185.4527402,
+      "qid": "Q69656941",
+      "footballer": true,
+      "name": "Andrea Cambiaso",
+      "sitelinks": 31,
+      "clubs_now": [
+        "US Alessandria Calcio 1912"
+      ],
+      "nationality": [
+        "Italy"
+      ],
+      "nat_qids": [
+        "Q38"
+      ],
+      "manager": false,
+      "p18": [
+        "2026 Men's European Volleyball Championship - Italy vs Finland - Torino, Palavela, 23.09.2026 - 446 - Andrea Cambiaso (cropped).jpg"
+      ]
+    },
+    "Q298": {
+      "_t": 1798874186.4906895,
+      "qid": "Q298",
+      "footballer": false,
+      "name": "Chile",
+      "sitelinks": 384
+    },
+    "Q37491620": {
+      "_t": 1798874186.490694,
+      "qid": "Q37491620",
+      "footballer": false,
+      "name": "Fabregas",
+      "sitelinks": 3
+    },
+    "Q340": {
+      "_t": 1798874186.4906952,
+      "qid": "Q340",
+      "footballer": false,
+      "name": "Montreal",
+      "sitelinks": 195
     }
   },
   "photos": {
