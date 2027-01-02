@@ -16,5 +16,21 @@
     "result": "replied",
     "verdict": "right",
     "reply": "Right on 😅 561 PL minutes, but only 5 starts. Our post said Bayern lost at home to Slavia..."
+  },
+  "18147338770609469": {
+    "platform": "instagram",
+    "media_id": "17928513111224028",
+    "at": "2027-01-02T07:18:34.275065+00:00",
+    "facts_used": [
+      "Harry Maguire (Man Utd): 1449 Premier League minutes, 16 starts, 0 goals, 2 assists this season [official FPL data (fantasy.premierleague.com)]",
+      "Our post says: Photo: Antonio Rüdiger: Bryan Berlin / CC BY-SA 4.0 / https://commons.wikimedia.org/wiki/File:Antonio_Rudiger_Ecuador_v_Germany_25_June_2026-002.",
+      "Harry Maguire and Luke Shaw contracts: Now not the time for talks, says Mauricio Pochettino (BBC, 01 Jan 2027) [news headline]",
+      "Harry Maguire accused of another ‘theatrical’ dive to win Manchester United penalty (The Independent, 30 Dec 2026) [news headline]",
+      "Arsenal get new Man Utd penalty verdict amid Maguire controversy (London Evening Standard, 22 Dec 2026) [news headline]",
+      "Harry Maguire: Ref Watch discuss whether Man Utd defender should have been awarded a penalty at Arsenal (Sky Sports, 21 Dec 2026) [news headline]",
+      "'What have we got VAR for?' - Shearer and Rooney criticise Maguire penalty decision (BBC, 20 Dec 2026) [news headline]",
+      "Maguire penalty award at Arsenal was incorrect - panel (BBC, 31 Dec 2026) [news headline]"
+    ],
+    "result": "reply failed: RuntimeError"
   }
 }
