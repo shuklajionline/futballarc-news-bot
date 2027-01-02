@@ -245,7 +245,15 @@
     "dalla": null,
     "gila": null,
     "bernasconi": null,
-    "ait-nouri": null
+    "ait-nouri": null,
+    "tammy abraham": "Q24050378",
+    "frank lampard": "Q41533",
+    "marvin schwaebe": null,
+    "walid regragui": "Q3052128",
+    "camara": null,
+    "turkish": null,
+    "mazraoui": "Q26266244",
+    "dovbyk": "Q20066885"
   },
   "entity": {
     "Q135950093": {
@@ -2444,6 +2452,64 @@
       "footballer": false,
       "name": "Dalla",
       "sitelinks": 2
+    },
+    "Q24050378": {
+      "_t": 1798869388.102321,
+      "qid": "Q24050378",
+      "footballer": true,
+      "name": "Tammy Abraham",
+      "sitelinks": 44,
+      "clubs_now": [
+        "Aston Villa F.C."
+      ],
+      "nationality": [
+        "England"
+      ],
+      "nat_qids": [
+        "Q21"
+      ],
+      "manager": false,
+      "p18": [
+        "FC Salzburg gegen AS Roma (UEFA Euroleague play-off, 2023-02-16) 39 (cropped2).jpg"
+      ]
+    },
+    "Q41533": {
+      "_t": 1798869388.102448,
+      "qid": "Q41533",
+      "footballer": true,
+      "name": "Frank Lampard",
+      "sitelinks": 104,
+      "clubs_now": [],
+      "nationality": [
+        "England"
+      ],
+      "nat_qids": [
+        "Q21"
+      ],
+      "manager": true,
+      "p18": [
+        "Frank Lampard 2019.jpg"
+      ]
+    },
+    "Q3052128": {
+      "_t": 1798869388.1024857,
+      "qid": "Q3052128",
+      "footballer": true,
+      "name": "Walid Regragui",
+      "sitelinks": 37,
+      "clubs_now": [
+        "AS Corbeil"
+      ],
+      "nationality": [
+        "Morocco"
+      ],
+      "nat_qids": [
+        "Q1028"
+      ],
+      "manager": true,
+      "p18": [
+        "Walid Regragui.jpg"
+      ]
     }
   },
   "photos": {
